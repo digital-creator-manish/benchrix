@@ -1,0 +1,14 @@
+/**
+ * Builds a canonical URL from the configured site origin and request pathname,
+ * stripping all query parameters/fragments and normalizing trailing slashes.
+ */
+export function buildCanonicalUrl(siteUrl: string, pathname: string): string {
+  const base = siteUrl.replace(/\/+$/, '');
+  const pathOnly = pathname.split('?')[0]?.split('#')[0] ?? '/';
+  const collapsed = pathOnly.replace(/\/{2,}/g, '/');
+  if (collapsed === '' || collapsed === '/') {
+    return `${base}/`;
+  }
+  const normalized = collapsed.replace(/\/+$/, '');
+  return `${base}${normalized.startsWith('/') ? normalized : `/${normalized}`}`;
+}

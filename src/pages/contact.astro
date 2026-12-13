@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../config/site';
+
+export const prerender = true;
+---
+
+<BaseLayout
+  title={`Contact | ${siteConfig.siteName}`}
+  description={`Contact ${siteConfig.siteName} to report diagnostic bugs, LLM pricing updates, security disclosures, or technical guide corrections.`}
+>
+  <div class="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+    <h1 class="text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
+      Contact {siteConfig.siteName}
+    </h1>
+    <p class="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
+      We welcome bug reports, LLM pricing catalog corrections, protocol edge-case feedback, and responsible security disclosures.
+    </p>
+
+    <div class="mt-8 rounded-xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-800 dark:bg-slate-900/60">
+      <div class="text-xs font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-400">
+        Direct Engineering Inbox
+      </div>
+      <div class="mt-2 font-mono text-lg font-bold text-slate-950 dark:text-white">
+        <a href={`mailto:${siteConfig.contactEmail}`} class="hover:underline">
+          {siteConfig.contactEmail}
+        </a>
+      </div>
+      <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+        Standard inquiries, technical corrections, and pricing updates are reviewed and answered within 2 business days. Security vulnerability reports affecting edge API routes or SSRF defenses are triaged within 24 hours.
+      </p>
+    </div>
+
+    <div class="tech-prose mt-8 text-sm sm:text-base text-slate-800 dark:text-slate-200">
+      <h2>How to Report an Issue or Correction</h2>
+      <p>
+        To help us reproduce diagnostic discrepancies quickly, please include the following details in your email:
+      </p>
+      <ul>
+        <li>
+          <strong>Utility Route:</strong> The exact path (for example, <code>/tools/dns-email-auth-checker</code> or <code>/tools/cron-expression-builder</code>).
+        </li>
+        <li>
+          <strong>Reproducible Input:</strong> The anonymized domain, cron expression, regex pattern, or sample JSON input that triggered the unexpected output. Do not include private API keys, production secrets, or confidential bearer tokens.
+        </li>
+        <li>
+          <strong>Expected vs. Observed Behavior:</strong> Reference the relevant RFC section, provider pricing page, or compiler version where applicable.
+        </li>
+      </ul>
+
+      <h2>Crawler &amp; Operational Inquiries</h2>
+      <p>
+        All outbound HTTP diagnostic requests initiated by user-triggered edge checks carry the User-Agent string <code>{siteConfig.userAgent}</code>. Network administrators seeking rate adjustments or technical verification regarding traffic from this User-Agent can reach our operations team directly at <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

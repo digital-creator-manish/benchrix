@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../config/site';
+
+export const prerender = true;
+---
+
+<BaseLayout
+  title={`Terms of Service | ${siteConfig.siteName}`}
+  description={`Terms of use, acceptable use policy for /api/* edge endpoints, and intellectual property terms for ${siteConfig.siteName}.`}
+>
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+    <header class="border-b border-slate-200 pb-6 dark:border-slate-800">
+      <h1 class="text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
+        Terms of Service
+      </h1>
+      <p class="mt-2 font-mono text-xs text-slate-500 dark:text-slate-400">
+        Effective Date: {siteConfig.lastReviewed} | Operator: {siteConfig.siteName}
+      </p>
+    </header>
+
+    <div class="tech-prose mt-6 text-sm sm:text-base text-slate-800 dark:text-slate-200">
+      <h2>1. Acceptance of Terms</h2>
+      <p>
+        By accessing or using {siteConfig.siteName} ({siteConfig.siteUrl}), including its interactive web utilities, technical reference guides, and diagnostic API endpoints, you agree to be bound by these Terms of Service. If you do not agree with these terms, discontinue use of the service.
+      </p>
+
+      <h2>2. Acceptable Use Policy</h2>
+      <p>
+        {siteConfig.siteName} provides stateless diagnostics for authorized engineering, security, and debugging workflows. You agree NOT to use the website or any <code>/api/*</code> endpoint for any of the following prohibited activities:
+      </p>
+      <ul>
+        <li>
+          <strong>Automated Scraping or Volumetric Abuse:</strong> Sending high-frequency automated traffic, headless bots, or distributed requests designed to bypass per-IP rate limits (30 requests per minute) or exhaust edge compute quotas.
+        </li>
+        <li>
+          <strong>Port Scanning, Network Reconnaissance, or SSRF Probing:</strong> Attempting to use <code>/api/inspect-headers</code>, <code>/api/inspect-meta</code>, <code>/api/verify-jwks</code>, or <code>/api/dns-lookup</code> to scan non-public IP addresses, cloud metadata endpoints, internal infrastructure, or third-party targets without authorization.
+        </li>
+        <li>
+          <strong>Amplification or Proxy Abuse:</strong> Using {siteConfig.siteName} endpoints as an anonymizing proxy to deliver abusive payloads, trigger third-party webhooks, or amplify traffic against external systems.
+        </li>
+      </ul>
+      <p>
+        {siteConfig.siteName} reserves the right to block abusive client IPs, tighten rate limits, or restrict access to edge endpoints without prior notice to protect service availability.
+      </p>
+
+      <h2>3. Intellectual Property</h2>
+      <p>
+        All original technical reference guides, editorial prose, user interface layouts, and site branding on {siteConfig.siteName} are the intellectual property of {siteConfig.siteName}. Short code snippets published inside engineering reference guides may be copied and adapted in your own software projects without restriction. Bulk republication, mirroring, or automated redistribution of full reference articles without written permission is prohibited.
+      </p>
+
+      <h2>4. Service Availability &amp; Modifications</h2>
+      <p>
+        Utilities and API endpoints are provided on an "AS IS" and "AS AVAILABLE" basis. We may modify, update, or retire individual tools, pricing snapshots, or endpoint schemas at any time without liability.
+      </p>
+
+      <h2>5. Limitation of Liability</h2>
+      <p>
+        To the fullest extent permitted by applicable law, {siteConfig.siteName} and its contributors shall not be liable for any indirect, incidental, consequential, or operational damages—including service outages, misconfigured DNS records, expired certificates, or inaccurate cloud billing forecasts—arising from reliance on diagnostic results or reference code provided on this site.
+      </p>
+
+      <h2>6. Contact</h2>
+      <p>
+        Questions regarding these Terms of Service may be sent to <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

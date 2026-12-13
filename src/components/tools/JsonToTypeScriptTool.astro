@@ -1,0 +1,194 @@
+---
+import { convertJsonToTypeScriptAndZod } from '../../utils/json-to-ts';
+
+const defaultJson = JSON.stringify(
+  {
+    requestId: 'req_01JFX92K',
+    status: 'completed',
+    user: {
+      id: 4021,
+      email: 'ops@benchrix.com',
+      mfaEnabled: true,
+      lastLoginAt: null,
+    },
+    events: [
+      { id: 'ev_1', kind: 'deploy', durationMs: 420 },
+      { id: 'ev_2', kind: 'rollback', durationMs: 185, reason: 'canary-5xx' },
+    ],
+  },
+  null,
+  2,
+);
+
+const initialOutput = convertJsonToTypeScriptAndZod(defaultJson, {
+  rootName: 'AuditWebhook',
+  declarationStyle: 'interface',
+  makeOptionalNullable: false,
+});
+---
+
+<div id="json-ts-tool" class="space-y-5">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Presets:</span>
+      <button type="button" data-jts-preset="webhook" class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+        Audit Webhook
+      </button>
+      <button type="button" data-jts-preset="llm" class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+        LLM Completion Response
+      </button>
+      <button type="button" data-jts-preset="union" class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+        Mixed Array Union
+      </button>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3 text-xs">
+      <label class="flex items-center gap-1.5">
+        <span class="font-medium text-slate-600 dark:text-slate-300">Root:</span>
+        <input id="jts-root-name" type="text" value="AuditWebhook" class="w-32 rounded border border-slate-300 bg-white px-2 py-1 font-mono text-xs dark:border-slate-700 dark:bg-slate-950" />
+      </label>
+      <select id="jts-style" aria-label="Declaration style" class="rounded border border-slate-300 bg-white px-2 py-1 text-xs dark:border-slate-700 dark:bg-slate-950">
+        <option value="interface" selected>interface</option>
+        <option value="type">type</option>
+      </select>
+      <label class="inline-flex items-center gap-1.5 text-slate-700 dark:text-slate-300">
+        <input id="jts-opt-null" type="checkbox" class="accent-blue-600" />
+        Optionalize nullable
+      </label>
+    </div>
+  </div>
+
+  <div id="jts-error" role="alert" class="hidden rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800 dark:border-red-900 dark:bg-red-950/60 dark:text-red-300"></div>
+
+  <div class="grid gap-4 lg:grid-cols-3">
+    <div class="flex flex-col">
+      <div class="mb-1.5 flex items-center justify-between">
+        <label for="jts-input" class="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">Raw JSON Input</label>
+        <button type="button" id="jts-format" class="text-xs font-medium text-blue-700 hover:underline dark:text-blue-400">Format JSON</button>
+      </div>
+      <textarea
+        id="jts-input"
+        rows="16"
+        class="flex-1 rounded-lg border border-slate-300 bg-white p-3 font-mono text-xs leading-relaxed text-slate-900 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+      >{defaultJson}</textarea>
+    </div>
+
+    <div class="flex flex-col">
+      <div class="mb-1.5 flex items-center justify-between">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">TypeScript Output</span>
+        <button type="button" id="jts-copy-ts" class="rounded border border-slate-200 px-2 py-0.5 text-xs font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800">Copy TS</button>
+      </div>
+      <pre id="jts-ts-out" class="flex-1 overflow-auto rounded-lg border border-slate-800 bg-slate-950 p-3 font-mono text-xs leading-relaxed text-slate-100">{initialOutput.typescript}</pre>
+    </div>
+
+    <div class="flex flex-col">
+      <div class="mb-1.5 flex items-center justify-between">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">Zod Schema Output</span>
+        <button type="button" id="jts-copy-zod" class="rounded border border-slate-200 px-2 py-0.5 text-xs font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800">Copy Zod</button>
+      </div>
+      <pre id="jts-zod-out" class="flex-1 overflow-auto rounded-lg border border-slate-800 bg-slate-950 p-3 font-mono text-xs leading-relaxed text-slate-100">{initialOutput.zodSchema}</pre>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { convertJsonToTypeScriptAndZod } from '../../utils/json-to-ts';
+
+  const inputEl = document.getElementById('jts-input') as HTMLTextAreaElement;
+  const rootEl = document.getElementById('jts-root-name') as HTMLInputElement;
+  const styleEl = document.getElementById('jts-style') as HTMLSelectElement;
+  const optNullEl = document.getElementById('jts-opt-null') as HTMLInputElement;
+  const tsOutEl = document.getElementById('jts-ts-out') as HTMLElement;
+  const zodOutEl = document.getElementById('jts-zod-out') as HTMLElement;
+  const errorEl = document.getElementById('jts-error') as HTMLElement;
+
+  const PRESETS: Record<string, { root: string; data: unknown }> = {
+    webhook: {
+      root: 'AuditWebhook',
+      data: {
+        requestId: 'req_01JFX92K',
+        status: 'completed',
+        user: { id: 4021, email: 'ops@benchrix.com', mfaEnabled: true, lastLoginAt: null },
+        events: [
+          { id: 'ev_1', kind: 'deploy', durationMs: 420 },
+          { id: 'ev_2', kind: 'rollback', durationMs: 185, reason: 'canary-5xx' },
+        ],
+      },
+    },
+    llm: {
+      root: 'ChatCompletion',
+      data: {
+        id: 'chatcmpl-9abc',
+        model: 'gpt-4.1',
+        usage: { promptTokens: 412, completionTokens: 128, cachedTokens: 256 },
+        choices: [{ index: 0, finishReason: 'stop', message: { role: 'assistant', content: 'Verified.' } }],
+      },
+    },
+    union: {
+      root: 'TelemetryBatch',
+      data: {
+        batchId: 'b_99',
+        tags: ['edge', 200, null],
+        metrics: [
+          { metric: 'latency_ms', value: 14.2 },
+          { metric: 'error_rate', value: 0.001, region: 'iad' },
+        ],
+      },
+    },
+  };
+
+  function runConvert() {
+    try {
+      const res = convertJsonToTypeScriptAndZod(inputEl.value, {
+        rootName: rootEl.value,
+        declarationStyle: styleEl.value === 'type' ? 'type' : 'interface',
+        makeOptionalNullable: optNullEl.checked,
+      });
+      errorEl.classList.add('hidden');
+      tsOutEl.textContent = res.typescript;
+      zodOutEl.textContent = res.zodSchema;
+    } catch (err) {
+      errorEl.textContent = err instanceof Error ? err.message : 'Invalid JSON input.';
+      errorEl.classList.remove('hidden');
+    }
+  }
+
+  inputEl?.addEventListener('input', runConvert);
+  rootEl?.addEventListener('input', runConvert);
+  styleEl?.addEventListener('change', runConvert);
+  optNullEl?.addEventListener('change', runConvert);
+
+  document.getElementById('jts-format')?.addEventListener('click', () => {
+    try {
+      inputEl.value = JSON.stringify(JSON.parse(inputEl.value), null, 2);
+      runConvert();
+    } catch (err) {
+      errorEl.textContent = err instanceof Error ? err.message : 'Invalid JSON input.';
+      errorEl.classList.remove('hidden');
+    }
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-jts-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const p = PRESETS[btn.dataset.jtsPreset ?? ''];
+      if (!p) return;
+      rootEl.value = p.root;
+      inputEl.value = JSON.stringify(p.data, null, 2);
+      runConvert();
+    });
+  });
+
+  const wireCopy = (id: string, target: HTMLElement) => {
+    const btn = document.getElementById(id);
+    btn?.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(target.textContent ?? '');
+      const orig = btn.textContent;
+      btn.textContent = 'Copied';
+      setTimeout(() => {
+        btn.textContent = orig;
+      }, 1400);
+    });
+  };
+  wireCopy('jts-copy-ts', tsOutEl);
+  wireCopy('jts-copy-zod', zodOutEl);
+</script>

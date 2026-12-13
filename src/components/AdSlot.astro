@@ -1,0 +1,35 @@
+---
+import { ADSENSE_PLACEHOLDER_ID, siteConfig } from '../config/site';
+
+interface Props {
+  format?: 'banner' | 'rectangle';
+  slotId?: string;
+  label?: string;
+}
+
+const { format = 'banner', slotId = '', label = 'Advertisement' } = Astro.props;
+const isPlaceholder = siteConfig.adsensePublisherId === ADSENSE_PLACEHOLDER_ID;
+const minHeightClass = format === 'rectangle' ? 'min-h-[250px]' : 'min-h-[90px]';
+---
+
+{!isPlaceholder && (
+  <aside
+    aria-label={label}
+    class:list={[
+      'my-6 flex w-full items-center justify-center rounded-lg border border-slate-200 bg-slate-50/60 p-2 dark:border-slate-800 dark:bg-slate-900/40',
+      minHeightClass,
+    ]}
+  >
+    <ins
+      class="adsbygoogle block w-full"
+      style={format === 'rectangle' ? 'display:block;min-height:250px;' : 'display:block;min-height:90px;'}
+      data-ad-client={siteConfig.adsensePublisherId}
+      data-ad-slot={slotId}
+      data-ad-format="auto"
+      data-full-width-responsive="true"
+    />
+    <script is:inline>
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+  </aside>
+)}

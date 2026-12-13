@@ -1,0 +1,370 @@
+---
+import {
+  LLM_PRICING_CATALOG,
+  LLM_PRICING_UPDATED_AT,
+  calculateModelCosts,
+  estimateTokens,
+} from '../../utils/llm-pricing';
+
+const defaultPrompt = `You are a distributed systems engineer reviewing an incident postmortem.
+Summarize the root cause, blast radius, and three concrete remediation items in strict JSON:
+{
+  "rootCause": string,
+  "affectedRegions": string[],
+  "remediations": [{ "owner": string, "etaDays": number, "action": string }]
+}`;
+
+const initialEstimate = estimateTokens(defaultPrompt);
+const initialRows = calculateModelCosts({
+  inputTokens: initialEstimate.estimatedTokens,
+  outputTokens: 600,
+  cachedReadRatioPct: 25,
+  dailyRequests: 1000,
+});
+---
+
+<div id="llm-tool" class="space-y-6">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Presets:</span>
+      <button type="button" data-preset="rag" class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700">
+        RAG Context Prompt
+      </button>
+      <button type="button" data-preset="json" class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700">
+        Structured Extraction
+      </button>
+      <button type="button" data-preset="agent" class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700">
+        Multi-Turn Agent Trace
+      </button>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button
+        type="button"
+        id="llm-refresh-pricing"
+        class="rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+      >
+        Sync Pricing API
+      </button>
+      <button
+        type="button"
+        id="llm-copy-summary"
+        class="rounded-md bg-slate-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-800 dark:bg-blue-600 dark:hover:bg-blue-500"
+      >
+        Copy Cost Table
+      </button>
+    </div>
+  </div>
+
+  <div id="llm-error" role="alert" class="hidden rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800 dark:border-red-900 dark:bg-red-950/60 dark:text-red-300"></div>
+
+  <div class="grid gap-6 lg:grid-cols-12">
+    <div class="lg:col-span-7 space-y-3">
+      <div class="flex items-center justify-between">
+        <label for="llm-prompt-input" class="text-sm font-semibold text-slate-900 dark:text-slate-100">
+          Prompt / Context Text
+        </label>
+        <label class="inline-flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400">
+          <input type="checkbox" id="llm-sync-tokens" checked class="rounded border-slate-300 text-blue-600" />
+          Sync estimated tokens to input count
+        </label>
+      </div>
+      <textarea
+        id="llm-prompt-input"
+        rows="8"
+        class="w-full rounded-lg border border-slate-300 bg-white p-3 font-mono text-xs leading-relaxed text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+      >{defaultPrompt}</textarea>
+
+      <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div class="rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950">
+          <div class="text-[11px] font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Est. Tokens</div>
+          <div id="llm-stat-tokens" class="mt-1 font-mono text-lg font-bold tabular-nums text-slate-950 dark:text-white">{initialEstimate.estimatedTokens}</div>
+        </div>
+        <div class="rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950">
+          <div class="text-[11px] font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Characters</div>
+          <div id="llm-stat-chars" class="mt-1 font-mono text-lg font-bold tabular-nums text-slate-950 dark:text-white">{initialEstimate.chars}</div>
+        </div>
+        <div class="rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950">
+          <div class="text-[11px] font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Words</div>
+          <div id="llm-stat-words" class="mt-1 font-mono text-lg font-bold tabular-nums text-slate-950 dark:text-white">{initialEstimate.words}</div>
+        </div>
+        <div class="rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950">
+          <div class="text-[11px] font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Chars / Token</div>
+          <div id="llm-stat-ratio" class="mt-1 font-mono text-lg font-bold tabular-nums text-slate-950 dark:text-white">{initialEstimate.charsPerToken}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lg:col-span-5 space-y-4 rounded-lg border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950">
+      <h2 class="text-sm font-semibold text-slate-950 dark:text-white">Workload Parameters</h2>
+
+      <div>
+        <label for="llm-input-tokens" class="block text-xs font-medium text-slate-700 dark:text-slate-300">
+          Input Tokens per Request
+        </label>
+        <input
+          id="llm-input-tokens"
+          type="number"
+          min="0"
+          max="10000000"
+          value={initialEstimate.estimatedTokens}
+          class="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 font-mono text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+        />
+      </div>
+
+      <div>
+        <label for="llm-output-tokens" class="block text-xs font-medium text-slate-700 dark:text-slate-300">
+          Output Tokens per Request
+        </label>
+        <input
+          id="llm-output-tokens"
+          type="number"
+          min="0"
+          max="1000000"
+          value="600"
+          class="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 font-mono text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+        />
+      </div>
+
+      <div>
+        <div class="flex items-center justify-between text-xs font-medium text-slate-700 dark:text-slate-300">
+          <label for="llm-cache-ratio">Cached Prompt Read Ratio (%)</label>
+          <span id="llm-cache-label" class="font-mono font-semibold">25%</span>
+        </div>
+        <input
+          id="llm-cache-ratio"
+          type="range"
+          min="0"
+          max="100"
+          step="5"
+          value="25"
+          class="mt-2 w-full accent-blue-600"
+        />
+      </div>
+
+      <div>
+        <label for="llm-daily-requests" class="block text-xs font-medium text-slate-700 dark:text-slate-300">
+          Daily Request Volume
+        </label>
+        <input
+          id="llm-daily-requests"
+          type="number"
+          min="1"
+          max="100000000"
+          value="1000"
+          class="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 font-mono text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+        />
+      </div>
+
+      <p id="llm-catalog-meta" class="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+        Pricing catalog snapshot: {LLM_PRICING_UPDATED_AT} ({LLM_PRICING_CATALOG.length} models)
+      </p>
+    </div>
+  </div>
+
+  <div class="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800">
+    <table class="w-full border-collapse text-left text-xs sm:text-sm">
+      <thead class="bg-slate-50 text-slate-700 dark:bg-slate-950 dark:text-slate-300">
+        <tr>
+          <th class="border-b border-slate-200 px-3 py-2.5 font-semibold dark:border-slate-800">Model</th>
+          <th class="border-b border-slate-200 px-3 py-2.5 font-semibold dark:border-slate-800">Tier</th>
+          <th class="border-b border-slate-200 px-3 py-2.5 font-semibold dark:border-slate-800">Input / 1M</th>
+          <th class="border-b border-slate-200 px-3 py-2.5 font-semibold dark:border-slate-800">Cached / 1M</th>
+          <th class="border-b border-slate-200 px-3 py-2.5 font-semibold dark:border-slate-800">Output / 1M</th>
+          <th class="border-b border-slate-200 px-3 py-2.5 font-semibold dark:border-slate-800">Per Request</th>
+          <th class="border-b border-slate-200 px-3 py-2.5 font-semibold dark:border-slate-800">Monthly (30d)</th>
+          <th class="border-b border-slate-200 px-3 py-2.5 font-semibold dark:border-slate-800">Cache Savings / mo</th>
+        </tr>
+      </thead>
+      <tbody id="llm-table-body" class="divide-y divide-slate-200 font-mono tabular-nums dark:divide-slate-800">
+        {initialRows.map((row) => (
+          <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50">
+            <td class="px-3 py-2.5 font-sans font-medium text-slate-950 dark:text-white">
+              {row.model.provider} — {row.model.name}
+            </td>
+            <td class="px-3 py-2.5 font-sans text-xs text-slate-600 dark:text-slate-400">{row.model.tier}</td>
+            <td class="px-3 py-2.5">${row.model.inputPerMillionUsd.toFixed(2)}</td>
+            <td class="px-3 py-2.5">${row.model.cachedInputPerMillionUsd.toFixed(4)}</td>
+            <td class="px-3 py-2.5">${row.model.outputPerMillionUsd.toFixed(2)}</td>
+            <td class="px-3 py-2.5">${row.perRequestUsd.toFixed(6)}</td>
+            <td class="px-3 py-2.5 font-semibold text-slate-950 dark:text-white">${row.monthlyUsd.toFixed(2)}</td>
+            <td class="px-3 py-2.5 text-emerald-700 dark:text-emerald-400">${row.monthlyCacheSavingsUsd.toFixed(2)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  import {
+    LLM_PRICING_CATALOG,
+    calculateModelCosts,
+    estimateTokens,
+    type LlmModelPricing,
+  } from '../../utils/llm-pricing';
+
+  let activeCatalog: LlmModelPricing[] = [...LLM_PRICING_CATALOG];
+
+  const promptEl = document.getElementById('llm-prompt-input') as HTMLTextAreaElement;
+  const syncEl = document.getElementById('llm-sync-tokens') as HTMLInputElement;
+  const inputTokensEl = document.getElementById('llm-input-tokens') as HTMLInputElement;
+  const outputTokensEl = document.getElementById('llm-output-tokens') as HTMLInputElement;
+  const cacheRatioEl = document.getElementById('llm-cache-ratio') as HTMLInputElement;
+  const cacheLabelEl = document.getElementById('llm-cache-label') as HTMLElement;
+  const dailyReqEl = document.getElementById('llm-daily-requests') as HTMLInputElement;
+  const tbodyEl = document.getElementById('llm-table-body') as HTMLElement;
+  const errorEl = document.getElementById('llm-error') as HTMLElement;
+  const metaEl = document.getElementById('llm-catalog-meta') as HTMLElement;
+
+  const statTokens = document.getElementById('llm-stat-tokens') as HTMLElement;
+  const statChars = document.getElementById('llm-stat-chars') as HTMLElement;
+  const statWords = document.getElementById('llm-stat-words') as HTMLElement;
+  const statRatio = document.getElementById('llm-stat-ratio') as HTMLElement;
+
+  const PRESETS: Record<string, { prompt: string; outputTokens: number; cacheRatio: number; daily: number }> = {
+    rag: {
+      prompt: `System: Answer strictly using the retrieved engineering runbook chunks. Cite chunk IDs.\n\n[Chunk #14 - Connection Pooling]\nPgBouncer transaction pooling resets session-level prepared statements unless max_prepared_statements > 0.\n\n[Chunk #22 - Timeout Budget]\nUpstream API gateways enforce a 5,000 ms deadline; database statement_timeout must stay below 3,500 ms.\n\nUser: Why did our prepared statements fail after enabling transaction pooling?`,
+      outputTokens: 450,
+      cacheRatio: 60,
+      daily: 25000,
+    },
+    json: {
+      prompt: `Extract invoice fields into JSON matching { vendor, invoiceId, currency, lineItems: [{ sku, qty, unitPrice }] }:\nInvoice #INV-2026-8841 from CloudEdge Networks LLC. Items: 4x Edge Worker Plan ($25.00), 1200x GB Egress ($0.02). Total due: $124.00 USD.`,
+      outputTokens: 220,
+      cacheRatio: 10,
+      daily: 10000,
+    },
+    agent: {
+      prompt: `{"role":"system","content":"You are an autonomous triage agent with read-only access to metrics and logs."}\n{"role":"user","content":"Investigate elevated 502 errors on eu-west-1 ingress since 14:05 UTC."}\n{"role":"assistant","tool_calls":[{"name":"query_logs","args":{"region":"eu-west-1","status":502}}]}\n{"role":"tool","content":"412 upstream connection reset errors from auth-svc pods during rolling restart."}`,
+      outputTokens: 900,
+      cacheRatio: 75,
+      daily: 5000,
+    },
+  };
+
+  function showError(msg: string | null) {
+    if (!msg) {
+      errorEl.classList.add('hidden');
+      errorEl.textContent = '';
+    } else {
+      errorEl.textContent = msg;
+      errorEl.classList.remove('hidden');
+    }
+  }
+
+  function renderTable() {
+    const inTokens = Number(inputTokensEl.value);
+    const outTokens = Number(outputTokensEl.value);
+    const cachePct = Number(cacheRatioEl.value);
+    const daily = Number(dailyReqEl.value);
+
+    if (!Number.isFinite(inTokens) || inTokens < 0 || !Number.isFinite(outTokens) || outTokens < 0 || !Number.isFinite(daily) || daily < 0) {
+      showError('Token counts and daily request volume must be non-negative numbers.');
+      return;
+    }
+    showError(null);
+    cacheLabelEl.textContent = `${cachePct}%`;
+
+    const rows = calculateModelCosts(
+      {
+        inputTokens: inTokens,
+        outputTokens: outTokens,
+        cachedReadRatioPct: cachePct,
+        dailyRequests: daily,
+      },
+      activeCatalog,
+    );
+
+    tbodyEl.innerHTML = '';
+    for (const row of rows) {
+      const tr = document.createElement('tr');
+      tr.className = 'hover:bg-slate-50 dark:hover:bg-slate-900/50';
+      tr.innerHTML = `
+        <td class="px-3 py-2.5 font-sans font-medium text-slate-950 dark:text-white">${row.model.provider} — ${row.model.name}</td>
+        <td class="px-3 py-2.5 font-sans text-xs text-slate-600 dark:text-slate-400">${row.model.tier}</td>
+        <td class="px-3 py-2.5">$${row.model.inputPerMillionUsd.toFixed(2)}</td>
+        <td class="px-3 py-2.5">$${row.model.cachedInputPerMillionUsd.toFixed(4)}</td>
+        <td class="px-3 py-2.5">$${row.model.outputPerMillionUsd.toFixed(2)}</td>
+        <td class="px-3 py-2.5">$${row.perRequestUsd.toFixed(6)}</td>
+        <td class="px-3 py-2.5 font-semibold text-slate-950 dark:text-white">$${row.monthlyUsd.toFixed(2)}</td>
+        <td class="px-3 py-2.5 text-emerald-700 dark:text-emerald-400">$${row.monthlyCacheSavingsUsd.toFixed(2)}</td>
+      `;
+      tbodyEl.appendChild(tr);
+    }
+  }
+
+  function updateFromPrompt() {
+    const est = estimateTokens(promptEl.value);
+    statTokens.textContent = String(est.estimatedTokens);
+    statChars.textContent = String(est.chars);
+    statWords.textContent = String(est.words);
+    statRatio.textContent = String(est.charsPerToken);
+    if (syncEl.checked) {
+      inputTokensEl.value = String(est.estimatedTokens);
+    }
+    renderTable();
+  }
+
+  promptEl?.addEventListener('input', updateFromPrompt);
+  syncEl?.addEventListener('change', updateFromPrompt);
+  inputTokensEl?.addEventListener('input', renderTable);
+  outputTokensEl?.addEventListener('input', renderTable);
+  cacheRatioEl?.addEventListener('input', renderTable);
+  dailyReqEl?.addEventListener('input', renderTable);
+
+  document.querySelectorAll<HTMLButtonElement>('#llm-tool [data-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.preset ?? '';
+      const p = PRESETS[key];
+      if (!p) return;
+      promptEl.value = p.prompt;
+      outputTokensEl.value = String(p.outputTokens);
+      cacheRatioEl.value = String(p.cacheRatio);
+      dailyReqEl.value = String(p.daily);
+      syncEl.checked = true;
+      updateFromPrompt();
+    });
+  });
+
+  document.getElementById('llm-refresh-pricing')?.addEventListener('click', async () => {
+    try {
+      const res = await fetch('/api/llm-pricing');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = (await res.json()) as { updatedAt: string; models: LlmModelPricing[] };
+      if (Array.isArray(data.models) && data.models.length > 0) {
+        activeCatalog = data.models;
+        metaEl.textContent = `Pricing catalog synced from /api/llm-pricing (${data.updatedAt}, ${data.models.length} models)`;
+        renderTable();
+      }
+    } catch (err) {
+      showError(err instanceof Error ? err.message : 'Failed to sync pricing API.');
+    }
+  });
+
+  const copyBtn = document.getElementById('llm-copy-summary');
+  copyBtn?.addEventListener('click', async () => {
+    const rows = calculateModelCosts(
+      {
+        inputTokens: Number(inputTokensEl.value) || 0,
+        outputTokens: Number(outputTokensEl.value) || 0,
+        cachedReadRatioPct: Number(cacheRatioEl.value) || 0,
+        dailyRequests: Number(dailyReqEl.value) || 0,
+      },
+      activeCatalog,
+    );
+    const lines = [
+      'Model\tPer Request (USD)\tMonthly 30d (USD)\tCache Savings/mo (USD)',
+      ...rows.map(
+        (r) =>
+          `${r.model.provider} ${r.model.name}\t$${r.perRequestUsd.toFixed(6)}\t$${r.monthlyUsd.toFixed(2)}\t$${r.monthlyCacheSavingsUsd.toFixed(2)}`,
+      ),
+    ];
+    await navigator.clipboard.writeText(lines.join('\n'));
+    const orig = copyBtn.textContent;
+    copyBtn.textContent = 'Copied';
+    setTimeout(() => {
+      copyBtn.textContent = orig;
+    }, 1500);
+  });
+</script>

@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import { getToolBySlug } from '../../data/tools';
+import { siteConfig } from '../../config/site';
+
+import LlmTokenCostTool from '../../components/tools/LlmTokenCostTool.astro';
+import DnsEmailAuthTool from '../../components/tools/DnsEmailAuthTool.astro';
+import HttpHeaderInspectorTool from '../../components/tools/HttpHeaderInspectorTool.astro';
+import JwtDecoderVerifierTool from '../../components/tools/JwtDecoderVerifierTool.astro';
+import MetaSchemaValidatorTool from '../../components/tools/MetaSchemaValidatorTool.astro';
+import JsonToTypeScriptTool from '../../components/tools/JsonToTypeScriptTool.astro';
+import CronExpressionBuilderTool from '../../components/tools/CronExpressionBuilderTool.astro';
+import RegexTesterTool from '../../components/tools/RegexTesterTool.astro';
+
+export const prerender = false;
+
+const slug = Astro.params.slug ?? '';
+const tool = getToolBySlug(slug);
+
+if (!tool) {
+  Astro.response.status = 404;
+}
+---
+
+{tool ? (
+  <ToolLayout tool={tool}>
+    {tool.slug === 'llm-token-cost-calculator' && <LlmTokenCostTool />}
+    {tool.slug === 'dns-email-auth-checker' && <DnsEmailAuthTool />}
+    {tool.slug === 'http-header-inspector' && <HttpHeaderInspectorTool />}
+    {tool.slug === 'jwt-decoder-verifier' && <JwtDecoderVerifierTool />}
+    {tool.slug === 'meta-schema-validator' && <MetaSchemaValidatorTool />}
+    {tool.slug === 'json-to-typescript' && <JsonToTypeScriptTool />}
+    {tool.slug === 'cron-expression-builder' && <CronExpressionBuilderTool />}
+    {tool.slug === 'regex-tester' && <RegexTesterTool />}
+  </ToolLayout>
+) : (
+  <BaseLayout
+    title={`Utility Not Found | ${siteConfig.siteName}`}
+    description="The requested Benchrix engineering utility route does not exist."
+    noindex={true}
+  >
+    <div class="mx-auto max-w-3xl px-4 py-16 text-center sm:px-6">
+      <h1 class="text-2xl font-bold text-slate-950 dark:text-white">404 — Utility Not Found</h1>
+      <p class="mt-3 text-sm text-slate-600 dark:text-slate-400">
+        No diagnostic utility is registered at <code>/tools/{slug}</code>.
+      </p>
+      <a href="/tools" class="mt-6 inline-block rounded-md bg-slate-900 px-4 py-2 text-sm font-semibold text-white dark:bg-blue-600">
+        Return to Utilities Directory
+      </a>
+    </div>
+  </BaseLayout>
+)}

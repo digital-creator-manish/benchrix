@@ -1,0 +1,110 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import AdSlot from '../components/AdSlot.astro';
+import AuthorCard from '../components/AuthorCard.astro';
+import FaqSection from '../components/FaqSection.astro';
+import type { ToolDefinition } from '../data/tools/types';
+import { siteConfig } from '../config/site';
+import { buildCanonicalUrl } from '../utils/url';
+
+interface Props {
+  tool: ToolDefinition;
+}
+
+const { tool } = Astro.props;
+const canonicalUrl = buildCanonicalUrl(siteConfig.siteUrl, `/tools/${tool.slug}`);
+
+const softwareAppJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: tool.title,
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Web',
+  url: canonicalUrl,
+  description: tool.description,
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: siteConfig.siteName,
+    url: siteConfig.siteUrl,
+  },
+};
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: tool.faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.answer,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title={`${tool.title} | ${siteConfig.siteName}`}
+  description={tool.description}
+  jsonLd={[softwareAppJsonLd, faqJsonLd]}
+>
+  <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+    <nav aria-label="Breadcrumb" class="mb-5 text-xs text-slate-500 dark:text-slate-400">
+      <ol class="flex flex-wrap items-center gap-1.5">
+        <li><a href="/" class="hover:text-slate-900 dark:hover:text-white">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="/tools" class="hover:text-slate-900 dark:hover:text-white">Tools</a></li>
+        <li aria-hidden="true">/</li>
+        <li class="font-medium text-slate-900 dark:text-slate-100">{tool.shortName}</li>
+      </ol>
+    </nav>
+
+    <header class="mb-6 border-b border-slate-200 pb-6 dark:border-slate-800">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-medium">
+        <span class="rounded border border-slate-200 bg-slate-100 px-2.5 py-0.5 text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">
+          {tool.category}
+        </span>
+        <span class="rounded border border-blue-200 bg-blue-50 px-2.5 py-0.5 text-blue-800 dark:border-blue-900 dark:bg-blue-950/60 dark:text-blue-300">
+          {tool.executionMode}
+        </span>
+        <span class="font-mono text-slate-500 dark:text-slate-400">
+          {tool.readingTimeMinutes} min technical reference
+        </span>
+      </div>
+
+      <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl dark:text-white">
+        {tool.title}
+      </h1>
+      <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
+        {tool.tagline}
+      </p>
+    </header>
+
+    <AdSlot format="banner" label="Top tool advertisement" />
+
+    <section aria-label={tool.shortName} class="rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6 dark:border-slate-800 dark:bg-slate-900/50">
+      <slot />
+    </section>
+
+    <AdSlot format="rectangle" label="In-content advertisement" />
+
+    <section aria-labelledby="reference-guide-heading" class="mt-12 border-t border-slate-200 pt-10 dark:border-slate-800">
+      <div class="text-xs font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-400">
+        Engineering Reference
+      </div>
+      <h2 id="reference-guide-heading" class="mt-1 text-2xl font-bold tracking-tight text-slate-950 dark:text-white">
+        {tool.guideTitle}
+      </h2>
+
+      <article class="tech-prose mt-4 text-sm text-slate-800 sm:text-base dark:text-slate-200" set:html={tool.guideHtml} />
+
+      <FaqSection faqs={tool.faqs} />
+      <AuthorCard lastReviewed={tool.lastReviewed} />
+    </section>
+  </div>
+</BaseLayout>

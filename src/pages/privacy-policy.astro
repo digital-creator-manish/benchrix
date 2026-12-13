@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../config/site';
+
+export const prerender = true;
+---
+
+<BaseLayout
+  title={`Privacy Policy | ${siteConfig.siteName}`}
+  description={`Privacy policy for ${siteConfig.siteName} covering stateless edge inspection, local browser processing, Google AdSense cookies, Consent Mode v2, GDPR, and CCPA rights.`}
+>
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+    <header class="border-b border-slate-200 pb-6 dark:border-slate-800">
+      <h1 class="text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
+        Privacy Policy
+      </h1>
+      <p class="mt-2 font-mono text-xs text-slate-500 dark:text-slate-400">
+        Effective Date: {siteConfig.lastReviewed} | Operator: {siteConfig.siteName} ({siteConfig.contactEmail})
+      </p>
+    </header>
+
+    <div class="tech-prose mt-6 text-sm sm:text-base text-slate-800 dark:text-slate-200">
+      <h2>1. Data Processing Architecture &amp; Zero Payload Retention</h2>
+      <p>
+        {siteConfig.siteName} is designed around data minimization. Depending on the utility selected, inputs are processed either entirely inside your browser or through stateless edge inspection endpoints:
+      </p>
+      <ul>
+        <li>
+          <strong>Local Browser Processing:</strong> Tools marked <em>Browser Local</em> (JSON to TypeScript &amp; Zod Generator, Cron Expression Builder, Regex Tester &amp; ReDoS Analyzer, prompt token estimation, and JWT decoding/PEM verification) run strictly in client-side memory. Inputs entered into these tools are not transmitted to {siteConfig.siteName} servers.
+        </li>
+        <li>
+          <strong>Stateless Edge Inspection Endpoints:</strong> Tools marked <em>Hybrid Edge API</em> (<code>/api/dns-lookup</code>, <code>/api/inspect-headers</code>, <code>/api/verify-jwks</code>, and <code>/api/inspect-meta</code>) execute network requests on your behalf to public DNS-over-HTTPS resolvers or public HTTP endpoints. Request bodies and inspected remote payloads are held strictly in transient memory for the duration of the HTTP transaction and are never written to databases, object storage, or persistent request logs.
+        </li>
+        <li>
+          <strong>Ephemeral Rate Limiting:</strong> To prevent automated abuse and denial-of-service traffic, API endpoints maintain short-lived in-memory sliding-window request counters keyed by client IP address for 60 seconds, after which entries expire automatically.
+        </li>
+      </ul>
+
+      <h2>2. Browser Preferences (<code>localStorage</code>)</h2>
+      <p>
+        {siteConfig.siteName} stores your color theme preference (<code>benchrix-theme</code> set to <code>light</code> or <code>dark</code>) locally in browser <code>localStorage</code>. This preference never leaves your device and is not used for tracking or profiling.
+      </p>
+
+      <h2>3. Advertising, Google AdSense, Cookies &amp; Web Beacons</h2>
+      <p>
+        When Google AdSense is active on {siteConfig.siteName}, third-party vendors, including Google, use cookies, web beacons, and device identifiers to serve advertisements based on a user's prior visits to {siteConfig.siteName} or other websites on the internet.
+      </p>
+      <ul>
+        <li>
+          Google's use of advertising cookies enables it and its partners to serve ads to users based on their visit to {siteConfig.siteName} and/or other sites on the internet.
+        </li>
+        <li>
+          Users may opt out of personalized advertising at any time by visiting <a href="https://adssettings.google.com" rel="noopener noreferrer" target="_blank">Google Ad Settings (https://adssettings.google.com)</a>.
+        </li>
+        <li>
+          Users in the United States and supported regions may also opt out of third-party vendor use of cookies for personalized advertising by visiting the <a href="https://optout.networkadvertising.org/" rel="noopener noreferrer" target="_blank">Network Advertising Initiative (NAI) opt-out page (https://optout.networkadvertising.org/)</a> or <a href="https://www.aboutads.info/choices/" rel="noopener noreferrer" target="_blank">AboutAds (https://www.aboutads.info/choices/)</a>.
+        </li>
+      </ul>
+
+      <h2>4. Google Consent Mode v2 Signals</h2>
+      <p>
+        For visitors located in the European Economic Area (EEA), the United Kingdom, and Switzerland, {siteConfig.siteName} respects Google Consent Mode v2 consent signals (<code>ad_storage</code>, <code>ad_user_data</code>, <code>ad_personalization</code>, and <code>analytics_storage</code>). When personalized advertising consent is denied or withheld, non-personalized or cookieless ad signals are used in accordance with applicable regional consent frameworks.
+      </p>
+
+      <h2>5. Rights Under GDPR (EEA / UK)</h2>
+      <p>
+        If you reside in the European Economic Area or the United Kingdom, you have the right to access, rectify, erase, restrict, or object to the processing of personal data, as well as the right to data portability and the right to lodge a complaint with a local data protection supervisory authority. Because {siteConfig.siteName} does not maintain user accounts or store inspected tool payloads, personal data processing is limited to transient network routing metadata and third-party advertising cookies governed by your consent preferences.
+      </p>
+
+      <h2>6. California Consumer Privacy Act (CCPA / CPRA) Disclosures</h2>
+      <p>
+        California residents have the right to know what categories of personal information are collected, request deletion of personal information, and opt out of the "sale" or "sharing" of personal information for cross-context behavioral advertising. {siteConfig.siteName} does not sell personal information for monetary consideration. You can disable personalized advertising sharing through <a href="https://adssettings.google.com" rel="noopener noreferrer" target="_blank">Google Ad Settings</a>, the NAI opt-out portal, or by enabling a Global Privacy Control (GPC) signal in your browser.
+      </p>
+
+      <h2>7. Contact Information</h2>
+      <p>
+        For privacy inquiries or data protection requests, contact us at <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

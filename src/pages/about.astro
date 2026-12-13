@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AuthorCard from '../components/AuthorCard.astro';
+import { siteConfig } from '../config/site';
+
+export const prerender = true;
+---
+
+<BaseLayout
+  title={`About ${siteConfig.siteName} | Architecture & Engineering Standards`}
+  description={`Learn about ${siteConfig.siteName}'s stateless hybrid architecture, SSRF defenses, local browser cryptography, and engineering authorship.`}
+>
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+    <h1 class="text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
+      About {siteConfig.siteName}
+    </h1>
+    <p class="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
+      {siteConfig.siteName} is an independent engineering diagnostics and developer utility platform built for backend engineers, cloud architects, security practitioners, and AI application developers.
+    </p>
+
+    <div class="tech-prose mt-8 text-sm sm:text-base text-slate-800 dark:text-slate-200">
+      <h2>Engineering Mission</h2>
+      <p>
+        Developer utility websites are frequently cluttered with slow client-side trackers, arbitrary paywalls, or outdated snippets that omit protocol edge cases. {siteConfig.siteName} provides fast, deterministic, zero-registration tools paired with rigorous technical documentation so engineers can verify production configurations and understand the underlying RFCs in one place.
+      </p>
+
+      <h2>Hybrid Privacy &amp; Execution Architecture</h2>
+      <p>
+        {siteConfig.siteName} separates utilities into two strict execution boundaries so sensitive payloads never cross the network unnecessarily:
+      </p>
+      <ul>
+        <li>
+          <strong>Browser-Local Execution:</strong> The JSON-to-TypeScript/Zod generator, Cron Expression Builder, Regex Tester &amp; ReDoS Analyzer, LLM prompt token estimator, and JWT header/payload decoder + PEM signature verifier (<code>crypto.subtle</code>) run entirely inside your browser's JavaScript runtime. Your JSON schemas, regular expressions, cron schedules, and locally verified JWTs are never transmitted to {siteConfig.siteName} servers.
+        </li>
+        <li>
+          <strong>Stateless Edge Inspection Endpoints:</strong> Utilities that require cross-origin network requests—such as DNS-over-HTTPS queries, HTTP header and redirect chain tracing, HTML meta/JSON-LD extraction, and remote <code>/.well-known/jwks.json</code> retrieval—execute through stateless edge API routes (<code>/api/*</code>). These endpoints process requests strictly in memory, do not persist user-supplied URLs, domains, tokens, or response payloads to any database or disk storage, and identify outbound HTTP fetches transparently with the <code>{siteConfig.userAgent}</code> User-Agent header.
+        </li>
+      </ul>
+
+      <h2>SSRF &amp; Network Abuse Protections</h2>
+      <p>
+        Every server-side inspection endpoint enforces protocol allowlisting (<code>http:</code> and <code>https:</code> only), credential rejection, pre-flight DNS-over-HTTPS resolution checks against RFC1918 private networks, loopback addresses, CGNAT blocks, IPv6 unique local prefixes, and cloud metadata endpoints (<code>169.254.169.254</code>), bounded redirect re-validation (maximum 5 hops), strict 5,000 ms timeouts, 512 KB response streaming caps, and per-IP sliding-window rate limiting.
+      </p>
+
+      <h2>Editorial Authorship &amp; Verification</h2>
+      <p>
+        All tools, test suites, and technical reference articles are authored, peer-checked against current specifications (RFC 7208, RFC 7489, RFC 7515, RFC 7519, RFC 9110, Schema.org, and provider pricing schedules), and maintained by experienced infrastructure engineers.
+      </p>
+    </div>
+
+    <AuthorCard />
+  </div>
+</BaseLayout>

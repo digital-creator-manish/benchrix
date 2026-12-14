@@ -24,15 +24,15 @@ npm test
 npm run build
 ```
 
-## Pre-Launch Google AdSense Setup
+## Pre-Launch & Environment-Based Google AdSense Setup
 
-1. Keep `siteConfig.adsensePublisherId` in `src/config/site.ts` set to `"ca-pub-0000000000000000"` during pre-launch review. While set to the placeholder ID:
+1. By default, when `PUBLIC_ADSENSE_PUBLISHER_ID` is unset, `src/config/site.ts` falls back to `"ca-pub-0000000000000000"` during pre-launch review:
    - `src/components/AdSlot.astro` renders nothing (no empty placeholder boxes).
    - `src/layouts/BaseLayout.astro` omits the external `adsbygoogle.js` script.
-2. Once approved by Google AdSense:
-   - Update `siteConfig.adsensePublisherId` in `src/config/site.ts` to your live `ca-pub-XXXXXXXXXXXXXXXX` publisher ID.
-   - Update `public/ads.txt` with your real publisher ID (`google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`).
-   - Supply your AdSense slot IDs to `<AdSlot format="banner" slotId="..." />` and `<AdSlot format="rectangle" slotId="..." />`. Explicit `min-h-[90px]` and `min-h-[250px]` containers prevent Cumulative Layout Shift (CLS).
+2. To enable AdSense without hardcoding your publisher ID in git:
+   - **Local dev:** copy `.env.example` to `.env` and set `PUBLIC_ADSENSE_PUBLISHER_ID=ca-pub-XXXXXXXXXXXXXXXX`.
+   - **Cloudflare Workers:** add `PUBLIC_ADSENSE_PUBLISHER_ID` under **Settings -> Build -> Build variables and secrets** (accepts `ca-pub-...`, `pub-...`, or the numeric ID; `src/pages/ads.txt.ts` automatically strips `ca-` for `/ads.txt`).
+   - Once AdSense approves ad units, supply your slot IDs to `<AdSlot format="banner" slotId="..." />` and `<AdSlot format="rectangle" slotId="..." />`. Explicit `min-h-[90px]` and `min-h-[250px]` containers prevent Cumulative Layout Shift (CLS).
 
 ## Migrating to a Node.js VPS (`@astrojs/node`)
 

@@ -9,10 +9,11 @@ interface Props {
 
 const { format = 'banner', slotId = '', label = 'Advertisement' } = Astro.props;
 const isPlaceholder = siteConfig.adsensePublisherId === ADSENSE_PLACEHOLDER_ID;
+const shouldRender = !isPlaceholder && slotId.trim().length > 0;
 const minHeightClass = format === 'rectangle' ? 'min-h-[250px]' : 'min-h-[90px]';
 ---
 
-{!isPlaceholder && (
+{shouldRender && (
   <aside
     aria-label={label}
     class:list={[

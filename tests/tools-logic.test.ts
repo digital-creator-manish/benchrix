@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ADSENSE_PLACEHOLDER_ID, getAdsTxtAccountId, normalizeAdsenseClientId } from '../src/config/site';
 import { buildCanonicalUrl } from '../src/utils/url';
 import { calculateModelCosts, estimateTokens } from '../src/utils/llm-pricing';
 import {
@@ -19,13 +20,22 @@ import { convertJsonToTypeScriptAndZod } from '../src/utils/json-to-ts';
 import { evaluateCronExpression } from '../src/utils/cron';
 import { analyzeRegexRedos, executeRegexTest } from '../src/utils/regex-analyzer';
 
-describe('Canonical URL Hygiene', () => {
+describe('Canonical URL Hygiene & AdSense Env Normalization', () => {
   it('strips query parameters and normalizes trailing slashes', () => {
     expect(buildCanonicalUrl('https://benchrix.com/', '/?utm_source=x')).toBe('https://benchrix.com/');
     expect(buildCanonicalUrl('https://benchrix.com', '/tools/regex-tester/?foo=bar')).toBe(
       'https://benchrix.com/tools/regex-tester',
     );
     expect(buildCanonicalUrl('https://benchrix.com', '/about///')).toBe('https://benchrix.com/about');
+  });
+
+  it('normalizes AdSense publisher IDs from env for both script tags and ads.txt', () => {
+    expect(normalizeAdsenseClientId(undefined)).toBe(ADSENSE_PLACEHOLDER_ID);
+    expect(normalizeAdsenseClientId('')).toBe(ADSENSE_PLACEHOLDER_ID);
+    expect(normalizeAdsenseClientId('ca-pub-3335310516525788')).toBe('ca-pub-3335310516525788');
+    expect(normalizeAdsenseClientId('pub-3335310516525788')).toBe('ca-pub-3335310516525788');
+    expect(normalizeAdsenseClientId('3335310516525788')).toBe('ca-pub-3335310516525788');
+    expect(getAdsTxtAccountId('ca-pub-3335310516525788')).toBe('pub-3335310516525788');
   });
 });
 

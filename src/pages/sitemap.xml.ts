@@ -26,7 +26,14 @@ export const GET: APIRoute = async () => {
     changefreq: 'weekly',
   }));
 
-  const urls = [...staticRoutes, ...toolRoutes];
+  const guideRoutes = ALL_TOOLS.map((tool) => ({
+    path: `/guides/${tool.slug}`,
+    lastmod: tool.lastReviewed,
+    priority: '0.8',
+    changefreq: 'monthly',
+  }));
+
+  const urls = [...staticRoutes, ...toolRoutes, ...guideRoutes];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls

@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AuthorCard from '../../components/AuthorCard.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import { getToolBySlug } from '../../data/tools';
+import { siteConfig } from '../../config/site';
+import { buildCanonicalUrl } from '../../utils/url';
+
+export const prerender = false;
+
+const slug = Astro.params.slug ?? '';
+const tool = getToolBySlug(slug);
+
+if (!tool) {
+  Astro.response.status = 404;
+}
+
+const canonicalUrl = tool ? buildCanonicalUrl(siteConfig.siteUrl, `/guides/${tool.slug}`) : '';
+
+const articleJsonLd = tool
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'TechArticle',
+      headline: tool.guideTitle,
+      description: tool.description,
+      url: canonicalUrl,
+      dateModified: tool.lastReviewed,
+      author: {
+        '@type': 'Person',
+        name: siteConfig.author.name,
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: siteConfig.siteName,
+        url: siteConfig.siteUrl,
+      },
+    }
+  : undefined;
+
+const faqJsonLd = tool
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: tool.faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
+    }
+  : undefined;
+---
+
+{tool ? (
+  <BaseLayout
+    title={`${tool.guideTitle} | ${siteConfig.siteName}`}
+    description={tool.description}
+    jsonLd={[articleJsonLd!, faqJsonLd!]}
+  >
+    <div class="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
+      <nav aria-label="Breadcrumb" class="mb-4 text-xs text-[#475569] dark:text-[#9CA3AF]">
+        <ol class="flex flex-wrap items-center gap-1.5">
+          <li><a href="/guides" class="transition-colors hover:text-teal-700 dark:hover:text-teal-400">Guides</a></li>
+          <li aria-hidden="true">/</li>
+          <li class="font-medium text-[#0F172A] dark:text-[#F3F4F6]">{tool.shortName}</li>
+        </ol>
+      </nav>
+
+      <header class="border-b border-[#E2E8F0] pb-6 dark:border-[#262A30]">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="eyebrow">{tool.category}</span>
+          <span class="font-mono text-[11px] text-[#475569] dark:text-[#9CA3AF]">{tool.readingTimeMinutes} min read</span>
+          <span class="font-mono text-[11px] text-[#475569] dark:text-[#9CA3AF]">Updated {tool.lastReviewed}</span>
+        </div>
+
+        <h1 class="mt-2.5 text-2xl font-bold tracking-[-0.03em] text-[#0F172A] sm:text-3xl dark:text-[#F3F4F6]">
+          {tool.guideTitle}
+        </h1>
+        <p class="mt-2 max-w-prose text-[15px] leading-relaxed text-[#475569] dark:text-[#9CA3AF]">
+          {tool.tagline}
+        </p>
+
+        <div class="mt-5">
+          <a href={`/tools/${tool.slug}`} class="btn-primary">
+            Open {tool.shortName} &rarr;
+          </a>
+        </div>
+      </header>
+
+      <article class="tech-prose mt-6 text-[15px] text-[#0F172A] dark:text-[#F3F4F6]" set:html={tool.guideHtml} />
+
+      <FaqSection faqs={tool.faqs} />
+      <AuthorCard lastReviewed={tool.lastReviewed} />
+    </div>
+  </BaseLayout>
+) : (
+  <BaseLayout
+    title={`Guide Not Found | ${siteConfig.siteName}`}
+    description="The requested Benchrix guide does not exist."
+    noindex={true}
+  >
+    <div class="mx-auto max-w-2xl px-4 py-20 text-center sm:px-6">
+      <div class="eyebrow">404</div>
+      <h1 class="mt-2 text-2xl font-bold tracking-tight text-[#0F172A] dark:text-[#F3F4F6]">Guide not found</h1>
+      <p class="mt-2 text-sm text-[#475569] dark:text-[#9CA3AF]">
+        No guide is available at <code>/guides/{slug}</code>.
+      </p>
+      <a href="/guides" class="btn-primary mt-6">
+        Browse Guides
+      </a>
+    </div>
+  </BaseLayout>
+)}

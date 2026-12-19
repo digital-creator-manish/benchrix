@@ -77,7 +77,7 @@ ORDER BY total_spend_usd DESC;
 </code></pre>
 
 <h2>Model Tier Comparison and Architecture Trade-Offs</h2>
-<p>Selecting a single frontier model for every pipeline stage over-provisions classification, routing, and structured extraction tasks by 5x to 20x. Production AI systems typically route deterministic extraction and high-volume summarization to budget models while reserving reasoning or frontier models for multi-step planning and ambiguous synthesis.</p>
+<p>Selecting a single frontier model for every pipeline stage over-provisions classification, routing, and structured extraction tasks by 5x to 20x. Production AI systems typically route predictable extraction and high-volume summarization to budget models while reserving reasoning or frontier models for multi-step planning and ambiguous synthesis.</p>
 
 <table>
   <thead>

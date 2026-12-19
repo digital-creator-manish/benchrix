@@ -40,9 +40,9 @@ export const siteConfig: SiteConfig = {
   adsensePublisherId: normalizeAdsenseClientId(rawEnvPublisherId),
   userAgent: 'BenchrixBot/1.0 (+https://benchrix.com/about)',
   author: {
-    name: 'Senior Software Engineer',
-    role: 'Distributed Systems & Cloud Architect',
-    bio: '12+ years designing backend microservices, cloud infrastructure, and developer tooling.',
+    name: 'Manish Sharma',
+    role: 'Creator & Maintainer',
+    bio: 'Independent developer building fast, practical browser tools without ads clutter or sign-ups.',
   },
   lastReviewed: '2026-12-13',
 };

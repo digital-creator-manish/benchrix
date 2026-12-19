@@ -58,7 +58,7 @@ export const base64UrlEncoderTool: ToolDefinition = {
 </table>
 
 <h2>encodeURIComponent vs encodeURI</h2>
-<p>Choosing the wrong JavaScript URL helper is one of the most common causes of broken redirect links and malformed webhooks. <code>encodeURI()</code> leaves structural delimiters untouched, which keeps <code>https://example.com/path?a=1</code> valid as a URL—but if you pass a redirect URL as a query parameter value without encoding its <code>?</code>, <code>&amp;</code>, and <code>=</code> characters, the outer server splits the inner parameters incorrectly.</p>
+<p>Choosing the wrong JavaScript URL helper is one of the most common causes of broken redirect links and malformed webhooks. <code>encodeURI()</code> leaves structural delimiters untouched, which keeps <code>https://example.com/path?a=1</code> valid as a URL. However, if you pass a redirect URL as a query parameter value without encoding its <code>?</code>, <code>&amp;</code>, and <code>=</code> characters, the outer server splits the inner parameters incorrectly.</p>
 <p>Use <code>encodeURIComponent()</code> whenever inserting arbitrary user text or nested URLs into a query parameter value or path segment. Reserve <code>encodeURI()</code> strictly for complete URLs whose delimiters must stay active.</p>
 
 <pre><code>// UTF-8 safe Base64URL helper using standard Web APIs
@@ -78,14 +78,14 @@ url.searchParams.set('redirect', 'https://benchrix.com/tools?tab=url');
 console.log(url.toString());</code></pre>
 
 <h2>Security Reminder: Encoding Is Not Encryption</h2>
-<p>Base64 provides zero confidentiality. Anyone who intercepts a Base64 string—such as a JWT payload, HTTP Basic Auth header, or webhook token—can decode it immediately without a secret key. Never treat Base64 encoding as obfuscation or protection for passwords, API keys, or personally identifiable information. Always combine transport encryption (HTTPS/TLS) and real cryptographic signatures or authenticated encryption when protecting sensitive data.</p>
+<p>Base64 provides zero confidentiality. Anyone who intercepts a Base64 string (such as a JWT payload, HTTP Basic Auth header, or webhook token) can decode it immediately without a secret key. Never treat Base64 encoding as obfuscation or protection for passwords, API keys, or personally identifiable information. Always combine transport encryption (HTTPS/TLS) and real cryptographic signatures or authenticated encryption when protecting sensitive data.</p>
 
 <h2>Debugging Query Strings and Double-Encoding</h2>
-<p>Double-encoding occurs when a value passes through two separate encoders—turning a space into <code>%20</code> and then into <code>%2520</code>. If your backend receives literal <code>%20</code> or <code>%2F</code> inside parsed route parameters, switch to the Query Parser tab above to inspect each key-value pair after a single decode pass. If percent escapes remain visible in the decoded output, one layer of your routing middleware or HTTP client is encoding the string a second time.</p>
+<p>Double-encoding occurs when a value passes through two separate encoders, turning a space into <code>%20</code> and then into <code>%2520</code>. If your backend receives literal <code>%20</code> or <code>%2F</code> inside parsed route parameters, switch to the Query Parser tab above to inspect each key-value pair after a single decode pass. If percent escapes remain visible in the decoded output, one layer of your routing middleware or HTTP client is encoding the string a second time.</p>
 <p>Another frequent pitfall involves the <code>+</code> sign. Under the older <code>application/x-www-form-urlencoded</code> format, <code>+</code> represents a space, whereas RFC 3986 percent-encoding treats <code>+</code> literally and uses <code>%20</code> for spaces. When passing cryptographic tokens or Base64 strings through query parameters, always percent-encode them or switch to Base64URL so a <code>+</code> is never silently turned into whitespace on the server.</p>
 
 <h2>Practical Performance Tips</h2>
-<p>For small payloads like auth headers, inline SVG icons, and API signatures, Base64 works seamlessly in both browsers and edge workers. For large binary files—images, PDFs, or video streams—avoid Base64 in JSON bodies because the 33 percent size overhead increases memory usage, bandwidth cost, and garbage collection pressure. Prefer multipart uploads, presigned object-storage URLs, or streaming binary responses whenever payload sizes exceed a few hundred kilobytes.</p>
+<p>For small payloads like auth headers, inline SVG icons, and API signatures, Base64 works cleanly in both browsers and edge workers. For large binary files (images, PDFs, or video streams), avoid Base64 in JSON bodies because the 33 percent size overhead increases memory usage, bandwidth cost, and garbage collection pressure. Prefer multipart uploads, presigned object-storage URLs, or streaming binary responses whenever payload sizes exceed a few hundred kilobytes.</p>
 
 <h2>Handling Whitespace, Line Wrapping, and Padding in Base64</h2>
 <p>Legacy MIME encoders wrap Base64 output at 76 characters per line by inserting carriage returns and line feeds (<code>\\r\\n</code>). While mail clients expect wrapped lines, HTTP headers, JWT parsers, and environment variable loaders typically expect a single continuous string. When decoding pasted values, this tool strips all ASCII whitespace automatically so multi-line PEM blocks and email payloads decode without manual cleanup.</p>
@@ -100,7 +100,7 @@ console.log(url.toString());</code></pre>
 </ul>
 
 <h2>Quick Reference: Reserved URI Characters</h2>
-<p>Under RFC 3986, reserved characters carry structural roles in URLs: <code>: / ? # [ ] @ ! $ &amp; ' ( ) * + , ; =</code>. Unreserved characters—letters, digits, hyphen (<code>-</code>), period (<code>.</code>), underscore (<code>_</code>), and tilde (<code>~</code>)—never require percent-encoding. Consistent encoding across clients, API gateways, and reverse proxies keeps cache keys normalized, avoids duplicate SEO URLs, and ensures signature verification checks compute identical canonical strings across every language runtime.</p>
+<p>Under RFC 3986, reserved characters carry structural roles in URLs: <code>: / ? # [ ] @ ! $ &amp; ' ( ) * + , ; =</code>. Unreserved characters (letters, digits, hyphen <code>-</code>, period <code>.</code>, underscore <code>_</code>, and tilde <code>~</code>) never require percent-encoding. Consistent encoding across clients, API gateways, and reverse proxies keeps cache keys normalized, avoids duplicate SEO URLs, and ensures signature verification checks compute identical canonical strings across every language runtime.</p>
 `,
   faqs: [
     {

@@ -101,7 +101,7 @@ export async function runIdempotentCronJob(
 <h2>Real-World Scheduling Pitfalls and Edge Cases</h2>
 <ul>
   <li><strong>Daylight Saving Time (DST) Skipped and Repeated Hours:</strong> Scheduling jobs at <code>02:30</code> in a local timezone such as <code>America/New_York</code> causes the job to be skipped completely on spring-forward Sunday and executed twice on fall-back Sunday. Always run infrastructure cron schedules in <code>UTC</code> whenever business logic allows.</li>
-  <li><strong>Top-of-Hour Thundering Herd:</strong> Scheduling hundreds of microservices at <code>0 * * * *</code> or <code>0 0 * * *</code> concentrates database connection spikes and API bursts into the exact 00th second of UTC midnight. Stagger non-time-critical batch jobs using prime offsets such as <code>17 3 * * *</code> or deterministic jitter.</li>
+  <li><strong>Top-of-Hour Thundering Herd:</strong> Scheduling hundreds of microservices at <code>0 * * * *</code> or <code>0 0 * * *</code> concentrates database connection spikes and API bursts into the exact 00th second of UTC midnight. Stagger non-time-critical batch jobs using prime offsets such as <code>17 3 * * *</code> or random jitter.</li>
   <li><strong>Day-31 Month Skipping:</strong> An expression like <code>0 0 31 * *</code> executes only seven times per year (months with 31 days) and skips February, April, June, September, and November silently.</li>
   <li><strong>Step Semantics Inside Ranges:</strong> Writing <code>5/15 * * * *</code> means minutes <code>5, 20, 35, 50</code> (starting at 5, stepping by 15 until 59), whereas <code>*/15</code> means <code>0, 15, 30, 45</code>.</li>
 </ul>

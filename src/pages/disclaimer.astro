@@ -6,54 +6,33 @@ export const prerender = true;
 ---
 
 <BaseLayout
-  title={`Editorial Methodology & Disclaimer | ${siteConfig.siteName}`}
-  description={`Technical accuracy disclaimer and editorial methodology for ${siteConfig.siteName}'s DNS, HTTP header, LLM pricing, and cryptographic utilities.`}
+  title={`Disclaimer | ${siteConfig.siteName}`}
+  description={`Accuracy notes and disclaimer for ${siteConfig.siteName}'s browser-based developer tools and guides.`}
 >
-  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6">
-    <header class="border-b border-slate-200 pb-6 dark:border-slate-800">
-      <h1 class="text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
-        Editorial Methodology &amp; Technical Disclaimer
+  <div class="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-12">
+    <header class="border-b border-[#E2E8F0] pb-6 dark:border-[#262A30]">
+      <h1 class="text-3xl font-bold tracking-[-0.03em] text-[#0F172A] dark:text-[#F3F4F6]">
+        Disclaimer
       </h1>
-      <p class="mt-2 font-mono text-xs text-slate-500 dark:text-slate-400">
-        Last Reviewed: {siteConfig.lastReviewed} | {siteConfig.siteName}
+      <p class="mt-2 font-mono text-xs text-[#475569] dark:text-[#9CA3AF]">
+        Updated: {siteConfig.lastReviewed} | {siteConfig.siteName}
       </p>
     </header>
 
-    <div class="tech-prose mt-6 text-sm sm:text-base text-slate-800 dark:text-slate-200">
-      <h2>1. Editorial &amp; Verification Methodology</h2>
+    <div class="tech-prose mt-6 text-[15px] text-[#0F172A] dark:text-[#F3F4F6]">
+      <h2>1. LLM Token &amp; Cost Estimates</h2>
       <p>
-        Every technical guide and diagnostic parser on {siteConfig.siteName} is authored against primary protocol specifications—including IETF RFCs (RFC 7208, RFC 7489, RFC 7515, RFC 7519, RFC 8484, RFC 9110), W3C recommendations (CSP, JSON-LD), and official cloud/AI vendor documentation—and verified with automated unit test suites prior to publication.
+        Token counts in the LLM Token &amp; Cost Calculator are estimates based on character and code structure, not vendor-specific binary tokenizers. Actual billed usage can vary slightly across providers and may include system prompt or reasoning tokens. Pricing changes often, so always double-check your provider's live pricing page before budgeting.
       </p>
 
-      <h2>2. DNS, Email Authentication &amp; HTTP Header Diagnostics</h2>
+      <h2>2. JWT Verification &amp; Regex Checks</h2>
       <p>
-        Results returned by the DNS &amp; Email Auth Checker, HTTP Header Inspector, and Meta &amp; Schema Validator reflect live responses observed from our edge network at the exact moment of inspection:
-      </p>
-      <ul>
-        <li>
-          <strong>DNS Propagation &amp; Caching:</strong> DNS-over-HTTPS responses are subject to authoritative TTLs and recursive resolver caching. Newly published SPF, DKIM, or DMARC records may take up to their prior TTL window to propagate globally.
-        </li>
-        <li>
-          <strong>WAF &amp; Bot Mitigation Variance:</strong> Target origins behind Web Application Firewalls (WAFs) or Geo-IP rules may serve different headers, challenge pages, or status codes to automated diagnostic User-Agents (<code>{siteConfig.userAgent}</code>) than to interactive desktop browsers.
-        </li>
-        <li>
-          <strong>Response Size &amp; Timeout Bounds:</strong> Edge inspection enforces a 5,000 ms timeout and a 512 KB body read cap. Large HTML documents exceeding 512 KB may have trailing JSON-LD blocks truncated.
-        </li>
-      </ul>
-
-      <h2>3. LLM Token Counts &amp; Inference Cost Estimates</h2>
-      <p>
-        Token counts produced by the LLM Token &amp; Cost Calculator use a BPE-calibrated heuristic rather than vendor-specific binary tokenizer tables. Actual billed token counts differ slightly across OpenAI, Anthropic, Google, and DeepSeek tokenizers and may exclude provider-specific system framing tokens or hidden reasoning tokens. Model pricing tiers are maintained on a best-effort basis and can change without notice; always verify production budgets against your cloud provider's active billing rate card.
+        The JWT Decoder &amp; Verifier checks <code>RS256</code> and <code>ES256</code> signatures against the PEM key or JWKS URL you provide. A valid signature alone is not a full security check. Production apps should also validate issuer (<code>iss</code>), audience (<code>aud</code>), expiration, permissions, and allowed algorithms. Likewise, the Regex Tester's backtracking warning is a helpful heuristic, not a guarantee against every slow regex edge case.
       </p>
 
-      <h2>4. Cryptographic Verification &amp; Security Tooling</h2>
+      <h2>3. No Professional Advice</h2>
       <p>
-        The JWT Decoder &amp; Verifier checks cryptographic signatures (<code>RS256</code>, <code>ES256</code>) against the user-supplied PEM key or fetched JWKS key set. Passing signature verification in a diagnostic tool does not constitute a complete authorization audit—production applications must also validate issuer (<code>iss</code>), audience (<code>aud</code>), subject permissions, token revocation lists, and algorithm pinning. Similarly, the Regex ReDoS Analyzer uses static heuristics and may not detect every engine-specific backtracking edge case.
-      </p>
-
-      <h2>5. No Professional or Legal Advice</h2>
-      <p>
-        Information published on {siteConfig.siteName} is provided strictly for educational and engineering diagnostic purposes and does not constitute legal, compliance, or formal security audit certification. Report inaccuracies to <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>.
+        The tools and guides on {siteConfig.siteName} are provided as-is for everyday development and learning. They are not legal, compliance, or formal security advice. If you notice an error, let us know at <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>.
       </p>
     </div>
   </div>

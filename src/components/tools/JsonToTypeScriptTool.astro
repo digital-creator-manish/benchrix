@@ -37,14 +37,14 @@ const initialOutput = convertJsonToTypeScriptAndZod(defaultJson, {
 
     <div class="flex flex-wrap items-center gap-2.5 text-xs">
       <label class="flex items-center gap-1.5">
-        <span class="font-medium text-[#475569] dark:text-[#9CA3AF]">Root:</span>
+        <span class="font-medium text-[#475569] dark:text-[#CBD5E1]">Root:</span>
         <input id="jts-root-name" type="text" value="AuditWebhook" class="tool-input w-32 py-1 font-mono text-xs" />
       </label>
       <select id="jts-style" aria-label="Declaration style" class="tool-input w-auto py-1 text-xs">
         <option value="interface" selected>interface</option>
         <option value="type">type</option>
       </select>
-      <label class="inline-flex cursor-pointer items-center gap-1.5 text-[#475569] dark:text-[#9CA3AF]">
+      <label class="inline-flex cursor-pointer items-center gap-1.5 text-[#475569] dark:text-[#CBD5E1]">
         <input id="jts-opt-null" type="checkbox" class="accent-teal-700 dark:accent-teal-400" />
         Optional nullable
       </label>
@@ -56,7 +56,7 @@ const initialOutput = convertJsonToTypeScriptAndZod(defaultJson, {
   <div class="grid gap-4 lg:grid-cols-2">
     <div class="flex flex-col">
       <div class="mb-1.5 flex items-center justify-between">
-        <label for="jts-input" class="text-xs font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#9CA3AF]">
+        <label for="jts-input" class="text-xs font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#CBD5E1]">
           JSON Input
         </label>
         <button type="button" id="jts-format" class="btn-ghost py-1 text-xs">Format JSON</button>
@@ -71,13 +71,13 @@ const initialOutput = convertJsonToTypeScriptAndZod(defaultJson, {
 
     <div class="flex flex-col">
       <div class="mb-1.5 flex items-center justify-between gap-2">
-        <div class="inline-flex rounded-md border border-[#E2E8F0] bg-[#F8FAFC] p-0.5 dark:border-[#262A30] dark:bg-[#111315]" role="tablist" aria-label="Output format">
+        <div class="inline-flex rounded-md border border-[#E2E8F0] bg-[#F8FAFC] p-0.5 dark:border-[#2E3A47] dark:bg-[#0F1419]" role="tablist" aria-label="Output format">
           <button
             type="button"
             role="tab"
             data-jts-tab="ts"
             aria-selected="true"
-            class="jts-tab rounded bg-white px-2.5 py-1 text-xs font-semibold text-[#0F172A] dark:bg-[#1F2329] dark:text-[#F3F4F6]"
+            class="jts-tab rounded bg-white px-2.5 py-1 text-xs font-semibold text-[#0F172A] dark:bg-[#1E2832] dark:text-[#F8FAFC]"
           >
             TypeScript
           </button>
@@ -86,15 +86,15 @@ const initialOutput = convertJsonToTypeScriptAndZod(defaultJson, {
             role="tab"
             data-jts-tab="zod"
             aria-selected="false"
-            class="jts-tab rounded px-2.5 py-1 text-xs font-medium text-[#475569] hover:text-[#0F172A] dark:text-[#9CA3AF] dark:hover:text-[#F3F4F6]"
+            class="jts-tab rounded px-2.5 py-1 text-xs font-medium text-[#475569] hover:text-[#0F172A] dark:text-[#CBD5E1] dark:hover:text-[#F8FAFC]"
           >
             Zod
           </button>
         </div>
         <button type="button" id="jts-copy" class="btn-primary py-1.5">Copy</button>
       </div>
-      <pre id="jts-ts-out" class="flex-1 overflow-auto rounded-md border border-[#262A30] bg-[#111315] p-3 font-mono text-xs leading-relaxed text-[#F3F4F6]">{initialOutput.typescript}</pre>
-      <pre id="jts-zod-out" class="hidden flex-1 overflow-auto rounded-md border border-[#262A30] bg-[#111315] p-3 font-mono text-xs leading-relaxed text-[#F3F4F6]">{initialOutput.zodSchema}</pre>
+      <pre id="jts-ts-out" class="flex-1 overflow-auto rounded-md border border-[#2E3A47] bg-[#0F1419] p-3 font-mono text-xs leading-relaxed text-[#F8FAFC]">{initialOutput.typescript}</pre>
+      <pre id="jts-zod-out" class="hidden flex-1 overflow-auto rounded-md border border-[#2E3A47] bg-[#0F1419] p-3 font-mono text-xs leading-relaxed text-[#F8FAFC]">{initialOutput.zodSchema}</pre>
     </div>
   </div>
 </div>
@@ -172,8 +172,8 @@ const initialOutput = convertJsonToTypeScriptAndZod(defaultJson, {
         const selected = t === tab;
         t.setAttribute('aria-selected', String(selected));
         t.className = selected
-          ? 'jts-tab rounded bg-white px-2.5 py-1 text-xs font-semibold text-[#0F172A] dark:bg-[#1F2329] dark:text-[#F3F4F6]'
-          : 'jts-tab rounded px-2.5 py-1 text-xs font-medium text-[#475569] hover:text-[#0F172A] dark:text-[#9CA3AF] dark:hover:text-[#F3F4F6]';
+          ? 'jts-tab rounded bg-white px-2.5 py-1 text-xs font-semibold text-[#0F172A] dark:bg-[#1E2832] dark:text-[#F8FAFC]'
+          : 'jts-tab rounded px-2.5 py-1 text-xs font-medium text-[#475569] hover:text-[#0F172A] dark:text-[#CBD5E1] dark:hover:text-[#F8FAFC]';
       });
       tsOutEl.classList.toggle('hidden', activeTab !== 'ts');
       zodOutEl.classList.toggle('hidden', activeTab !== 'zod');

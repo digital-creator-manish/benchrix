@@ -60,25 +60,25 @@ const faqJsonLd = tool
     jsonLd={[articleJsonLd!, faqJsonLd!]}
   >
     <div class="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
-      <nav aria-label="Breadcrumb" class="mb-4 text-xs text-[#475569] dark:text-[#9CA3AF]">
+      <nav aria-label="Breadcrumb" class="mb-4 text-xs text-[#475569] dark:text-[#CBD5E1]">
         <ol class="flex flex-wrap items-center gap-1.5">
           <li><a href="/guides" class="transition-colors hover:text-teal-700 dark:hover:text-teal-400">Guides</a></li>
           <li aria-hidden="true">/</li>
-          <li class="font-medium text-[#0F172A] dark:text-[#F3F4F6]">{tool.shortName}</li>
+          <li class="font-medium text-[#0F172A] dark:text-[#F8FAFC]">{tool.shortName}</li>
         </ol>
       </nav>
 
-      <header class="border-b border-[#E2E8F0] pb-6 dark:border-[#262A30]">
+      <header class="border-b border-[#E2E8F0] pb-6 dark:border-[#2E3A47]">
         <div class="flex flex-wrap items-center gap-3">
           <span class="eyebrow">{tool.category}</span>
-          <span class="font-mono text-[11px] text-[#475569] dark:text-[#9CA3AF]">{tool.readingTimeMinutes} min read</span>
-          <span class="font-mono text-[11px] text-[#475569] dark:text-[#9CA3AF]">Updated {tool.lastReviewed}</span>
+          <span class="font-mono text-[11px] text-[#475569] dark:text-[#CBD5E1]">{tool.readingTimeMinutes} min read</span>
+          <span class="font-mono text-[11px] text-[#475569] dark:text-[#CBD5E1]">Updated {tool.lastReviewed}</span>
         </div>
 
-        <h1 class="mt-2.5 text-2xl font-bold tracking-[-0.03em] text-[#0F172A] sm:text-3xl dark:text-[#F3F4F6]">
+        <h1 class="mt-2.5 text-2xl font-bold tracking-[-0.03em] text-[#0F172A] sm:text-3xl dark:text-[#F8FAFC]">
           {tool.guideTitle}
         </h1>
-        <p class="mt-2 max-w-prose text-[15px] leading-relaxed text-[#475569] dark:text-[#9CA3AF]">
+        <p class="mt-2 max-w-prose text-[15px] leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
           {tool.tagline}
         </p>
 
@@ -89,7 +89,7 @@ const faqJsonLd = tool
         </div>
       </header>
 
-      <article class="tech-prose mt-6 text-[15px] text-[#0F172A] dark:text-[#F3F4F6]" set:html={tool.guideHtml} />
+      <article class="tech-prose mt-6 text-[15px] text-[#0F172A] dark:text-[#F8FAFC]" set:html={tool.guideHtml} />
 
       <FaqSection faqs={tool.faqs} />
       <AuthorCard lastReviewed={tool.lastReviewed} />
@@ -103,8 +103,8 @@ const faqJsonLd = tool
   >
     <div class="mx-auto max-w-2xl px-4 py-20 text-center sm:px-6">
       <div class="eyebrow">404</div>
-      <h1 class="mt-2 text-2xl font-bold tracking-tight text-[#0F172A] dark:text-[#F3F4F6]">Guide not found</h1>
-      <p class="mt-2 text-sm text-[#475569] dark:text-[#9CA3AF]">
+      <h1 class="mt-2 text-2xl font-bold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">Guide not found</h1>
+      <p class="mt-2 text-sm text-[#475569] dark:text-[#CBD5E1]">
         No guide is available at <code>/guides/{slug}</code>.
       </p>
       <a href="/guides" class="btn-primary mt-6">

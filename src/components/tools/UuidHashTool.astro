@@ -1,13 +1,13 @@
 <div class="space-y-5">
-  <div class="border-b border-slate-200 pb-3 dark:border-slate-800">
-    <div class="inline-flex rounded-lg bg-slate-100 p-1 dark:bg-slate-800/80" role="tablist" aria-label="Generator mode">
-      <button type="button" role="tab" data-uh-tab="uuid" aria-selected="true" class="uh-tab rounded-md bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 shadow-xs dark:bg-slate-950 dark:text-white">
+  <div class="border-b border-slate-200 pb-3 dark:border-[#2E3A47]">
+    <div class="inline-flex rounded-lg bg-slate-100 p-1 dark:bg-[#1E2832]" role="tablist" aria-label="Generator mode">
+      <button type="button" role="tab" data-uh-tab="uuid" aria-selected="true" class="uh-tab rounded-md bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 shadow-xs dark:bg-[#0F1419] dark:text-white">
         UUID v4
       </button>
-      <button type="button" role="tab" data-uh-tab="password" aria-selected="false" class="uh-tab rounded-md px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">
+      <button type="button" role="tab" data-uh-tab="password" aria-selected="false" class="uh-tab rounded-md px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 dark:text-[#CBD5E1] dark:hover:text-white">
         Password
       </button>
-      <button type="button" role="tab" data-uh-tab="hash" aria-selected="false" class="uh-tab rounded-md px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">
+      <button type="button" role="tab" data-uh-tab="hash" aria-selected="false" class="uh-tab rounded-md px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 dark:text-[#CBD5E1] dark:hover:text-white">
         Hash / HMAC
       </button>
     </div>
@@ -16,29 +16,29 @@
   <!-- UUID Panel -->
   <div id="uh-panel-uuid" class="space-y-4">
     <div class="flex flex-wrap items-center gap-3">
-      <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300">
+      <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-[#E2E8F0]">
         Count
         <input id="uh-uuid-count" type="number" min="1" max="100" value="5" class="tool-input w-20 py-1.5 text-xs tabular-nums" />
       </label>
-      <label class="inline-flex items-center gap-1.5 text-xs text-slate-700 dark:text-slate-300">
+      <label class="inline-flex items-center gap-1.5 text-xs text-slate-700 dark:text-[#E2E8F0]">
         <input id="uh-uuid-upper" type="checkbox" class="rounded border-slate-300 text-teal-700 focus:ring-teal-700 dark:text-teal-400" />
         Uppercase
       </label>
       <button type="button" id="uh-uuid-gen" class="btn-primary">Generate</button>
       <button type="button" id="uh-uuid-copy" class="btn-secondary">Copy All</button>
     </div>
-    <textarea id="uh-uuid-out" rows="7" readonly spellcheck="false" class="tool-textarea bg-slate-50 font-mono dark:bg-slate-950/70"></textarea>
+    <textarea id="uh-uuid-out" rows="7" readonly spellcheck="false" class="tool-textarea bg-slate-50 font-mono dark:bg-[#0F1419]"></textarea>
   </div>
 
   <!-- Password Panel -->
   <div id="uh-panel-password" class="hidden space-y-4">
-    <div class="flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950/60">
+    <div class="flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-[#2E3A47] dark:bg-[#0F1419]">
       <code id="uh-pw-out" class="flex-1 break-all font-mono text-base font-semibold text-slate-950 dark:text-white">--</code>
       <button type="button" id="uh-pw-copy" class="btn-secondary">Copy</button>
       <button type="button" id="uh-pw-gen" class="btn-primary">Regenerate</button>
     </div>
 
-    <div class="flex flex-wrap items-center gap-4 text-xs text-slate-700 dark:text-slate-300">
+    <div class="flex flex-wrap items-center gap-4 text-xs text-slate-700 dark:text-[#E2E8F0]">
       <label class="inline-flex items-center gap-2">
         Length: <strong id="uh-pw-len-val" class="font-mono tabular-nums">20</strong>
         <input id="uh-pw-len" type="range" min="8" max="64" value="20" class="w-32 accent-teal-700 dark:accent-teal-400" />
@@ -55,7 +55,7 @@
   <div id="uh-panel-hash" class="hidden space-y-4">
     <div class="grid gap-4 sm:grid-cols-2">
       <div class="space-y-1.5">
-        <label for="uh-hash-alg" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Algorithm</label>
+        <label for="uh-hash-alg" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-[#CBD5E1]">Algorithm</label>
         <select id="uh-hash-alg" class="tool-input text-sm">
           <option value="SHA-256">SHA-256</option>
           <option value="SHA-512">SHA-512</option>
@@ -64,22 +64,22 @@
         </select>
       </div>
       <div class="space-y-1.5">
-        <label for="uh-hash-secret" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">HMAC Secret (optional)</label>
+        <label for="uh-hash-secret" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-[#CBD5E1]">HMAC Secret (optional)</label>
         <input id="uh-hash-secret" type="text" spellcheck="false" placeholder="Leave empty for plain digest" class="tool-input font-mono text-xs" />
       </div>
     </div>
 
     <div class="space-y-1.5">
-      <label for="uh-hash-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Input Text</label>
+      <label for="uh-hash-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-[#CBD5E1]">Input Text</label>
       <textarea id="uh-hash-input" rows="4" spellcheck="false" placeholder="Text to hash locally with Web Crypto..." class="tool-textarea"></textarea>
     </div>
 
     <div class="space-y-1.5">
       <div class="flex items-center justify-between">
-        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Hex Digest</span>
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-[#CBD5E1]">Hex Digest</span>
         <button type="button" id="uh-hash-copy" class="btn-ghost py-1 text-xs">Copy</button>
       </div>
-      <div id="uh-hash-out" class="break-all rounded-lg border border-slate-200 bg-slate-50 p-3 font-mono text-xs text-slate-900 dark:border-slate-800 dark:bg-slate-950/70 dark:text-slate-100">--</div>
+      <div id="uh-hash-out" class="break-all rounded-lg border border-slate-200 bg-slate-50 p-3 font-mono text-xs text-slate-900 dark:border-[#2E3A47] dark:bg-[#0F1419] dark:text-[#F8FAFC]">--</div>
     </div>
   </div>
 </div>
@@ -101,8 +101,8 @@
         const selected = t === tab;
         t.setAttribute('aria-selected', String(selected));
         t.className = selected
-          ? 'uh-tab rounded-md bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 shadow-xs dark:bg-slate-950 dark:text-white'
-          : 'uh-tab rounded-md px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white';
+          ? 'uh-tab rounded-md bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 shadow-xs dark:bg-[#0F1419] dark:text-white'
+          : 'uh-tab rounded-md px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 dark:text-[#CBD5E1] dark:hover:text-white';
       });
       Object.entries(panels).forEach(([k, el]) => {
         el.classList.toggle('hidden', k !== target);

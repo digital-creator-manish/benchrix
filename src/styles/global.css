@@ -23,13 +23,13 @@
 
   .dark {
     color-scheme: dark;
-    /* Graphite Studio (dark) */
-    --bg-canvas: #111315;
-    --bg-surface: #181b1f;
-    --bg-muted: #1f2329;
-    --border-subtle: #262a30;
-    --text-ink: #f3f4f6;
-    --text-muted: #9ca3af;
+    /* High-contrast Graphite Studio (dark) */
+    --bg-canvas: #0f1419;
+    --bg-surface: #161d24;
+    --bg-muted: #1e2832;
+    --border-subtle: #2e3a47;
+    --text-ink: #f8fafc;
+    --text-muted: #cbd5e1;
     --accent: #2dd4bf;
     --accent-hover: #5eead4;
   }
@@ -69,39 +69,39 @@
   }
 
   .category-developer {
-    @apply border-teal-200 bg-teal-50 text-teal-800 dark:border-teal-800/70 dark:bg-teal-950/60 dark:text-teal-300;
+    @apply border-teal-200 bg-teal-50 text-teal-800 dark:border-teal-500/40 dark:bg-teal-900/40 dark:text-teal-200;
   }
 
   .category-security {
-    @apply border-amber-200 bg-amber-50 text-[#B45309] dark:border-amber-900/70 dark:bg-amber-950/50 dark:text-amber-300;
+    @apply border-amber-200 bg-amber-50 text-[#B45309] dark:border-amber-500/40 dark:bg-amber-900/35 dark:text-amber-200;
   }
 
   .category-ai {
-    @apply border-sky-200 bg-sky-50 text-[#0369A1] dark:border-sky-900/70 dark:bg-sky-950/50 dark:text-sky-300;
+    @apply border-sky-200 bg-sky-50 text-[#0369A1] dark:border-sky-500/40 dark:bg-sky-900/35 dark:text-sky-200;
   }
 
   .stat-accent {
-    @apply border-teal-200 bg-teal-50/70 dark:border-teal-900/70 dark:bg-teal-950/35;
+    @apply border-teal-200 bg-teal-50/70 dark:border-teal-500/40 dark:bg-teal-950/50;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center rounded-md bg-teal-700 px-4 py-2 text-xs font-semibold text-white transition-all duration-150 ease-out hover:bg-teal-800 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2 dark:bg-teal-400 dark:text-[#111315] dark:hover:bg-teal-300 dark:focus-visible:ring-teal-400 dark:focus-visible:ring-offset-[#111315];
+    @apply inline-flex items-center justify-center rounded-md bg-teal-700 px-4 py-2 text-xs font-semibold text-white transition-all duration-150 ease-out hover:bg-teal-800 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2 dark:bg-teal-400 dark:text-[#0F1419] dark:hover:bg-teal-300 dark:focus-visible:ring-teal-400 dark:focus-visible:ring-offset-[#0F1419];
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center rounded-md border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-semibold text-[#0F172A] transition-all duration-150 ease-out hover:bg-slate-50 hover:border-slate-300 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 dark:border-[#262A30] dark:bg-[#181B1F] dark:text-[#F3F4F6] dark:hover:bg-[#1F2329] dark:focus-visible:ring-teal-400;
+    @apply inline-flex items-center justify-center rounded-md border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-semibold text-[#0F172A] transition-all duration-150 ease-out hover:bg-slate-50 hover:border-slate-300 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 dark:border-[#3B4A5A] dark:bg-[#1E2832] dark:text-[#F8FAFC] dark:hover:bg-[#273441] dark:hover:border-[#4D6073] dark:focus-visible:ring-teal-400;
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center rounded-md px-3 py-1.5 text-xs font-medium text-[#475569] transition-colors duration-150 ease-out hover:bg-slate-100 hover:text-[#0F172A] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 dark:text-[#9CA3AF] dark:hover:bg-[#1F2329] dark:hover:text-[#F3F4F6] dark:focus-visible:ring-teal-400;
+    @apply inline-flex items-center justify-center rounded-md px-3 py-1.5 text-xs font-medium text-[#475569] transition-colors duration-150 ease-out hover:bg-slate-100 hover:text-[#0F172A] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 dark:text-[#CBD5E1] dark:hover:bg-[#1E2832] dark:hover:text-white dark:focus-visible:ring-teal-400;
   }
 
   .tool-input {
-    @apply w-full rounded-md border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#0F172A] placeholder:text-slate-400 transition-colors duration-150 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/15 dark:border-[#262A30] dark:bg-[#111315] dark:text-[#F3F4F6] dark:placeholder:text-neutral-500 dark:focus:border-teal-400 dark:focus:ring-teal-400/20;
+    @apply w-full rounded-md border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#0F172A] placeholder:text-slate-400 transition-colors duration-150 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/15 dark:border-[#3B4A5A] dark:bg-[#0F1419] dark:text-[#F8FAFC] dark:placeholder:text-[#94A3B8] dark:focus:border-teal-400 dark:focus:ring-teal-400/25;
   }
 
   .tool-textarea {
-    @apply w-full rounded-md border border-[#E2E8F0] bg-white p-3 font-mono text-xs leading-relaxed text-[#0F172A] placeholder:text-slate-400 transition-colors duration-150 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/15 dark:border-[#262A30] dark:bg-[#111315] dark:text-[#F3F4F6] dark:placeholder:text-neutral-500 dark:focus:border-teal-400 dark:focus:ring-teal-400/20;
+    @apply w-full rounded-md border border-[#E2E8F0] bg-white p-3 font-mono text-xs leading-relaxed text-[#0F172A] placeholder:text-slate-400 transition-colors duration-150 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/15 dark:border-[#3B4A5A] dark:bg-[#0F1419] dark:text-[#F8FAFC] dark:placeholder:text-[#94A3B8] dark:focus:border-teal-400 dark:focus:ring-teal-400/25;
   }
 }
 
@@ -173,9 +173,9 @@
   overflow-x: auto;
   font-size: 0.8125rem;
   line-height: 1.6;
-  background-color: #111315;
-  color: #f3f4f6;
-  border: 1px solid #262a30;
+  background-color: #0F1419;
+  color: #f8fafc;
+  border: 1px solid #2e3a47;
 }
 
 .tech-prose :not(pre) > code {

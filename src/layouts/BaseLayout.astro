@@ -60,7 +60,7 @@ const jsonLdItems = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
       <script type="application/ld+json" set:html={JSON.stringify(item)} />
     ))}
   </head>
-  <body class="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A] dark:bg-[#111315] dark:text-[#F3F4F6]">
+  <body class="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A] dark:bg-[#0F1419] dark:text-[#F8FAFC]">
     <Header currentPath={Astro.url.pathname} />
     <main class="flex-1">
       <slot />

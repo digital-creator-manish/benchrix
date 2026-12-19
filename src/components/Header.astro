@@ -20,15 +20,15 @@ function isActive(href: string, path: string): boolean {
 }
 ---
 
-<header class="sticky top-0 z-40 border-b border-[#E2E8F0] bg-white dark:border-[#262A30] dark:bg-[#111315]">
+<header class="sticky top-0 z-40 border-b border-[#E2E8F0] bg-white dark:border-[#2E3A47] dark:bg-[#0F1419]">
   <div class="h-0.5 w-full bg-teal-700 dark:bg-teal-400"></div>
   <div class="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
     <div class="flex items-center gap-6">
       <a
         href="/"
-        class="flex items-center gap-2 rounded-md text-[#0F172A] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 dark:text-[#F3F4F6] dark:focus-visible:ring-teal-400"
+        class="flex items-center gap-2 rounded-md text-[#0F172A] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 dark:text-[#F8FAFC] dark:focus-visible:ring-teal-400"
       >
-        <span class="inline-flex h-6 w-6 items-center justify-center rounded bg-teal-700 text-white dark:bg-teal-400 dark:text-[#111315]">
+        <span class="inline-flex h-6 w-6 items-center justify-center rounded bg-teal-700 text-white dark:bg-teal-400 dark:text-[#0F1419]">
           <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
             <path d="M7 8h10M7 12h6M7 16h8" stroke-linecap="round" />
           </svg>
@@ -47,7 +47,7 @@ function isActive(href: string, path: string): boolean {
                 'rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors duration-150 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 dark:focus-visible:ring-teal-400',
                 active
                   ? 'text-teal-700 dark:text-teal-400'
-                  : 'text-[#475569] hover:bg-slate-100 hover:text-[#0F172A] dark:text-[#9CA3AF] dark:hover:bg-[#181B1F] dark:hover:text-[#F3F4F6]',
+                  : 'text-[#475569] hover:bg-slate-100 hover:text-[#0F172A] dark:text-[#CBD5E1] dark:hover:bg-[#161D24] dark:hover:text-[#F8FAFC]',
               ]}
             >
               {link.label}
@@ -62,7 +62,7 @@ function isActive(href: string, path: string): boolean {
         type="button"
         id="theme-toggle"
         aria-label="Toggle dark mode"
-        class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[#E2E8F0] bg-white text-[#475569] transition-colors duration-150 ease-out hover:bg-slate-100 hover:text-[#0F172A] active:scale-[0.96] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 dark:border-[#262A30] dark:bg-[#181B1F] dark:text-[#9CA3AF] dark:hover:bg-[#1F2329] dark:hover:text-[#F3F4F6] dark:focus-visible:ring-teal-400"
+        class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[#E2E8F0] bg-white text-[#475569] transition-colors duration-150 ease-out hover:bg-slate-100 hover:text-[#0F172A] active:scale-[0.96] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 dark:border-[#2E3A47] dark:bg-[#161D24] dark:text-[#CBD5E1] dark:hover:bg-[#1E2832] dark:hover:text-[#F8FAFC] dark:focus-visible:ring-teal-400"
       >
         <svg class="hidden h-4 w-4 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <circle cx="12" cy="12" r="4" />
@@ -79,7 +79,7 @@ function isActive(href: string, path: string): boolean {
         aria-label="Open navigation menu"
         aria-expanded="false"
         aria-controls="mobile-nav"
-        class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[#E2E8F0] bg-white text-[#475569] hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 md:hidden dark:border-[#262A30] dark:bg-[#181B1F] dark:text-[#9CA3AF] dark:focus-visible:ring-teal-400"
+        class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[#E2E8F0] bg-white text-[#475569] hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 md:hidden dark:border-[#2E3A47] dark:bg-[#161D24] dark:text-[#CBD5E1] dark:focus-visible:ring-teal-400"
       >
         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" />
@@ -89,7 +89,7 @@ function isActive(href: string, path: string): boolean {
   </div>
 
   <!-- Secondary bar: direct links to all tools -->
-  <div class="hidden border-t border-[#E2E8F0] bg-slate-100/90 md:block dark:border-[#262A30] dark:bg-[#181B1F]">
+  <div class="hidden border-t border-[#E2E8F0] bg-slate-100/90 md:block dark:border-[#2E3A47] dark:bg-[#161D24]">
     <nav aria-label="Tools" class="mx-auto flex max-w-6xl items-center gap-1 overflow-x-auto px-4 py-1.5 sm:px-6">
       {ALL_TOOLS.map((tool) => {
         const href = `/tools/${tool.slug}`;
@@ -101,8 +101,8 @@ function isActive(href: string, path: string): boolean {
             class:list={[
               'shrink-0 rounded-md px-2.5 py-1 text-xs font-medium transition-colors duration-150 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 dark:focus-visible:ring-teal-400',
               active
-                ? 'bg-teal-700 text-white dark:bg-teal-400 dark:text-[#111315]'
-                : 'text-[#475569] hover:bg-slate-200/70 hover:text-[#0F172A] dark:text-[#9CA3AF] dark:hover:bg-[#1F2329] dark:hover:text-[#F3F4F6]',
+                ? 'bg-teal-700 text-white dark:bg-teal-400 dark:text-[#0F1419]'
+                : 'text-[#475569] hover:bg-slate-200/70 hover:text-[#0F172A] dark:text-[#CBD5E1] dark:hover:bg-[#1E2832] dark:hover:text-[#F8FAFC]',
             ]}
           >
             {TOOL_NAV_LABELS[tool.slug] ?? tool.shortName}
@@ -113,7 +113,7 @@ function isActive(href: string, path: string): boolean {
   </div>
 
   <!-- Mobile menu with all tools -->
-  <nav id="mobile-nav" aria-label="Mobile" class="hidden border-t border-[#E2E8F0] bg-white px-4 py-3 md:hidden dark:border-[#262A30] dark:bg-[#111315]">
+  <nav id="mobile-nav" aria-label="Mobile" class="hidden border-t border-[#E2E8F0] bg-white px-4 py-3 md:hidden dark:border-[#2E3A47] dark:bg-[#0F1419]">
     <div class="flex flex-col gap-1">
       {navLinks.map((link) => {
         const active = isActive(link.href, currentPath);
@@ -125,7 +125,7 @@ function isActive(href: string, path: string): boolean {
               'rounded-md px-3 py-2 text-sm font-medium',
               active
                 ? 'bg-teal-50 text-teal-800 dark:bg-teal-950/60 dark:text-teal-300'
-                : 'text-[#475569] hover:bg-slate-100 dark:text-[#9CA3AF] dark:hover:bg-[#181B1F]',
+                : 'text-[#475569] hover:bg-slate-100 dark:text-[#CBD5E1] dark:hover:bg-[#161D24]',
             ]}
           >
             {link.label}
@@ -133,7 +133,7 @@ function isActive(href: string, path: string): boolean {
         );
       })}
 
-      <div class="mt-2 border-t border-[#E2E8F0] pt-2 dark:border-[#262A30]">
+      <div class="mt-2 border-t border-[#E2E8F0] pt-2 dark:border-[#2E3A47]">
         <div class="eyebrow px-3 pb-1.5">Tools</div>
         <div class="grid grid-cols-2 gap-1">
           {ALL_TOOLS.map((tool) => {
@@ -146,8 +146,8 @@ function isActive(href: string, path: string): boolean {
                 class:list={[
                   'rounded-md px-3 py-2 text-xs font-medium',
                   active
-                    ? 'bg-teal-700 text-white dark:bg-teal-400 dark:text-[#111315]'
-                    : 'text-[#475569] hover:bg-slate-100 dark:text-[#9CA3AF] dark:hover:bg-[#181B1F]',
+                    ? 'bg-teal-700 text-white dark:bg-teal-400 dark:text-[#0F1419]'
+                    : 'text-[#475569] hover:bg-slate-100 dark:text-[#CBD5E1] dark:hover:bg-[#161D24]',
                 ]}
               >
                 {TOOL_NAV_LABELS[tool.slug] ?? tool.shortName}

@@ -41,10 +41,10 @@ const initialRows = calculateModelCosts({
   <div class="grid gap-5 lg:grid-cols-12">
     <div class="space-y-3 lg:col-span-7">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <label for="llm-prompt-input" class="text-xs font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#9CA3AF]">
+        <label for="llm-prompt-input" class="text-xs font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#CBD5E1]">
           Prompt Text
         </label>
-        <label class="inline-flex cursor-pointer items-center gap-1.5 text-xs text-[#475569] dark:text-[#9CA3AF]">
+        <label class="inline-flex cursor-pointer items-center gap-1.5 text-xs text-[#475569] dark:text-[#CBD5E1]">
           <input type="checkbox" id="llm-sync-tokens" checked class="accent-teal-700 dark:accent-teal-400" />
           Sync to input tokens
         </label>
@@ -58,26 +58,26 @@ const initialRows = calculateModelCosts({
 
       <div class="grid grid-cols-3 gap-3">
         <div class="stat-accent rounded-md border p-3">
-          <div class="text-[11px] font-medium uppercase tracking-[0.06em] text-[#475569] dark:text-[#9CA3AF]">Est. Tokens</div>
-          <div id="llm-stat-tokens" class="mt-1 font-mono text-lg font-bold tabular-nums text-[#0F172A] dark:text-[#F3F4F6]">{initialEstimate.estimatedTokens}</div>
+          <div class="text-[11px] font-medium uppercase tracking-[0.06em] text-[#475569] dark:text-[#CBD5E1]">Est. Tokens</div>
+          <div id="llm-stat-tokens" class="mt-1 font-mono text-lg font-bold tabular-nums text-[#0F172A] dark:text-[#F8FAFC]">{initialEstimate.estimatedTokens}</div>
         </div>
         <div class="stat-accent rounded-md border p-3">
-          <div class="text-[11px] font-medium uppercase tracking-[0.06em] text-[#475569] dark:text-[#9CA3AF]">Characters</div>
-          <div id="llm-stat-chars" class="mt-1 font-mono text-lg font-bold tabular-nums text-[#0F172A] dark:text-[#F3F4F6]">{initialEstimate.chars}</div>
+          <div class="text-[11px] font-medium uppercase tracking-[0.06em] text-[#475569] dark:text-[#CBD5E1]">Characters</div>
+          <div id="llm-stat-chars" class="mt-1 font-mono text-lg font-bold tabular-nums text-[#0F172A] dark:text-[#F8FAFC]">{initialEstimate.chars}</div>
         </div>
         <div class="stat-accent rounded-md border p-3">
-          <div class="text-[11px] font-medium uppercase tracking-[0.06em] text-[#475569] dark:text-[#9CA3AF]">Words</div>
-          <div id="llm-stat-words" class="mt-1 font-mono text-lg font-bold tabular-nums text-[#0F172A] dark:text-[#F3F4F6]">{initialEstimate.words}</div>
+          <div class="text-[11px] font-medium uppercase tracking-[0.06em] text-[#475569] dark:text-[#CBD5E1]">Words</div>
+          <div id="llm-stat-words" class="mt-1 font-mono text-lg font-bold tabular-nums text-[#0F172A] dark:text-[#F8FAFC]">{initialEstimate.words}</div>
         </div>
       </div>
     </div>
 
-    <div class="space-y-4 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] p-4 lg:col-span-5 dark:border-[#262A30] dark:bg-[#111315]">
-      <h2 class="text-xs font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#9CA3AF]">Usage</h2>
+    <div class="space-y-4 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] p-4 lg:col-span-5 dark:border-[#2E3A47] dark:bg-[#0F1419]">
+      <h2 class="text-xs font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#CBD5E1]">Usage</h2>
 
       <div class="grid grid-cols-2 gap-3">
         <div>
-          <label for="llm-input-tokens" class="block text-xs font-medium text-[#475569] dark:text-[#9CA3AF]">
+          <label for="llm-input-tokens" class="block text-xs font-medium text-[#475569] dark:text-[#CBD5E1]">
             Input Tokens
           </label>
           <input
@@ -90,7 +90,7 @@ const initialRows = calculateModelCosts({
           />
         </div>
         <div>
-          <label for="llm-output-tokens" class="block text-xs font-medium text-[#475569] dark:text-[#9CA3AF]">
+          <label for="llm-output-tokens" class="block text-xs font-medium text-[#475569] dark:text-[#CBD5E1]">
             Output Tokens
           </label>
           <input
@@ -105,9 +105,9 @@ const initialRows = calculateModelCosts({
       </div>
 
       <div>
-        <div class="flex items-center justify-between text-xs font-medium text-[#475569] dark:text-[#9CA3AF]">
+        <div class="flex items-center justify-between text-xs font-medium text-[#475569] dark:text-[#CBD5E1]">
           <label for="llm-cache-ratio">Cached Input Ratio</label>
-          <span id="llm-cache-label" class="font-mono font-semibold text-[#0F172A] dark:text-[#F3F4F6]">25%</span>
+          <span id="llm-cache-label" class="font-mono font-semibold text-[#0F172A] dark:text-[#F8FAFC]">25%</span>
         </div>
         <input
           id="llm-cache-ratio"
@@ -121,7 +121,7 @@ const initialRows = calculateModelCosts({
       </div>
 
       <div>
-        <label for="llm-daily-requests" class="block text-xs font-medium text-[#475569] dark:text-[#9CA3AF]">
+        <label for="llm-daily-requests" class="block text-xs font-medium text-[#475569] dark:text-[#CBD5E1]">
           Requests per Day
         </label>
         <input
@@ -134,33 +134,33 @@ const initialRows = calculateModelCosts({
         />
       </div>
 
-      <p class="font-mono text-[11px] text-[#475569] dark:text-[#9CA3AF]">
+      <p class="font-mono text-[11px] text-[#475569] dark:text-[#CBD5E1]">
         Pricing snapshot: {LLM_PRICING_UPDATED_AT} ({LLM_PRICING_CATALOG.length} models)
       </p>
     </div>
   </div>
 
-  <div class="overflow-x-auto rounded-md border border-[#E2E8F0] dark:border-[#262A30]">
+  <div class="overflow-x-auto rounded-md border border-[#E2E8F0] dark:border-[#2E3A47]">
     <table class="w-full border-collapse text-left text-xs sm:text-sm">
-      <thead class="bg-[#F8FAFC] text-[#475569] dark:bg-[#111315] dark:text-[#9CA3AF]">
+      <thead class="bg-[#F8FAFC] text-[#475569] dark:bg-[#0F1419] dark:text-[#CBD5E1]">
         <tr>
-          <th class="border-b border-[#E2E8F0] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.06em] dark:border-[#262A30]">Model</th>
-          <th class="border-b border-[#E2E8F0] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.06em] dark:border-[#262A30]">Per Request</th>
-          <th class="border-b border-[#E2E8F0] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.06em] dark:border-[#262A30]">Monthly (30d)</th>
-          <th class="border-b border-[#E2E8F0] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.06em] dark:border-[#262A30]">Cache Savings</th>
+          <th class="border-b border-[#E2E8F0] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.06em] dark:border-[#2E3A47]">Model</th>
+          <th class="border-b border-[#E2E8F0] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.06em] dark:border-[#2E3A47]">Per Request</th>
+          <th class="border-b border-[#E2E8F0] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.06em] dark:border-[#2E3A47]">Monthly (30d)</th>
+          <th class="border-b border-[#E2E8F0] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.06em] dark:border-[#2E3A47]">Cache Savings</th>
         </tr>
       </thead>
-      <tbody id="llm-table-body" class="divide-y divide-[#E2E8F0] font-mono tabular-nums dark:divide-[#262A30]">
+      <tbody id="llm-table-body" class="divide-y divide-[#E2E8F0] font-mono tabular-nums dark:divide-[#2E3A47]">
         {initialRows.map((row) => (
-          <tr class="transition-colors hover:bg-[#F8FAFC] dark:hover:bg-[#1F2329]">
+          <tr class="transition-colors hover:bg-[#F8FAFC] dark:hover:bg-[#1E2832]">
             <td class="px-4 py-3 font-sans">
-              <div class="font-semibold text-[#0F172A] dark:text-[#F3F4F6]">{row.model.provider} — {row.model.name}</div>
-              <div class="mt-0.5 font-mono text-[11px] text-[#475569] dark:text-[#9CA3AF]">
+              <div class="font-semibold text-[#0F172A] dark:text-[#F8FAFC]">{row.model.provider} — {row.model.name}</div>
+              <div class="mt-0.5 font-mono text-[11px] text-[#475569] dark:text-[#CBD5E1]">
                 ${row.model.inputPerMillionUsd.toFixed(2)} in / ${row.model.cachedInputPerMillionUsd.toFixed(2)} cached / ${row.model.outputPerMillionUsd.toFixed(2)} out per 1M
               </div>
             </td>
-            <td class="px-4 py-3 text-[#475569] dark:text-[#9CA3AF]">${row.perRequestUsd.toFixed(6)}</td>
-            <td class="px-4 py-3 font-semibold text-[#0F172A] dark:text-[#F3F4F6]">${row.monthlyUsd.toFixed(2)}</td>
+            <td class="px-4 py-3 text-[#475569] dark:text-[#CBD5E1]">${row.perRequestUsd.toFixed(6)}</td>
+            <td class="px-4 py-3 font-semibold text-[#0F172A] dark:text-[#F8FAFC]">${row.monthlyUsd.toFixed(2)}</td>
             <td class="px-4 py-3 font-medium text-[#15803D] dark:text-green-400">${row.monthlyCacheSavingsUsd.toFixed(2)}</td>
           </tr>
         ))}
@@ -250,24 +250,24 @@ const initialRows = calculateModelCosts({
     tbodyEl.textContent = '';
     for (const row of rows) {
       const tr = document.createElement('tr');
-      tr.className = 'transition-colors hover:bg-[#F8FAFC] dark:hover:bg-[#1F2329]';
+      tr.className = 'transition-colors hover:bg-[#F8FAFC] dark:hover:bg-[#1E2832]';
 
       const tdModel = document.createElement('td');
       tdModel.className = 'px-4 py-3 font-sans';
       const title = document.createElement('div');
-      title.className = 'font-semibold text-[#0F172A] dark:text-[#F3F4F6]';
+      title.className = 'font-semibold text-[#0F172A] dark:text-[#F8FAFC]';
       title.textContent = `${row.model.provider} — ${row.model.name}`;
       const sub = document.createElement('div');
-      sub.className = 'mt-0.5 font-mono text-[11px] text-[#475569] dark:text-[#9CA3AF]';
+      sub.className = 'mt-0.5 font-mono text-[11px] text-[#475569] dark:text-[#CBD5E1]';
       sub.textContent = `$${row.model.inputPerMillionUsd.toFixed(2)} in / $${row.model.cachedInputPerMillionUsd.toFixed(2)} cached / $${row.model.outputPerMillionUsd.toFixed(2)} out per 1M`;
       tdModel.append(title, sub);
 
       const tdReq = document.createElement('td');
-      tdReq.className = 'px-4 py-3 text-[#475569] dark:text-[#9CA3AF]';
+      tdReq.className = 'px-4 py-3 text-[#475569] dark:text-[#CBD5E1]';
       tdReq.textContent = `$${row.perRequestUsd.toFixed(6)}`;
 
       const tdMo = document.createElement('td');
-      tdMo.className = 'px-4 py-3 font-semibold text-[#0F172A] dark:text-[#F3F4F6]';
+      tdMo.className = 'px-4 py-3 font-semibold text-[#0F172A] dark:text-[#F8FAFC]';
       tdMo.textContent = `$${row.monthlyUsd.toFixed(2)}`;
 
       const tdSave = document.createElement('td');

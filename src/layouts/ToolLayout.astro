@@ -45,11 +45,11 @@ const softwareAppJsonLd = {
   jsonLd={softwareAppJsonLd}
 >
   <div class="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-10">
-    <nav aria-label="Breadcrumb" class="mb-4 flex items-center justify-between gap-2 text-xs text-[#475569] dark:text-[#9CA3AF]">
+    <nav aria-label="Breadcrumb" class="mb-4 flex items-center justify-between gap-2 text-xs text-[#475569] dark:text-[#CBD5E1]">
       <ol class="flex flex-wrap items-center gap-1.5">
         <li><a href="/" class="transition-colors hover:text-teal-700 dark:hover:text-teal-400">Tools</a></li>
         <li aria-hidden="true">/</li>
-        <li class="font-medium text-[#0F172A] dark:text-[#F3F4F6]">{tool.shortName}</li>
+        <li class="font-medium text-[#0F172A] dark:text-[#F8FAFC]">{tool.shortName}</li>
       </ol>
       <a href={`/guides/${tool.slug}`} class="shrink-0 font-medium text-teal-700 hover:underline dark:text-teal-400">
         Read guide &rarr;
@@ -58,10 +58,10 @@ const softwareAppJsonLd = {
 
     <header class="mb-6">
       <span class={categoryPillClass[tool.category] ?? 'category-pill category-developer'}>{tool.category}</span>
-      <h1 class="mt-2.5 text-2xl font-bold tracking-[-0.03em] text-[#0F172A] sm:text-3xl dark:text-[#F3F4F6]">
+      <h1 class="mt-2.5 text-2xl font-bold tracking-[-0.03em] text-[#0F172A] sm:text-3xl dark:text-[#F8FAFC]">
         {tool.title}
       </h1>
-      <p class="mt-1.5 max-w-prose text-[15px] leading-relaxed text-[#475569] dark:text-[#9CA3AF]">
+      <p class="mt-1.5 max-w-prose text-[15px] leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
         {tool.tagline}
       </p>
     </header>

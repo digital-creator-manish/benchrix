@@ -17,12 +17,12 @@ const categoryPillClass: Record<string, string> = {
   description="Browse all Benchrix developer, security, and AI utilities. Crisp, fast, and browser-first."
 >
   <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-    <header class="border-b border-[#E2E8F0] pb-6 dark:border-[#262A30]">
+    <header class="border-b border-[#E2E8F0] pb-6 dark:border-[#2E3A47]">
       <div class="eyebrow">Browse</div>
-      <h1 class="mt-1.5 text-3xl font-bold tracking-[-0.03em] text-[#0F172A] dark:text-[#F3F4F6]">
+      <h1 class="mt-1.5 text-3xl font-bold tracking-[-0.03em] text-[#0F172A] dark:text-[#F8FAFC]">
         All Tools
       </h1>
-      <p class="mt-2 max-w-[56ch] text-[15px] text-[#475569] dark:text-[#9CA3AF]">
+      <p class="mt-2 max-w-[56ch] text-[15px] text-[#475569] dark:text-[#CBD5E1]">
         Free tools that work right in your browser.
       </p>
 
@@ -31,7 +31,7 @@ const categoryPillClass: Record<string, string> = {
           <button
             type="button"
             data-cat-filter="all"
-            class="cat-btn rounded-md bg-teal-700 px-3 py-1.5 text-xs font-semibold text-white transition-all duration-150 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 dark:bg-teal-400 dark:text-[#111315] dark:focus-visible:ring-teal-400"
+            class="cat-btn rounded-md bg-teal-700 px-3 py-1.5 text-xs font-semibold text-white transition-all duration-150 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 dark:bg-teal-400 dark:text-[#0F1419] dark:focus-visible:ring-teal-400"
           >
             All
           </button>
@@ -39,7 +39,7 @@ const categoryPillClass: Record<string, string> = {
             <button
               type="button"
               data-cat-filter={cat}
-              class="cat-btn rounded-md border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-medium text-[#475569] transition-all duration-150 hover:bg-slate-50 hover:text-[#0F172A] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 dark:border-[#262A30] dark:bg-[#181B1F] dark:text-[#9CA3AF] dark:hover:bg-[#1F2329] dark:hover:text-[#F3F4F6] dark:focus-visible:ring-teal-400"
+              class="cat-btn rounded-md border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-medium text-[#475569] transition-all duration-150 hover:bg-slate-50 hover:text-[#0F172A] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 dark:border-[#2E3A47] dark:bg-[#161D24] dark:text-[#CBD5E1] dark:hover:bg-[#1E2832] dark:hover:text-[#F8FAFC] dark:focus-visible:ring-teal-400"
             >
               {cat}
             </button>
@@ -58,26 +58,26 @@ const categoryPillClass: Record<string, string> = {
       </div>
     </header>
 
-    <div id="tools-grid" class="surface-card mt-6 divide-y divide-[#E2E8F0] overflow-hidden rounded-lg dark:divide-[#262A30]">
+    <div id="tools-grid" class="surface-card mt-6 divide-y divide-[#E2E8F0] overflow-hidden rounded-lg dark:divide-[#2E3A47]">
       {ALL_TOOLS.map((tool) => (
         <a
           href={`/tools/${tool.slug}`}
           data-tool-card
           data-category={tool.category}
           data-search={`${tool.title} ${tool.tagline} ${tool.tags.join(' ')} ${tool.executionMode}`.toLowerCase()}
-          class="group flex flex-col gap-2 p-5 transition-colors duration-150 ease-out hover:bg-[#F8FAFC] sm:flex-row sm:items-center sm:justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-700 dark:hover:bg-[#1F2329] dark:focus-visible:ring-teal-400"
+          class="group flex flex-col gap-2 p-5 transition-colors duration-150 ease-out hover:bg-[#F8FAFC] sm:flex-row sm:items-center sm:justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-700 dark:hover:bg-[#1E2832] dark:focus-visible:ring-teal-400"
         >
           <div>
-            <h2 class="text-[15px] font-semibold tracking-tight text-[#0F172A] group-hover:text-teal-700 dark:text-[#F3F4F6] dark:group-hover:text-teal-400">
+            <h2 class="text-[15px] font-semibold tracking-tight text-[#0F172A] group-hover:text-teal-700 dark:text-[#F8FAFC] dark:group-hover:text-teal-400">
               {tool.title}
             </h2>
-            <p class="mt-0.5 text-xs text-[#475569] dark:text-[#9CA3AF]">
+            <p class="mt-0.5 text-xs text-[#475569] dark:text-[#CBD5E1]">
               {tool.tagline}
             </p>
           </div>
           <div class="flex shrink-0 items-center gap-4 font-mono text-[11px]">
             <span class={categoryPillClass[tool.category] ?? 'category-pill category-developer'}>{tool.category}</span>
-            <span class="text-[#475569] transition-transform duration-150 ease-out group-hover:translate-x-0.5 group-hover:text-teal-700 dark:text-[#9CA3AF] dark:group-hover:text-teal-400">
+            <span class="text-[#475569] transition-transform duration-150 ease-out group-hover:translate-x-0.5 group-hover:text-teal-700 dark:text-[#CBD5E1] dark:group-hover:text-teal-400">
               Open &rarr;
             </span>
           </div>
@@ -85,7 +85,7 @@ const categoryPillClass: Record<string, string> = {
       ))}
     </div>
 
-    <div id="tools-empty" class="mt-8 hidden rounded-lg border border-dashed border-[#E2E8F0] p-8 text-center text-sm text-[#475569] dark:border-[#262A30] dark:text-[#9CA3AF]">
+    <div id="tools-empty" class="mt-8 hidden rounded-lg border border-dashed border-[#E2E8F0] p-8 text-center text-sm text-[#475569] dark:border-[#2E3A47] dark:text-[#CBD5E1]">
       No tools matched the current filter.
     </div>
   </div>
@@ -118,8 +118,8 @@ const categoryPillClass: Record<string, string> = {
         buttons.forEach(function (b) {
           const selected = b === btn;
           b.className = selected
-            ? 'cat-btn rounded-md bg-teal-700 px-3 py-1.5 text-xs font-semibold text-white transition-all duration-150 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 dark:bg-teal-400 dark:text-[#111315] dark:focus-visible:ring-teal-400'
-            : 'cat-btn rounded-md border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-medium text-[#475569] transition-all duration-150 hover:bg-slate-50 hover:text-[#0F172A] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 dark:border-[#262A30] dark:bg-[#181B1F] dark:text-[#9CA3AF] dark:hover:bg-[#1F2329] dark:hover:text-[#F3F4F6] dark:focus-visible:ring-teal-400';
+            ? 'cat-btn rounded-md bg-teal-700 px-3 py-1.5 text-xs font-semibold text-white transition-all duration-150 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 dark:bg-teal-400 dark:text-[#0F1419] dark:focus-visible:ring-teal-400'
+            : 'cat-btn rounded-md border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-medium text-[#475569] transition-all duration-150 hover:bg-slate-50 hover:text-[#0F172A] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 dark:border-[#2E3A47] dark:bg-[#161D24] dark:text-[#CBD5E1] dark:hover:bg-[#1E2832] dark:hover:text-[#F8FAFC] dark:focus-visible:ring-teal-400';
         });
         applyFilter();
       });

@@ -29,7 +29,7 @@ const initialDecoded = decodeJwt(defaultToken, 1770000000);
   <div class="grid gap-5 lg:grid-cols-12">
     <div class="space-y-4 lg:col-span-5">
       <div>
-        <label for="jwt-token" class="block text-xs font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#9CA3AF]">
+        <label for="jwt-token" class="block text-xs font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#CBD5E1]">
           Encoded JWT
         </label>
         <textarea
@@ -40,36 +40,36 @@ const initialDecoded = decodeJwt(defaultToken, 1770000000);
         >{defaultToken}</textarea>
       </div>
 
-      <div class="rounded-md border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 dark:border-[#262A30] dark:bg-[#111315]">
+      <div class="rounded-md border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 dark:border-[#2E3A47] dark:bg-[#0F1419]">
         <div class="flex items-center justify-between gap-2">
-          <h3 class="text-xs font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#9CA3AF]">Timestamps</h3>
+          <h3 class="text-xs font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#CBD5E1]">Timestamps</h3>
           <span id="jwt-time-badge" class="rounded bg-teal-50 px-2 py-0.5 font-mono text-[11px] font-semibold text-teal-800 dark:bg-teal-950/60 dark:text-teal-300">
             {initialDecoded.status}
           </span>
         </div>
-        <div id="jwt-timestamps" class="mt-2.5 space-y-1.5 font-mono text-xs text-[#0F172A] dark:text-[#F3F4F6]">
+        <div id="jwt-timestamps" class="mt-2.5 space-y-1.5 font-mono text-xs text-[#0F172A] dark:text-[#F8FAFC]">
           {initialDecoded.timestamps.map((t) => (
-            <div class="flex flex-wrap justify-between gap-2 border-b border-[#E2E8F0] pb-1 last:border-b-0 dark:border-[#262A30]">
+            <div class="flex flex-wrap justify-between gap-2 border-b border-[#E2E8F0] pb-1 last:border-b-0 dark:border-[#2E3A47]">
               <span class="font-semibold">{t.claim} ({t.unix})</span>
-              <span class="text-[#475569] dark:text-[#9CA3AF]">{t.utcIso}</span>
+              <span class="text-[#475569] dark:text-[#CBD5E1]">{t.utcIso}</span>
             </div>
           ))}
         </div>
-        <p id="jwt-time-detail" class="mt-2 text-xs text-[#475569] dark:text-[#9CA3AF]">{initialDecoded.statusDetail}</p>
+        <p id="jwt-time-detail" class="mt-2 text-xs text-[#475569] dark:text-[#CBD5E1]">{initialDecoded.statusDetail}</p>
       </div>
 
-      <details id="jwt-verify-details" class="rounded-md border border-[#E2E8F0] bg-[#F8FAFC] dark:border-[#262A30] dark:bg-[#111315]">
-        <summary class="cursor-pointer select-none px-3.5 py-2.5 text-xs font-semibold uppercase tracking-[0.06em] text-[#0F172A] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-700 dark:text-[#F3F4F6] dark:focus-visible:ring-teal-400">
+      <details id="jwt-verify-details" class="rounded-md border border-[#E2E8F0] bg-[#F8FAFC] dark:border-[#2E3A47] dark:bg-[#0F1419]">
+        <summary class="cursor-pointer select-none px-3.5 py-2.5 text-xs font-semibold uppercase tracking-[0.06em] text-[#0F172A] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-700 dark:text-[#F8FAFC] dark:focus-visible:ring-teal-400">
           Verify Signature (Optional)
         </summary>
-        <div class="space-y-3 border-t border-[#E2E8F0] p-3.5 dark:border-[#262A30]">
+        <div class="space-y-3 border-t border-[#E2E8F0] p-3.5 dark:border-[#2E3A47]">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="flex gap-3">
-              <label class="inline-flex cursor-pointer items-center gap-1.5 text-[#475569] dark:text-[#9CA3AF]">
+              <label class="inline-flex cursor-pointer items-center gap-1.5 text-[#475569] dark:text-[#CBD5E1]">
                 <input type="radio" name="jwt-verify-mode" value="pem" checked class="accent-teal-700 dark:accent-teal-400" />
                 PEM Key
               </label>
-              <label class="inline-flex cursor-pointer items-center gap-1.5 text-[#475569] dark:text-[#9CA3AF]">
+              <label class="inline-flex cursor-pointer items-center gap-1.5 text-[#475569] dark:text-[#CBD5E1]">
                 <input type="radio" name="jwt-verify-mode" value="jwks" class="accent-teal-700 dark:accent-teal-400" />
                 JWKS URL
               </label>
@@ -80,7 +80,7 @@ const initialDecoded = decodeJwt(defaultToken, 1770000000);
           </div>
 
           <div id="jwt-pem-panel">
-            <label for="jwt-pem" class="block text-xs text-[#475569] dark:text-[#9CA3AF]">
+            <label for="jwt-pem" class="block text-xs text-[#475569] dark:text-[#CBD5E1]">
               SPKI Public Key (PEM)
             </label>
             <textarea
@@ -93,7 +93,7 @@ const initialDecoded = decodeJwt(defaultToken, 1770000000);
           </div>
 
           <div id="jwt-jwks-panel" class="hidden">
-            <label for="jwt-jwks-url" class="block text-xs text-[#475569] dark:text-[#9CA3AF]">
+            <label for="jwt-jwks-url" class="block text-xs text-[#475569] dark:text-[#CBD5E1]">
               JWKS Endpoint URL
             </label>
             <input
@@ -109,7 +109,7 @@ const initialDecoded = decodeJwt(defaultToken, 1770000000);
             <button type="button" id="jwt-verify-btn" class="btn-primary">
               Verify Signature
             </button>
-            <span id="jwt-verify-result" class="font-mono text-xs text-[#475569] dark:text-[#9CA3AF]">
+            <span id="jwt-verify-result" class="font-mono text-xs text-[#475569] dark:text-[#CBD5E1]">
               Ready
             </span>
           </div>
@@ -118,19 +118,19 @@ const initialDecoded = decodeJwt(defaultToken, 1770000000);
     </div>
 
     <div class="space-y-4 lg:col-span-7">
-      <div class="rounded-md border border-[#E2E8F0] p-4 dark:border-[#262A30]">
+      <div class="rounded-md border border-[#E2E8F0] p-4 dark:border-[#2E3A47]">
         <div class="flex items-center justify-between">
-          <h3 class="text-xs font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#9CA3AF]">Header</h3>
-          <span id="jwt-alg-badge" class="rounded bg-[#F1F5F9] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#0F172A] dark:bg-[#1F2329] dark:text-[#F3F4F6]">
+          <h3 class="text-xs font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#CBD5E1]">Header</h3>
+          <span id="jwt-alg-badge" class="rounded bg-[#F1F5F9] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#0F172A] dark:bg-[#1E2832] dark:text-[#F8FAFC]">
             alg: {initialDecoded.alg}
           </span>
         </div>
-        <pre id="jwt-header-out" class="mt-2 overflow-x-auto rounded-md border border-[#262A30] bg-[#111315] p-3 font-mono text-xs leading-relaxed text-[#F3F4F6]">{JSON.stringify(initialDecoded.header, null, 2)}</pre>
+        <pre id="jwt-header-out" class="mt-2 overflow-x-auto rounded-md border border-[#2E3A47] bg-[#0F1419] p-3 font-mono text-xs leading-relaxed text-[#F8FAFC]">{JSON.stringify(initialDecoded.header, null, 2)}</pre>
       </div>
 
-      <div class="rounded-md border border-[#E2E8F0] p-4 dark:border-[#262A30]">
-        <h3 class="text-xs font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#9CA3AF]">Payload Claims</h3>
-        <pre id="jwt-payload-out" class="mt-2 overflow-x-auto rounded-md border border-[#262A30] bg-[#111315] p-3 font-mono text-xs leading-relaxed text-[#F3F4F6]">{JSON.stringify(initialDecoded.payload, null, 2)}</pre>
+      <div class="rounded-md border border-[#E2E8F0] p-4 dark:border-[#2E3A47]">
+        <h3 class="text-xs font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#CBD5E1]">Payload Claims</h3>
+        <pre id="jwt-payload-out" class="mt-2 overflow-x-auto rounded-md border border-[#2E3A47] bg-[#0F1419] p-3 font-mono text-xs leading-relaxed text-[#F8FAFC]">{JSON.stringify(initialDecoded.payload, null, 2)}</pre>
       </div>
     </div>
   </div>
@@ -179,7 +179,7 @@ const initialDecoded = decodeJwt(defaultToken, 1770000000);
     timestampsEl.textContent = '';
     if (timestamps.length === 0) {
       const empty = document.createElement('div');
-      empty.className = 'text-[#475569] dark:text-[#9CA3AF]';
+      empty.className = 'text-[#475569] dark:text-[#CBD5E1]';
       empty.textContent = 'No iat, nbf, or exp timestamps found.';
       timestampsEl.appendChild(empty);
       return;
@@ -187,14 +187,14 @@ const initialDecoded = decodeJwt(defaultToken, 1770000000);
 
     for (const t of timestamps) {
       const row = document.createElement('div');
-      row.className = 'flex flex-wrap justify-between gap-2 border-b border-[#E2E8F0] pb-1 last:border-b-0 dark:border-[#262A30]';
+      row.className = 'flex flex-wrap justify-between gap-2 border-b border-[#E2E8F0] pb-1 last:border-b-0 dark:border-[#2E3A47]';
 
       const left = document.createElement('span');
       left.className = 'font-semibold';
       left.textContent = `${t.claim} (${t.unix})`;
 
       const right = document.createElement('span');
-      right.className = 'text-[#475569] dark:text-[#9CA3AF]';
+      right.className = 'text-[#475569] dark:text-[#CBD5E1]';
       right.textContent = `${t.utcIso} | ${t.localFormatted}`;
 
       row.append(left, right);
@@ -230,7 +230,7 @@ const initialDecoded = decodeJwt(defaultToken, 1770000000);
 
   verifyBtn?.addEventListener('click', async () => {
     verifyResultEl.textContent = 'Verifying...';
-    verifyResultEl.className = 'font-mono text-xs text-[#475569] dark:text-[#9CA3AF]';
+    verifyResultEl.className = 'font-mono text-xs text-[#475569] dark:text-[#CBD5E1]';
     try {
       const mode = getMode();
       if (mode === 'pem') {

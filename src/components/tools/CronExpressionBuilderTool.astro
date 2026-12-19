@@ -26,7 +26,7 @@ const initialRuns = initialCron.nextRuns.slice(0, 5);
   </div>
 
   <div class="space-y-2">
-    <label for="cron-expr" class="block text-xs font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#9CA3AF]">
+    <label for="cron-expr" class="block text-xs font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#CBD5E1]">
       Cron Expression
     </label>
     <input
@@ -37,8 +37,8 @@ const initialRuns = initialCron.nextRuns.slice(0, 5);
       class="tool-input font-mono text-base"
     />
 
-    <details class="text-xs text-[#475569] dark:text-[#9CA3AF]">
-      <summary class="cursor-pointer select-none py-1 font-medium hover:text-[#0F172A] dark:hover:text-[#F3F4F6]">
+    <details class="text-xs text-[#475569] dark:text-[#CBD5E1]">
+      <summary class="cursor-pointer select-none py-1 font-medium hover:text-[#0F172A] dark:hover:text-[#F8FAFC]">
         Dialect options (<span id="cron-dialect-badge" class="font-mono text-teal-700 dark:text-teal-400">{initialCron.dialectUsed}</span>)
       </summary>
       <div class="mt-2 max-w-xs">
@@ -57,34 +57,34 @@ const initialRuns = initialCron.nextRuns.slice(0, 5);
 
   <div id="cron-summary-box" class="rounded-md border border-teal-700/25 bg-teal-50/70 p-4 dark:border-teal-400/25 dark:bg-teal-950/30">
     <div class="eyebrow">Schedule</div>
-    <p id="cron-summary" class="mt-1 text-base font-semibold text-[#0F172A] dark:text-[#F3F4F6]">{initialCron.summary}</p>
+    <p id="cron-summary" class="mt-1 text-base font-semibold text-[#0F172A] dark:text-[#F8FAFC]">{initialCron.summary}</p>
   </div>
 
   <div id="cron-fields" class="grid gap-2 sm:grid-cols-5 lg:grid-cols-6">
     {initialCron.fields.map((f) => (
-      <div class="rounded-md border border-[#E2E8F0] bg-[#F8FAFC] p-3 dark:border-[#262A30] dark:bg-[#111315]">
-        <div class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#9CA3AF]">{f.label}</div>
-        <div class="mt-1 font-mono text-sm font-bold text-[#0F172A] dark:text-[#F3F4F6]">{f.raw}</div>
-        <div class="mt-0.5 text-xs text-[#475569] dark:text-[#9CA3AF]">{f.explanation}</div>
+      <div class="rounded-md border border-[#E2E8F0] bg-[#F8FAFC] p-3 dark:border-[#2E3A47] dark:bg-[#0F1419]">
+        <div class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#CBD5E1]">{f.label}</div>
+        <div class="mt-1 font-mono text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC]">{f.raw}</div>
+        <div class="mt-0.5 text-xs text-[#475569] dark:text-[#CBD5E1]">{f.explanation}</div>
       </div>
     ))}
   </div>
 
-  <div class="overflow-x-auto rounded-md border border-[#E2E8F0] dark:border-[#262A30]">
+  <div class="overflow-x-auto rounded-md border border-[#E2E8F0] dark:border-[#2E3A47]">
     <table class="w-full border-collapse text-left text-xs">
-      <thead class="bg-[#F8FAFC] text-[#475569] dark:bg-[#111315] dark:text-[#9CA3AF]">
+      <thead class="bg-[#F8FAFC] text-[#475569] dark:bg-[#0F1419] dark:text-[#CBD5E1]">
         <tr>
-          <th class="border-b border-[#E2E8F0] px-4 py-2 font-semibold uppercase tracking-[0.06em] dark:border-[#262A30]">#</th>
-          <th class="border-b border-[#E2E8F0] px-4 py-2 font-semibold uppercase tracking-[0.06em] dark:border-[#262A30]">UTC</th>
-          <th class="border-b border-[#E2E8F0] px-4 py-2 font-semibold uppercase tracking-[0.06em] dark:border-[#262A30]">Local</th>
+          <th class="border-b border-[#E2E8F0] px-4 py-2 font-semibold uppercase tracking-[0.06em] dark:border-[#2E3A47]">#</th>
+          <th class="border-b border-[#E2E8F0] px-4 py-2 font-semibold uppercase tracking-[0.06em] dark:border-[#2E3A47]">UTC</th>
+          <th class="border-b border-[#E2E8F0] px-4 py-2 font-semibold uppercase tracking-[0.06em] dark:border-[#2E3A47]">Local</th>
         </tr>
       </thead>
-      <tbody id="cron-runs-body" class="divide-y divide-[#E2E8F0] font-mono tabular-nums dark:divide-[#262A30]">
+      <tbody id="cron-runs-body" class="divide-y divide-[#E2E8F0] font-mono tabular-nums dark:divide-[#2E3A47]">
         {initialRuns.map((r, i) => (
           <tr>
-            <td class="px-4 py-2.5 text-[#475569] dark:text-[#9CA3AF]">{i + 1}</td>
-            <td class="px-4 py-2.5 font-semibold text-[#0F172A] dark:text-[#F3F4F6]">{r.utcReadable}</td>
-            <td class="px-4 py-2.5 text-[#475569] dark:text-[#9CA3AF]">{r.localReadable}</td>
+            <td class="px-4 py-2.5 text-[#475569] dark:text-[#CBD5E1]">{i + 1}</td>
+            <td class="px-4 py-2.5 font-semibold text-[#0F172A] dark:text-[#F8FAFC]">{r.utcReadable}</td>
+            <td class="px-4 py-2.5 text-[#475569] dark:text-[#CBD5E1]">{r.localReadable}</td>
           </tr>
         ))}
       </tbody>
@@ -122,18 +122,18 @@ const initialRuns = initialCron.nextRuns.slice(0, 5);
     fieldsEl.textContent = '';
     for (const f of res.fields) {
       const card = document.createElement('div');
-      card.className = 'rounded-md border border-[#E2E8F0] bg-[#F8FAFC] p-3 dark:border-[#262A30] dark:bg-[#111315]';
+      card.className = 'rounded-md border border-[#E2E8F0] bg-[#F8FAFC] p-3 dark:border-[#2E3A47] dark:bg-[#0F1419]';
 
       const label = document.createElement('div');
-      label.className = 'text-[11px] font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#9CA3AF]';
+      label.className = 'text-[11px] font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#CBD5E1]';
       label.textContent = f.label;
 
       const raw = document.createElement('div');
-      raw.className = 'mt-1 font-mono text-sm font-bold text-[#0F172A] dark:text-[#F3F4F6]';
+      raw.className = 'mt-1 font-mono text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC]';
       raw.textContent = f.raw;
 
       const exp = document.createElement('div');
-      exp.className = 'mt-0.5 text-xs text-[#475569] dark:text-[#9CA3AF]';
+      exp.className = 'mt-0.5 text-xs text-[#475569] dark:text-[#CBD5E1]';
       exp.textContent = f.explanation;
 
       card.append(label, raw, exp);
@@ -145,15 +145,15 @@ const initialRuns = initialCron.nextRuns.slice(0, 5);
       const tr = document.createElement('tr');
 
       const tdIdx = document.createElement('td');
-      tdIdx.className = 'px-4 py-2.5 text-[#475569] dark:text-[#9CA3AF]';
+      tdIdx.className = 'px-4 py-2.5 text-[#475569] dark:text-[#CBD5E1]';
       tdIdx.textContent = String(i + 1);
 
       const tdUtc = document.createElement('td');
-      tdUtc.className = 'px-4 py-2.5 font-semibold text-[#0F172A] dark:text-[#F3F4F6]';
+      tdUtc.className = 'px-4 py-2.5 font-semibold text-[#0F172A] dark:text-[#F8FAFC]';
       tdUtc.textContent = r.utcReadable;
 
       const tdLocal = document.createElement('td');
-      tdLocal.className = 'px-4 py-2.5 text-[#475569] dark:text-[#9CA3AF]';
+      tdLocal.className = 'px-4 py-2.5 text-[#475569] dark:text-[#CBD5E1]';
       tdLocal.textContent = r.localReadable;
 
       tr.append(tdIdx, tdUtc, tdLocal);

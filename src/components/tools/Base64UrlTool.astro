@@ -1,26 +1,26 @@
 <div class="space-y-5">
-  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 dark:border-slate-800">
-    <div class="inline-flex rounded-lg bg-slate-100 p-1 dark:bg-slate-800/80" role="tablist" aria-label="Encoding mode">
-      <button type="button" role="tab" data-bu-tab="base64" aria-selected="true" class="bu-tab rounded-md bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 shadow-xs dark:bg-slate-950 dark:text-white">
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 dark:border-[#2E3A47]">
+    <div class="inline-flex rounded-lg bg-slate-100 p-1 dark:bg-[#1E2832]" role="tablist" aria-label="Encoding mode">
+      <button type="button" role="tab" data-bu-tab="base64" aria-selected="true" class="bu-tab rounded-md bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 shadow-xs dark:bg-[#0F1419] dark:text-white">
         Base64
       </button>
-      <button type="button" role="tab" data-bu-tab="url" aria-selected="false" class="bu-tab rounded-md px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">
+      <button type="button" role="tab" data-bu-tab="url" aria-selected="false" class="bu-tab rounded-md px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 dark:text-[#CBD5E1] dark:hover:text-white">
         URL Encode
       </button>
-      <button type="button" role="tab" data-bu-tab="query" aria-selected="false" class="bu-tab rounded-md px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">
+      <button type="button" role="tab" data-bu-tab="query" aria-selected="false" class="bu-tab rounded-md px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 dark:text-[#CBD5E1] dark:hover:text-white">
         Query Parser
       </button>
     </div>
 
     <div id="bu-b64-opts" class="flex items-center gap-3">
-      <label class="inline-flex items-center gap-1.5 text-xs text-slate-700 dark:text-slate-300">
+      <label class="inline-flex items-center gap-1.5 text-xs text-slate-700 dark:text-[#E2E8F0]">
         <input id="bu-urlsafe" type="checkbox" class="rounded border-slate-300 text-teal-700 focus:ring-teal-700 dark:text-teal-400" />
         URL-safe (- and _, no =)
       </label>
     </div>
 
     <div id="bu-url-opts" class="hidden flex items-center gap-2">
-      <select id="bu-url-mode" aria-label="URL encode mode" class="rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200">
+      <select id="bu-url-mode" aria-label="URL encode mode" class="rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 dark:border-[#3B4A5A] dark:bg-[#0F1419] dark:text-[#F1F5F9]">
         <option value="component">encodeURIComponent (values)</option>
         <option value="full">encodeURI (full URL)</option>
       </select>
@@ -32,7 +32,7 @@
 
     <div class="grid gap-4 lg:grid-cols-2">
       <div class="space-y-1.5">
-        <label for="bu-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+        <label for="bu-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-[#CBD5E1]">
           Input
         </label>
         <textarea id="bu-input" rows="8" spellcheck="false" placeholder="Type or paste text to encode or decode..." class="tool-textarea"></textarea>
@@ -46,19 +46,19 @@
 
       <div class="space-y-1.5">
         <div class="flex items-center justify-between">
-          <label for="bu-output" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          <label for="bu-output" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-[#CBD5E1]">
             Result
           </label>
           <button type="button" id="bu-copy" class="btn-ghost py-1 text-xs">Copy</button>
         </div>
-        <textarea id="bu-output" rows="8" readonly spellcheck="false" placeholder="Output appears here..." class="tool-textarea bg-slate-50 dark:bg-slate-950/70"></textarea>
+        <textarea id="bu-output" rows="8" readonly spellcheck="false" placeholder="Output appears here..." class="tool-textarea bg-slate-50 dark:bg-[#0F1419]"></textarea>
       </div>
     </div>
   </div>
 
   <div id="bu-query-panel" class="hidden space-y-4">
     <div class="space-y-1.5">
-      <label for="bu-query-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+      <label for="bu-query-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-[#CBD5E1]">
         URL or Query String
       </label>
       <input
@@ -140,7 +140,7 @@
 
     if (parsed.origin || parsed.pathname || parsed.hash) {
       const meta = document.createElement('div');
-      meta.className = 'flex flex-wrap gap-3 rounded-lg bg-slate-50 px-3 py-2 font-mono text-xs text-slate-700 dark:bg-slate-900 dark:text-slate-300';
+      meta.className = 'flex flex-wrap gap-3 rounded-lg bg-slate-50 px-3 py-2 font-mono text-xs text-slate-700 dark:bg-[#1E2832] dark:text-[#E2E8F0]';
       if (parsed.origin) meta.appendChild(Object.assign(document.createElement('span'), { textContent: `origin: ${parsed.origin}` }));
       if (parsed.pathname) meta.appendChild(Object.assign(document.createElement('span'), { textContent: `path: ${parsed.pathname}` }));
       if (parsed.hash) meta.appendChild(Object.assign(document.createElement('span'), { textContent: `hash: ${parsed.hash}` }));
@@ -149,28 +149,28 @@
 
     if (parsed.params.length === 0) {
       const empty = document.createElement('div');
-      empty.className = 'rounded-lg border border-dashed border-slate-300 p-4 text-center text-xs text-slate-500 dark:border-slate-700';
+      empty.className = 'rounded-lg border border-dashed border-slate-300 p-4 text-center text-xs text-slate-500 dark:border-[#3B4A5A]';
       empty.textContent = 'No query parameters found.';
       queryOutputEl.appendChild(empty);
       return;
     }
 
     const wrap = document.createElement('div');
-    wrap.className = 'overflow-hidden rounded-lg border border-slate-200 dark:border-slate-800';
+    wrap.className = 'overflow-hidden rounded-lg border border-slate-200 dark:border-[#2E3A47]';
     const table = document.createElement('table');
     table.className = 'w-full text-left text-xs';
     const thead = document.createElement('thead');
-    thead.className = 'bg-slate-50 text-slate-500 dark:bg-slate-900 dark:text-slate-400';
+    thead.className = 'bg-slate-50 text-slate-500 dark:bg-[#1E2832] dark:text-[#CBD5E1]';
     thead.innerHTML = '<tr><th class="px-3 py-2 font-semibold">Key</th><th class="px-3 py-2 font-semibold">Decoded Value</th></tr>';
     const tbody = document.createElement('tbody');
-    tbody.className = 'divide-y divide-slate-200 font-mono dark:divide-slate-800';
+    tbody.className = 'divide-y divide-slate-200 font-mono dark:divide-[#2E3A47]';
     for (const p of parsed.params) {
       const tr = document.createElement('tr');
       const tdK = document.createElement('td');
-      tdK.className = 'px-3 py-2 font-semibold text-slate-900 dark:text-slate-100';
+      tdK.className = 'px-3 py-2 font-semibold text-slate-900 dark:text-[#F8FAFC]';
       tdK.textContent = p.key;
       const tdV = document.createElement('td');
-      tdV.className = 'break-all px-3 py-2 text-slate-700 dark:text-slate-300';
+      tdV.className = 'break-all px-3 py-2 text-slate-700 dark:text-[#E2E8F0]';
       tdV.textContent = p.value;
       tr.append(tdK, tdV);
       tbody.appendChild(tr);
@@ -187,8 +187,8 @@
         const selected = t === tab;
         t.setAttribute('aria-selected', String(selected));
         t.className = selected
-          ? 'bu-tab rounded-md bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 shadow-xs dark:bg-slate-950 dark:text-white'
-          : 'bu-tab rounded-md px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white';
+          ? 'bu-tab rounded-md bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 shadow-xs dark:bg-[#0F1419] dark:text-white'
+          : 'bu-tab rounded-md px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 dark:text-[#CBD5E1] dark:hover:text-white';
       });
       b64Opts.classList.toggle('hidden', mode !== 'base64');
       urlOpts.classList.toggle('hidden', mode !== 'url');

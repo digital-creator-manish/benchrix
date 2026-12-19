@@ -10,22 +10,22 @@ const { lastReviewed = siteConfig.lastReviewed } = Astro.props;
 
 <section
   aria-label="Author and review information"
-  class="mt-10 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-5 dark:border-[#262A30] dark:bg-[#181B1F]"
+  class="mt-10 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-5 dark:border-[#2E3A47] dark:bg-[#161D24]"
 >
   <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
     <div>
       <div class="eyebrow">Written by</div>
-      <div class="mt-1 text-base font-bold text-[#0F172A] dark:text-[#F3F4F6]">
+      <div class="mt-1 text-base font-bold text-[#0F172A] dark:text-[#F8FAFC]">
         {siteConfig.author.name}
       </div>
-      <div class="text-xs font-medium text-[#475569] dark:text-[#9CA3AF]">
+      <div class="text-xs font-medium text-[#475569] dark:text-[#CBD5E1]">
         {siteConfig.author.role}
       </div>
-      <p class="mt-2 max-w-prose text-sm leading-relaxed text-[#475569] dark:text-[#9CA3AF]">
+      <p class="mt-2 max-w-prose text-sm leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
         {siteConfig.author.bio}
       </p>
     </div>
-    <div class="shrink-0 rounded-md border border-[#E2E8F0] bg-white px-3 py-2 font-mono text-xs text-[#475569] dark:border-[#262A30] dark:bg-[#111315] dark:text-[#9CA3AF]">
+    <div class="shrink-0 rounded-md border border-[#E2E8F0] bg-white px-3 py-2 font-mono text-xs text-[#475569] dark:border-[#2E3A47] dark:bg-[#0F1419] dark:text-[#CBD5E1]">
       Updated: <time datetime={lastReviewed}>{lastReviewed}</time>
     </div>
   </div>

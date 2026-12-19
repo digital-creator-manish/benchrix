@@ -1,6 +1,6 @@
 import type { FaqItem } from '../../components/FaqSection.astro';
 
-export type ToolCategory = 'AI & LLM' | 'Network & Security' | 'Web & SEO' | 'Developer Core';
+export type ToolCategory = 'Developer' | 'AI & LLM' | 'Security';
 export type ExecutionMode = 'Hybrid Edge API' | 'Browser Local';
 
 export interface ToolDefinition {

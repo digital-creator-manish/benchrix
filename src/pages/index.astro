@@ -5,116 +5,195 @@ import { ALL_TOOLS, TOOL_CATEGORIES } from '../data/tools';
 import { siteConfig } from '../config/site';
 
 export const prerender = false;
+
+const featuredSlugs = ['json-formatter', 'base64-url-encoder', 'timestamp-converter'];
+const featuredTools = featuredSlugs
+  .map((slug) => ALL_TOOLS.find((t) => t.slug === slug))
+  .filter((t): t is (typeof ALL_TOOLS)[number] => Boolean(t));
 ---
 
 <BaseLayout
-  title={`${siteConfig.siteName} — Developer & AI Engineering Utilities`}
-  description="Production-grade stateless edge diagnostics and local browser utilities for LLM cost modeling, DNS/SPF/DMARC auditing, HTTP security headers, JWT verification, and schema validation."
+  title={`${siteConfig.siteName} — Developer Tools`}
+  description="Crisp, fast developer utilities that run right in your browser: JSON formatter, Base64/URL encoder, timestamp converter, UUID/hash generator, JWT decoder, regex tester, cron builder, and LLM cost calculator."
 >
-  <section class="border-b border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-900/40">
-    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-      <div class="max-w-3xl">
-        <div class="inline-flex items-center rounded border border-slate-300 bg-white px-2.5 py-1 font-mono text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300">
-          Stateless Edge API + Zero-Upload Browser Runtime
-        </div>
-        <h1 class="mt-4 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl dark:text-white">
-          Precision Engineering Diagnostics for AI, Security, and Web Infrastructure
+  <!-- Asymmetric Hero -->
+  <section class="border-b border-[#E2E8F0] bg-white dark:border-[#262A30] dark:bg-[#111315]">
+    <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:items-center lg:gap-12 lg:py-16">
+      <div class="lg:col-span-7">
+        <div class="eyebrow">Developer Tools</div>
+        <h1 class="mt-3 text-4xl font-bold tracking-[-0.035em] text-[#0F172A] sm:text-5xl sm:leading-[1.08] dark:text-[#F3F4F6]">
+          Simple tools for everyday coding.
         </h1>
-        <p class="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">
-          {siteConfig.siteName} pairs deterministic client-side utilities with hardened, SSRF-protected edge inspection endpoints. Every utility includes protocol-level technical documentation, production code references, and zero payload retention.
+        <p class="mt-4 max-w-[56ch] text-[15px] leading-[1.6] text-[#475569] sm:text-base dark:text-[#9CA3AF]">
+          Format JSON, encode text, convert timestamps, and create passwords right in your browser. Fast, free, and private.
         </p>
-        <div class="mt-6 flex flex-wrap gap-3">
-          <a
-            href="/tools"
-            class="rounded-md bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 dark:bg-blue-600 dark:hover:bg-blue-500"
-          >
-            Browse All 8 Utilities
-          </a>
-          <a
-            href="/guides"
-            class="rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
-          >
-            Read Engineering Guides
+
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div class="relative w-full max-w-sm">
+            <label for="home-search" class="sr-only">Search tools</label>
+            <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#475569] dark:text-[#9CA3AF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" stroke-linecap="round" />
+            </svg>
+            <input
+              id="home-search"
+              type="search"
+              placeholder="Search tools (json, jwt, cron)..."
+              class="tool-input py-2.5 pl-9 pr-3"
+            />
+          </div>
+          <a href="/tools/json-formatter" class="btn-primary shrink-0 py-2.5">
+            Open JSON Formatter
           </a>
         </div>
       </div>
+
+      <!-- Featured Quick-Launch Stack -->
+      <aside aria-label="Quick launch tools" class="lg:col-span-5">
+        <div class="surface-card overflow-hidden rounded-lg">
+          <div class="flex items-center justify-between border-b border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2.5 dark:border-[#262A30] dark:bg-[#1F2329]">
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#9CA3AF]">
+              Popular
+            </span>
+            <span class="font-mono text-[11px] text-teal-700 dark:text-teal-400">Private</span>
+          </div>
+          <div class="divide-y divide-[#E2E8F0] dark:divide-[#262A30]">
+            {featuredTools.map((tool, i) => (
+              <a
+                href={`/tools/${tool.slug}`}
+                class="group flex items-center justify-between gap-4 px-4 py-3.5 transition-colors duration-150 ease-out hover:bg-[#F8FAFC] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-700 dark:hover:bg-[#1F2329] dark:focus-visible:ring-teal-400"
+              >
+                <div class="flex items-center gap-3.5">
+                  <span class="font-mono text-xs font-semibold tabular-nums text-teal-700 dark:text-teal-400">
+                    0{i + 1}
+                  </span>
+                  <div>
+                    <div class="text-sm font-semibold text-[#0F172A] group-hover:text-teal-700 dark:text-[#F3F4F6] dark:group-hover:text-teal-400">
+                      {tool.shortName}
+                    </div>
+                    <div class="text-xs text-[#475569] dark:text-[#9CA3AF]">
+                      {tool.tags.slice(0, 3).join(' · ')}
+                    </div>
+                  </div>
+                </div>
+                <span class="font-mono text-xs text-[#475569] transition-transform duration-150 ease-out group-hover:translate-x-0.5 group-hover:text-teal-700 dark:text-[#9CA3AF] dark:group-hover:text-teal-400">
+                  &rarr;
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </aside>
     </div>
   </section>
 
-  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-    <AdSlot format="banner" label="Homepage top banner" />
+  <!-- Varied Section Rhythm: Clean 2-Column Index List -->
+  <section aria-labelledby="directory-heading" class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+    <div class="flex flex-col gap-4 border-b border-[#E2E8F0] pb-5 sm:flex-row sm:items-end sm:justify-between dark:border-[#262A30]">
+      <div>
+        <div class="eyebrow">Browse</div>
+        <h2 id="directory-heading" class="mt-1 text-2xl font-bold tracking-[-0.025em] text-[#0F172A] dark:text-[#F3F4F6]">
+          All {ALL_TOOLS.length} tools
+        </h2>
+      </div>
 
-    <div class="grid gap-4 sm:grid-cols-3 mb-10">
-      <div class="rounded-lg border border-slate-200 p-4 dark:border-slate-800">
-        <div class="font-mono text-xs font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-400">
-          SSRF-Hardened Edge Proxy
-        </div>
-        <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-          Pre-flight DNS-over-HTTPS resolution blocks RFC1918, loopback, CGNAT, link-local metadata, and redirect-hop evasion before any outbound fetch.
-        </p>
-      </div>
-      <div class="rounded-lg border border-slate-200 p-4 dark:border-slate-800">
-        <div class="font-mono text-xs font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-400">
-          Local Web Crypto Execution
-        </div>
-        <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-          JWT claim decoding, PEM verification, JSON-to-TypeScript/Zod conversion, cron simulation, and regex ReDoS analysis run strictly inside your browser.
-        </p>
-      </div>
-      <div class="rounded-lg border border-slate-200 p-4 dark:border-slate-800">
-        <div class="font-mono text-xs font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-400">
-          Stateless &amp; Portable
-        </div>
-        <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-          Built on standard Web APIs with zero database storage or session logging of inspected payloads, domains, tokens, or URLs.
-        </p>
+      <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter tools by category">
+        <button
+          type="button"
+          data-home-cat="all"
+          class="home-cat-btn rounded-md bg-teal-700 px-3 py-1.5 text-xs font-semibold text-white transition-all duration-150 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 dark:bg-teal-400 dark:text-[#111315] dark:focus-visible:ring-teal-400"
+        >
+          All
+        </button>
+        {TOOL_CATEGORIES.map((cat) => (
+          <button
+            type="button"
+            data-home-cat={cat}
+            class="home-cat-btn rounded-md border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-medium text-[#475569] transition-all duration-150 hover:bg-slate-50 hover:text-[#0F172A] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 dark:border-[#262A30] dark:bg-[#181B1F] dark:text-[#9CA3AF] dark:hover:bg-[#1F2329] dark:hover:text-[#F3F4F6] dark:focus-visible:ring-teal-400"
+          >
+            {cat}
+          </button>
+        ))}
       </div>
     </div>
 
-    <div class="space-y-10">
-      {TOOL_CATEGORIES.map((category) => {
-        const items = ALL_TOOLS.filter((t) => t.category === category);
-        return (
-          <section aria-labelledby={`cat-${category}`}>
-            <div class="flex items-center justify-between border-b border-slate-200 pb-2 dark:border-slate-800">
-              <h2 id={`cat-${category}`} class="text-lg font-bold tracking-tight text-slate-950 dark:text-white">
-                {category}
-              </h2>
-              <span class="font-mono text-xs text-slate-500">{items.length} {items.length === 1 ? 'utility' : 'utilities'}</span>
+    <div id="home-tools-grid" class="surface-card mt-6 grid overflow-hidden rounded-lg md:grid-cols-2">
+      {ALL_TOOLS.map((tool) => (
+        <a
+          href={`/tools/${tool.slug}`}
+          data-home-card
+          data-category={tool.category}
+          data-search={`${tool.title} ${tool.shortName} ${tool.tagline} ${tool.tags.join(' ')}`.toLowerCase()}
+          class="group flex items-start justify-between gap-4 border-b border-[#E2E8F0] p-5 transition-colors duration-150 ease-out hover:bg-[#F8FAFC] md:odd:border-r focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-700 dark:border-[#262A30] dark:hover:bg-[#1F2329] dark:focus-visible:ring-teal-400"
+        >
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h3 class="text-[15px] font-semibold tracking-tight text-[#0F172A] group-hover:text-teal-700 dark:text-[#F3F4F6] dark:group-hover:text-teal-400">
+                {tool.title}
+              </h3>
             </div>
-            <div class="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {items.map((tool) => (
-                <a
-                  href={`/tools/${tool.slug}`}
-                  class="group flex flex-col justify-between rounded-lg border border-slate-200 bg-white p-5 transition-colors hover:border-blue-600 dark:border-slate-800 dark:bg-slate-900/50 dark:hover:border-blue-500"
-                >
-                  <div>
-                    <div class="flex items-center justify-between gap-2 text-[11px] font-mono">
-                      <span class="rounded bg-slate-100 px-2 py-0.5 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-                        {tool.executionMode}
-                      </span>
-                      <span class="text-slate-500">{tool.readingTimeMinutes} min guide</span>
-                    </div>
-                    <h3 class="mt-3 text-base font-bold text-slate-950 group-hover:text-blue-700 dark:text-white dark:group-hover:text-blue-400">
-                      {tool.title}
-                    </h3>
-                    <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                      {tool.tagline}
-                    </p>
-                  </div>
-                  <div class="mt-4 flex flex-wrap gap-1.5">
-                    {tool.tags.slice(0, 3).map((tag) => (
-                      <span class="rounded border border-slate-200 px-1.5 py-0.5 font-mono text-[10px] text-slate-500 dark:border-slate-700 dark:text-slate-400">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </a>
-              ))}
+            <p class="mt-1 text-xs leading-relaxed text-[#475569] dark:text-[#9CA3AF]">
+              {tool.tagline}
+            </p>
+            <div class="mt-2.5 flex items-center gap-2 font-mono text-[11px] text-[#475569] dark:text-[#9CA3AF]">
+              <span class="text-teal-700 dark:text-teal-400">{tool.category}</span>
+              <span aria-hidden="true">/</span>
+              <span>{tool.executionMode}</span>
             </div>
-          </section>
-        );
-      })}
+          </div>
+          <span class="mt-0.5 shrink-0 font-mono text-xs text-[#475569] transition-transform duration-150 ease-out group-hover:translate-x-0.5 group-hover:text-teal-700 dark:text-[#9CA3AF] dark:group-hover:text-teal-400">
+            &rarr;
+          </span>
+        </a>
+      ))}
     </div>
-  </div>
+
+    <div id="home-empty" class="mt-6 hidden rounded-lg border border-dashed border-[#E2E8F0] p-10 text-center text-sm text-[#475569] dark:border-[#262A30] dark:text-[#9CA3AF]">
+      No tools match that search.
+    </div>
+
+    <div class="mt-12">
+      <AdSlot format="banner" label="Homepage advertisement" />
+    </div>
+  </section>
 </BaseLayout>
+
+<script is:inline>
+  (function () {
+    let activeCategory = 'all';
+    const searchInput = document.getElementById('home-search');
+    const cards = Array.from(document.querySelectorAll('[data-home-card]'));
+    const emptyEl = document.getElementById('home-empty');
+    const buttons = Array.from(document.querySelectorAll('.home-cat-btn'));
+
+    function applyFilter() {
+      const q = (searchInput && searchInput.value ? searchInput.value : '').trim().toLowerCase();
+      let visible = 0;
+      cards.forEach(function (card) {
+        const cat = card.getAttribute('data-category') || '';
+        const haystack = card.getAttribute('data-search') || '';
+        const show = (activeCategory === 'all' || cat === activeCategory) && (!q || haystack.indexOf(q) !== -1);
+        card.classList.toggle('hidden', !show);
+        if (show) visible += 1;
+      });
+      if (emptyEl) emptyEl.classList.toggle('hidden', visible > 0);
+    }
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activeCategory = btn.getAttribute('data-home-cat') || 'all';
+        buttons.forEach(function (b) {
+          const selected = b === btn;
+          b.className = selected
+            ? 'home-cat-btn rounded-md bg-teal-700 px-3 py-1.5 text-xs font-semibold text-white transition-all duration-150 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 dark:bg-teal-400 dark:text-[#111315] dark:focus-visible:ring-teal-400'
+            : 'home-cat-btn rounded-md border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-medium text-[#475569] transition-all duration-150 hover:bg-slate-50 hover:text-[#0F172A] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 dark:border-[#262A30] dark:bg-[#181B1F] dark:text-[#9CA3AF] dark:hover:bg-[#1F2329] dark:hover:text-[#F3F4F6] dark:focus-visible:ring-teal-400';
+        });
+        applyFilter();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', applyFilter);
+    }
+  })();
+</script>

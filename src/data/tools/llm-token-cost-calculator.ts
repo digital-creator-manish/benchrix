@@ -6,7 +6,7 @@ export const llmTokenCostCalculatorTool: ToolDefinition = {
   shortName: 'LLM Token & Cost',
   category: 'AI & LLM',
   executionMode: 'Hybrid Edge API',
-  tagline: 'Estimate BPE token counts and model monthly inference spend across OpenAI, Anthropic, Google Gemini, and DeepSeek with prompt-caching economics.',
+  tagline: 'Estimate token counts and compare monthly AI API costs across popular models.',
   description: 'Calculate BPE token counts and compare per-request and 30-day LLM inference costs across GPT-4.1, o3, Claude Sonnet 4, Gemini 2.5, and DeepSeek with cached prompt ratios.',
   readingTimeMinutes: 8,
   tags: ['LLM', 'BPE', 'Prompt Caching', 'FinOps', 'Tokenization'],

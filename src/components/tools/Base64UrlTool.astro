@@ -1,0 +1,232 @@
+<div class="space-y-5">
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 dark:border-slate-800">
+    <div class="inline-flex rounded-lg bg-slate-100 p-1 dark:bg-slate-800/80" role="tablist" aria-label="Encoding mode">
+      <button type="button" role="tab" data-bu-tab="base64" aria-selected="true" class="bu-tab rounded-md bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 shadow-xs dark:bg-slate-950 dark:text-white">
+        Base64
+      </button>
+      <button type="button" role="tab" data-bu-tab="url" aria-selected="false" class="bu-tab rounded-md px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">
+        URL Encode
+      </button>
+      <button type="button" role="tab" data-bu-tab="query" aria-selected="false" class="bu-tab rounded-md px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">
+        Query Parser
+      </button>
+    </div>
+
+    <div id="bu-b64-opts" class="flex items-center gap-3">
+      <label class="inline-flex items-center gap-1.5 text-xs text-slate-700 dark:text-slate-300">
+        <input id="bu-urlsafe" type="checkbox" class="rounded border-slate-300 text-teal-700 focus:ring-teal-700 dark:text-teal-400" />
+        URL-safe (- and _, no =)
+      </label>
+    </div>
+
+    <div id="bu-url-opts" class="hidden flex items-center gap-2">
+      <select id="bu-url-mode" aria-label="URL encode mode" class="rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200">
+        <option value="component">encodeURIComponent (values)</option>
+        <option value="full">encodeURI (full URL)</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="bu-transform-panel" class="space-y-4">
+    <div id="bu-error" class="hidden rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-800 dark:border-rose-900 dark:bg-rose-950/60 dark:text-rose-300" role="alert"></div>
+
+    <div class="grid gap-4 lg:grid-cols-2">
+      <div class="space-y-1.5">
+        <label for="bu-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          Input
+        </label>
+        <textarea id="bu-input" rows="8" spellcheck="false" placeholder="Type or paste text to encode or decode..." class="tool-textarea"></textarea>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <button type="button" id="bu-encode" class="btn-primary">Encode</button>
+          <button type="button" id="bu-decode" class="btn-secondary">Decode</button>
+          <button type="button" id="bu-swap" class="btn-ghost">Swap</button>
+          <button type="button" id="bu-clear" class="btn-ghost">Clear</button>
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between">
+          <label for="bu-output" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Result
+          </label>
+          <button type="button" id="bu-copy" class="btn-ghost py-1 text-xs">Copy</button>
+        </div>
+        <textarea id="bu-output" rows="8" readonly spellcheck="false" placeholder="Output appears here..." class="tool-textarea bg-slate-50 dark:bg-slate-950/70"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div id="bu-query-panel" class="hidden space-y-4">
+    <div class="space-y-1.5">
+      <label for="bu-query-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+        URL or Query String
+      </label>
+      <input
+        id="bu-query-input"
+        type="text"
+        spellcheck="false"
+        placeholder="https://benchrix.com/tools?sort=popular&q=json+formatter&ref=home"
+        class="tool-input font-mono text-xs"
+      />
+    </div>
+    <div id="bu-query-output" class="space-y-2"></div>
+  </div>
+</div>
+
+<script>
+  import { encodeBase64, decodeBase64, encodeUrl, decodeUrl, parseUrlParams } from '../../utils/base64-url';
+
+  let mode: 'base64' | 'url' | 'query' = 'base64';
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-bu-tab]'));
+  const transformPanel = document.getElementById('bu-transform-panel')!;
+  const queryPanel = document.getElementById('bu-query-panel')!;
+  const b64Opts = document.getElementById('bu-b64-opts')!;
+  const urlOpts = document.getElementById('bu-url-opts')!;
+  const urlSafeEl = document.getElementById('bu-urlsafe') as HTMLInputElement;
+  const urlModeEl = document.getElementById('bu-url-mode') as HTMLSelectElement;
+  const inputEl = document.getElementById('bu-input') as HTMLTextAreaElement;
+  const outputEl = document.getElementById('bu-output') as HTMLTextAreaElement;
+  const errorEl = document.getElementById('bu-error')!;
+  const copyBtn = document.getElementById('bu-copy') as HTMLButtonElement;
+  const queryInputEl = document.getElementById('bu-query-input') as HTMLInputElement;
+  const queryOutputEl = document.getElementById('bu-query-output')!;
+
+  function showError(msg: string | null) {
+    if (!msg) {
+      errorEl.classList.add('hidden');
+      errorEl.textContent = '';
+      return;
+    }
+    errorEl.textContent = msg;
+    errorEl.classList.remove('hidden');
+  }
+
+  function runEncode() {
+    const res =
+      mode === 'base64'
+        ? encodeBase64(inputEl.value, urlSafeEl.checked)
+        : encodeUrl(inputEl.value, urlModeEl.value as 'component' | 'full');
+    if (!res.ok) {
+      showError(res.error ?? 'Encoding failed.');
+      return;
+    }
+    showError(null);
+    outputEl.value = res.output;
+  }
+
+  function runDecode() {
+    const res =
+      mode === 'base64'
+        ? decodeBase64(inputEl.value)
+        : decodeUrl(inputEl.value, urlModeEl.value as 'component' | 'full');
+    if (!res.ok) {
+      showError(res.error ?? 'Decoding failed.');
+      return;
+    }
+    showError(null);
+    outputEl.value = res.output;
+  }
+
+  function renderQuery() {
+    queryOutputEl.innerHTML = '';
+    const parsed = parseUrlParams(queryInputEl.value);
+    if (!parsed.valid) {
+      const err = document.createElement('div');
+      err.className = 'rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-800 dark:border-rose-900 dark:bg-rose-950/60 dark:text-rose-300';
+      err.textContent = parsed.error ?? 'Invalid URL';
+      queryOutputEl.appendChild(err);
+      return;
+    }
+
+    if (parsed.origin || parsed.pathname || parsed.hash) {
+      const meta = document.createElement('div');
+      meta.className = 'flex flex-wrap gap-3 rounded-lg bg-slate-50 px-3 py-2 font-mono text-xs text-slate-700 dark:bg-slate-900 dark:text-slate-300';
+      if (parsed.origin) meta.appendChild(Object.assign(document.createElement('span'), { textContent: `origin: ${parsed.origin}` }));
+      if (parsed.pathname) meta.appendChild(Object.assign(document.createElement('span'), { textContent: `path: ${parsed.pathname}` }));
+      if (parsed.hash) meta.appendChild(Object.assign(document.createElement('span'), { textContent: `hash: ${parsed.hash}` }));
+      queryOutputEl.appendChild(meta);
+    }
+
+    if (parsed.params.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'rounded-lg border border-dashed border-slate-300 p-4 text-center text-xs text-slate-500 dark:border-slate-700';
+      empty.textContent = 'No query parameters found.';
+      queryOutputEl.appendChild(empty);
+      return;
+    }
+
+    const wrap = document.createElement('div');
+    wrap.className = 'overflow-hidden rounded-lg border border-slate-200 dark:border-slate-800';
+    const table = document.createElement('table');
+    table.className = 'w-full text-left text-xs';
+    const thead = document.createElement('thead');
+    thead.className = 'bg-slate-50 text-slate-500 dark:bg-slate-900 dark:text-slate-400';
+    thead.innerHTML = '<tr><th class="px-3 py-2 font-semibold">Key</th><th class="px-3 py-2 font-semibold">Decoded Value</th></tr>';
+    const tbody = document.createElement('tbody');
+    tbody.className = 'divide-y divide-slate-200 font-mono dark:divide-slate-800';
+    for (const p of parsed.params) {
+      const tr = document.createElement('tr');
+      const tdK = document.createElement('td');
+      tdK.className = 'px-3 py-2 font-semibold text-slate-900 dark:text-slate-100';
+      tdK.textContent = p.key;
+      const tdV = document.createElement('td');
+      tdV.className = 'break-all px-3 py-2 text-slate-700 dark:text-slate-300';
+      tdV.textContent = p.value;
+      tr.append(tdK, tdV);
+      tbody.appendChild(tr);
+    }
+    table.append(thead, tbody);
+    wrap.appendChild(table);
+    queryOutputEl.appendChild(wrap);
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      mode = (tab.getAttribute('data-bu-tab') as 'base64' | 'url' | 'query') || 'base64';
+      tabs.forEach((t) => {
+        const selected = t === tab;
+        t.setAttribute('aria-selected', String(selected));
+        t.className = selected
+          ? 'bu-tab rounded-md bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 shadow-xs dark:bg-slate-950 dark:text-white'
+          : 'bu-tab rounded-md px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white';
+      });
+      b64Opts.classList.toggle('hidden', mode !== 'base64');
+      urlOpts.classList.toggle('hidden', mode !== 'url');
+      transformPanel.classList.toggle('hidden', mode === 'query');
+      queryPanel.classList.toggle('hidden', mode !== 'query');
+      showError(null);
+      if (mode === 'query') renderQuery();
+    });
+  });
+
+  document.getElementById('bu-encode')?.addEventListener('click', runEncode);
+  document.getElementById('bu-decode')?.addEventListener('click', runDecode);
+  document.getElementById('bu-swap')?.addEventListener('click', () => {
+    const tmp = inputEl.value;
+    inputEl.value = outputEl.value;
+    outputEl.value = tmp;
+    showError(null);
+  });
+  document.getElementById('bu-clear')?.addEventListener('click', () => {
+    inputEl.value = '';
+    outputEl.value = '';
+    showError(null);
+  });
+  copyBtn.addEventListener('click', async () => {
+    if (!outputEl.value) return;
+    try {
+      await navigator.clipboard.writeText(outputEl.value);
+      const prev = copyBtn.textContent;
+      copyBtn.textContent = 'Copied';
+      setTimeout(() => { copyBtn.textContent = prev; }, 1400);
+    } catch {
+      outputEl.select();
+    }
+  });
+  queryInputEl.addEventListener('input', renderQuery);
+
+  // Initial example
+  inputEl.value = 'Hello, Benchrix! UTF-8 ready: cafe';
+  queryInputEl.value = 'https://benchrix.com/tools?sort=popular&q=json+formatter&ref=home';
+  runEncode();
+</script>

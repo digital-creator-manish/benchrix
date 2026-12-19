@@ -2,11 +2,11 @@ import type { ToolDefinition } from './types';
 
 export const cronExpressionBuilderTool: ToolDefinition = {
   slug: 'cron-expression-builder',
-  title: 'Cron Expression Builder & Schedule Simulator',
+  title: 'Cron Expression Builder',
   shortName: 'Cron Builder',
-  category: 'Developer Core',
+  category: 'Developer',
   executionMode: 'Browser Local',
-  tagline: 'Parse and debug 5-field POSIX cron and 6-field Quartz / AWS EventBridge expressions with plain-English translations and next 10 UTC and local execution timestamps.',
+  tagline: 'Build and test cron schedules in plain English and preview the next 10 run times.',
   description: 'Validate 5-field POSIX and 6-field Quartz or AWS EventBridge cron expressions, view field breakdowns in plain English, and compute the next 10 scheduled timestamps.',
   readingTimeMinutes: 8,
   tags: ['Cron', 'POSIX', 'AWS EventBridge', 'Quartz', 'Scheduling', 'UTC'],

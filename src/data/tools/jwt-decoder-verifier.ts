@@ -2,11 +2,11 @@ import type { ToolDefinition } from './types';
 
 export const jwtDecoderVerifierTool: ToolDefinition = {
   slug: 'jwt-decoder-verifier',
-  title: 'JWT Decoder & Cryptographic Verifier',
+  title: 'JWT Decoder & Verifier',
   shortName: 'JWT Decoder & Verifier',
-  category: 'Network & Security',
+  category: 'Security',
   executionMode: 'Hybrid Edge API',
-  tagline: 'Decode JWT headers, payload claims, and iat/exp/nbf timestamps locally, and verify RS256/ES256 signatures via Web Crypto PEM or remote JWKS endpoints.',
+  tagline: 'Paste a JWT to read its header, claims, expiry time, and check its signature.',
   description: 'Inspect JSON Web Token headers and claims locally in the browser and verify RS256 and ES256 cryptographic signatures using SPKI PEM keys or public /.well-known/jwks.json endpoints.',
   readingTimeMinutes: 9,
   tags: ['JWT', 'JWS', 'JWKS', 'RS256', 'ES256', 'Web Crypto', 'OAuth2'],

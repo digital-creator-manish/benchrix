@@ -29,70 +29,80 @@ const initialOutput = convertJsonToTypeScriptAndZod(defaultJson, {
 
 <div id="json-ts-tool" class="space-y-5">
   <div class="flex flex-wrap items-center justify-between gap-3">
-    <div class="flex flex-wrap items-center gap-2">
-      <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Presets:</span>
-      <button type="button" data-jts-preset="webhook" class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
-        Audit Webhook
-      </button>
-      <button type="button" data-jts-preset="llm" class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
-        LLM Completion Response
-      </button>
-      <button type="button" data-jts-preset="union" class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
-        Mixed Array Union
-      </button>
+    <div class="flex flex-wrap items-center gap-1.5">
+      <button type="button" data-jts-preset="webhook" class="btn-secondary py-1.5">Webhook</button>
+      <button type="button" data-jts-preset="llm" class="btn-secondary py-1.5">LLM Response</button>
+      <button type="button" data-jts-preset="union" class="btn-secondary py-1.5">Mixed Array</button>
     </div>
 
-    <div class="flex flex-wrap items-center gap-3 text-xs">
+    <div class="flex flex-wrap items-center gap-2.5 text-xs">
       <label class="flex items-center gap-1.5">
-        <span class="font-medium text-slate-600 dark:text-slate-300">Root:</span>
-        <input id="jts-root-name" type="text" value="AuditWebhook" class="w-32 rounded border border-slate-300 bg-white px-2 py-1 font-mono text-xs dark:border-slate-700 dark:bg-slate-950" />
+        <span class="font-medium text-[#475569] dark:text-[#9CA3AF]">Root:</span>
+        <input id="jts-root-name" type="text" value="AuditWebhook" class="tool-input w-32 py-1 font-mono text-xs" />
       </label>
-      <select id="jts-style" aria-label="Declaration style" class="rounded border border-slate-300 bg-white px-2 py-1 text-xs dark:border-slate-700 dark:bg-slate-950">
+      <select id="jts-style" aria-label="Declaration style" class="tool-input w-auto py-1 text-xs">
         <option value="interface" selected>interface</option>
         <option value="type">type</option>
       </select>
-      <label class="inline-flex items-center gap-1.5 text-slate-700 dark:text-slate-300">
-        <input id="jts-opt-null" type="checkbox" class="accent-blue-600" />
-        Optionalize nullable
+      <label class="inline-flex cursor-pointer items-center gap-1.5 text-[#475569] dark:text-[#9CA3AF]">
+        <input id="jts-opt-null" type="checkbox" class="accent-teal-700 dark:accent-teal-400" />
+        Optional nullable
       </label>
     </div>
   </div>
 
-  <div id="jts-error" role="alert" class="hidden rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800 dark:border-red-900 dark:bg-red-950/60 dark:text-red-300"></div>
+  <div id="jts-error" role="alert" class="hidden rounded-md border border-[#B91C1C]/30 bg-[#B91C1C]/5 px-3.5 py-2.5 text-xs font-medium text-[#B91C1C] dark:border-red-900 dark:bg-red-950/40 dark:text-red-300"></div>
 
-  <div class="grid gap-4 lg:grid-cols-3">
+  <div class="grid gap-4 lg:grid-cols-2">
     <div class="flex flex-col">
       <div class="mb-1.5 flex items-center justify-between">
-        <label for="jts-input" class="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">Raw JSON Input</label>
-        <button type="button" id="jts-format" class="text-xs font-medium text-blue-700 hover:underline dark:text-blue-400">Format JSON</button>
+        <label for="jts-input" class="text-xs font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#9CA3AF]">
+          JSON Input
+        </label>
+        <button type="button" id="jts-format" class="btn-ghost py-1 text-xs">Format JSON</button>
       </div>
       <textarea
         id="jts-input"
         rows="16"
-        class="flex-1 rounded-lg border border-slate-300 bg-white p-3 font-mono text-xs leading-relaxed text-slate-900 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+        spellcheck="false"
+        class="tool-textarea flex-1"
       >{defaultJson}</textarea>
     </div>
 
     <div class="flex flex-col">
-      <div class="mb-1.5 flex items-center justify-between">
-        <span class="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">TypeScript Output</span>
-        <button type="button" id="jts-copy-ts" class="rounded border border-slate-200 px-2 py-0.5 text-xs font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800">Copy TS</button>
+      <div class="mb-1.5 flex items-center justify-between gap-2">
+        <div class="inline-flex rounded-md border border-[#E2E8F0] bg-[#F8FAFC] p-0.5 dark:border-[#262A30] dark:bg-[#111315]" role="tablist" aria-label="Output format">
+          <button
+            type="button"
+            role="tab"
+            data-jts-tab="ts"
+            aria-selected="true"
+            class="jts-tab rounded bg-white px-2.5 py-1 text-xs font-semibold text-[#0F172A] dark:bg-[#1F2329] dark:text-[#F3F4F6]"
+          >
+            TypeScript
+          </button>
+          <button
+            type="button"
+            role="tab"
+            data-jts-tab="zod"
+            aria-selected="false"
+            class="jts-tab rounded px-2.5 py-1 text-xs font-medium text-[#475569] hover:text-[#0F172A] dark:text-[#9CA3AF] dark:hover:text-[#F3F4F6]"
+          >
+            Zod
+          </button>
+        </div>
+        <button type="button" id="jts-copy" class="btn-primary py-1.5">Copy</button>
       </div>
-      <pre id="jts-ts-out" class="flex-1 overflow-auto rounded-lg border border-slate-800 bg-slate-950 p-3 font-mono text-xs leading-relaxed text-slate-100">{initialOutput.typescript}</pre>
-    </div>
-
-    <div class="flex flex-col">
-      <div class="mb-1.5 flex items-center justify-between">
-        <span class="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">Zod Schema Output</span>
-        <button type="button" id="jts-copy-zod" class="rounded border border-slate-200 px-2 py-0.5 text-xs font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800">Copy Zod</button>
-      </div>
-      <pre id="jts-zod-out" class="flex-1 overflow-auto rounded-lg border border-slate-800 bg-slate-950 p-3 font-mono text-xs leading-relaxed text-slate-100">{initialOutput.zodSchema}</pre>
+      <pre id="jts-ts-out" class="flex-1 overflow-auto rounded-md border border-[#262A30] bg-[#111315] p-3 font-mono text-xs leading-relaxed text-[#F3F4F6]">{initialOutput.typescript}</pre>
+      <pre id="jts-zod-out" class="hidden flex-1 overflow-auto rounded-md border border-[#262A30] bg-[#111315] p-3 font-mono text-xs leading-relaxed text-[#F3F4F6]">{initialOutput.zodSchema}</pre>
     </div>
   </div>
 </div>
 
 <script>
   import { convertJsonToTypeScriptAndZod } from '../../utils/json-to-ts';
+
+  let activeTab: 'ts' | 'zod' = 'ts';
 
   const inputEl = document.getElementById('jts-input') as HTMLTextAreaElement;
   const rootEl = document.getElementById('jts-root-name') as HTMLInputElement;
@@ -101,6 +111,8 @@ const initialOutput = convertJsonToTypeScriptAndZod(defaultJson, {
   const tsOutEl = document.getElementById('jts-ts-out') as HTMLElement;
   const zodOutEl = document.getElementById('jts-zod-out') as HTMLElement;
   const errorEl = document.getElementById('jts-error') as HTMLElement;
+  const copyBtn = document.getElementById('jts-copy') as HTMLButtonElement;
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-jts-tab]'));
 
   const PRESETS: Record<string, { root: string; data: unknown }> = {
     webhook: {
@@ -153,6 +165,21 @@ const initialOutput = convertJsonToTypeScriptAndZod(defaultJson, {
     }
   }
 
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      activeTab = tab.dataset.jtsTab === 'zod' ? 'zod' : 'ts';
+      tabs.forEach((t) => {
+        const selected = t === tab;
+        t.setAttribute('aria-selected', String(selected));
+        t.className = selected
+          ? 'jts-tab rounded bg-white px-2.5 py-1 text-xs font-semibold text-[#0F172A] dark:bg-[#1F2329] dark:text-[#F3F4F6]'
+          : 'jts-tab rounded px-2.5 py-1 text-xs font-medium text-[#475569] hover:text-[#0F172A] dark:text-[#9CA3AF] dark:hover:text-[#F3F4F6]';
+      });
+      tsOutEl.classList.toggle('hidden', activeTab !== 'ts');
+      zodOutEl.classList.toggle('hidden', activeTab !== 'zod');
+    });
+  });
+
   inputEl?.addEventListener('input', runConvert);
   rootEl?.addEventListener('input', runConvert);
   styleEl?.addEventListener('change', runConvert);
@@ -178,17 +205,13 @@ const initialOutput = convertJsonToTypeScriptAndZod(defaultJson, {
     });
   });
 
-  const wireCopy = (id: string, target: HTMLElement) => {
-    const btn = document.getElementById(id);
-    btn?.addEventListener('click', async () => {
-      await navigator.clipboard.writeText(target.textContent ?? '');
-      const orig = btn.textContent;
-      btn.textContent = 'Copied';
-      setTimeout(() => {
-        btn.textContent = orig;
-      }, 1400);
-    });
-  };
-  wireCopy('jts-copy-ts', tsOutEl);
-  wireCopy('jts-copy-zod', zodOutEl);
+  copyBtn?.addEventListener('click', async () => {
+    const text = (activeTab === 'ts' ? tsOutEl.textContent : zodOutEl.textContent) ?? '';
+    await navigator.clipboard.writeText(text);
+    const orig = copyBtn.textContent;
+    copyBtn.textContent = 'Copied';
+    setTimeout(() => {
+      copyBtn.textContent = orig;
+    }, 1400);
+  });
 </script>

@@ -3,92 +3,88 @@ import { evaluateCronExpression } from '../../utils/cron';
 
 const defaultExpr = '*/15 9-17 * * 1-5';
 const initialCron = evaluateCronExpression(defaultExpr, 'auto', new Date('2026-12-13T10:00:00Z'));
+const initialRuns = initialCron.nextRuns.slice(0, 5);
 ---
 
-<div id="cron-tool" class="space-y-6">
-  <div class="flex flex-wrap items-center justify-between gap-3">
-    <div class="flex flex-wrap items-center gap-2">
-      <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Presets:</span>
-      <button type="button" data-cron-expr="*/15 9-17 * * 1-5" data-cron-dialect="posix-5" class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
-        POSIX: Business Hours /15m
+<div id="cron-tool" class="space-y-5">
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <div class="flex flex-wrap items-center gap-1.5">
+      <button type="button" data-cron-expr="*/15 9-17 * * 1-5" data-cron-dialect="auto" class="btn-secondary py-1.5">
+        Weekdays /15m
       </button>
-      <button type="button" data-cron-expr="0 0/30 8-18 ? * MON-FRI" data-cron-dialect="quartz-6-sec" class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
-        Quartz: 6-Field Seconds
+      <button type="button" data-cron-expr="0 0/30 8-18 ? * MON-FRI" data-cron-dialect="quartz-6-sec" class="btn-secondary py-1.5">
+        6-Field Quartz
       </button>
-      <button type="button" data-cron-expr="0 12 * * ? 2026-2030" data-cron-dialect="eventbridge-6-year" class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
-        AWS EventBridge: Noon UTC
+      <button type="button" data-cron-expr="0 12 * * ? 2026-2030" data-cron-dialect="eventbridge-6-year" class="btn-secondary py-1.5">
+        EventBridge Noon
       </button>
     </div>
 
-    <button
-      type="button"
-      id="cron-copy"
-      class="rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
-    >
+    <button type="button" id="cron-copy" class="btn-primary">
       Copy Expression
     </button>
   </div>
 
-  <div class="grid gap-3 sm:grid-cols-12">
-    <div class="sm:col-span-8">
-      <label for="cron-expr" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Cron Expression</label>
-      <input
-        id="cron-expr"
-        type="text"
-        value={defaultExpr}
-        class="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 font-mono text-base text-slate-900 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
-      />
-    </div>
-    <div class="sm:col-span-4">
-      <label for="cron-dialect" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Syntax Dialect</label>
-      <select id="cron-dialect" class="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100">
-        <option value="auto" selected>Auto-detect (5 or 6 fields)</option>
-        <option value="posix-5">5-field POSIX</option>
-        <option value="quartz-6-sec">6-field Quartz (seconds first)</option>
-        <option value="eventbridge-6-year">6-field AWS EventBridge (year last)</option>
-      </select>
-    </div>
+  <div class="space-y-2">
+    <label for="cron-expr" class="block text-xs font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#9CA3AF]">
+      Cron Expression
+    </label>
+    <input
+      id="cron-expr"
+      type="text"
+      value={defaultExpr}
+      spellcheck="false"
+      class="tool-input font-mono text-base"
+    />
+
+    <details class="text-xs text-[#475569] dark:text-[#9CA3AF]">
+      <summary class="cursor-pointer select-none py-1 font-medium hover:text-[#0F172A] dark:hover:text-[#F3F4F6]">
+        Dialect options (<span id="cron-dialect-badge" class="font-mono text-teal-700 dark:text-teal-400">{initialCron.dialectUsed}</span>)
+      </summary>
+      <div class="mt-2 max-w-xs">
+        <label for="cron-dialect" class="sr-only">Syntax Dialect</label>
+        <select id="cron-dialect" class="tool-input py-1.5 text-xs">
+          <option value="auto" selected>Auto-detect (5 or 6 fields)</option>
+          <option value="posix-5">5-field POSIX</option>
+          <option value="quartz-6-sec">6-field Quartz (seconds first)</option>
+          <option value="eventbridge-6-year">6-field AWS EventBridge (year last)</option>
+        </select>
+      </div>
+    </details>
   </div>
 
-  <div id="cron-error" role="alert" class="hidden rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800 dark:border-red-900 dark:bg-red-950/60 dark:text-red-300"></div>
+  <div id="cron-error" role="alert" class="hidden rounded-md border border-[#B91C1C]/30 bg-[#B91C1C]/5 px-3.5 py-2.5 text-xs font-medium text-[#B91C1C] dark:border-red-900 dark:bg-red-950/40 dark:text-red-300"></div>
 
-  <div id="cron-summary-box" class="rounded-lg border border-blue-200 bg-blue-50/70 p-4 dark:border-blue-900 dark:bg-blue-950/40">
-    <div class="flex flex-wrap items-center justify-between gap-2">
-      <span class="text-xs font-semibold uppercase tracking-wider text-blue-800 dark:text-blue-300">Plain-English Schedule</span>
-      <span id="cron-dialect-badge" class="rounded bg-white px-2 py-0.5 font-mono text-xs text-slate-700 dark:bg-slate-900 dark:text-slate-300">
-        {initialCron.dialectUsed}
-      </span>
-    </div>
-    <p id="cron-summary" class="mt-1.5 text-base font-semibold text-slate-950 dark:text-white">{initialCron.summary}</p>
+  <div id="cron-summary-box" class="rounded-md border border-teal-700/25 bg-teal-50/70 p-4 dark:border-teal-400/25 dark:bg-teal-950/30">
+    <div class="eyebrow">Schedule</div>
+    <p id="cron-summary" class="mt-1 text-base font-semibold text-[#0F172A] dark:text-[#F3F4F6]">{initialCron.summary}</p>
   </div>
 
   <div id="cron-fields" class="grid gap-2 sm:grid-cols-5 lg:grid-cols-6">
     {initialCron.fields.map((f) => (
-      <div class="rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950">
-        <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">{f.label}</div>
-        <div class="mt-1 font-mono text-sm font-bold text-slate-950 dark:text-white">{f.raw}</div>
-        <div class="mt-0.5 text-xs text-slate-600 dark:text-slate-400">{f.explanation}</div>
+      <div class="rounded-md border border-[#E2E8F0] bg-[#F8FAFC] p-3 dark:border-[#262A30] dark:bg-[#111315]">
+        <div class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#9CA3AF]">{f.label}</div>
+        <div class="mt-1 font-mono text-sm font-bold text-[#0F172A] dark:text-[#F3F4F6]">{f.raw}</div>
+        <div class="mt-0.5 text-xs text-[#475569] dark:text-[#9CA3AF]">{f.explanation}</div>
       </div>
     ))}
   </div>
 
-  <div class="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800">
+  <div class="overflow-x-auto rounded-md border border-[#E2E8F0] dark:border-[#262A30]">
     <table class="w-full border-collapse text-left text-xs">
-      <thead class="bg-slate-50 dark:bg-slate-950">
+      <thead class="bg-[#F8FAFC] text-[#475569] dark:bg-[#111315] dark:text-[#9CA3AF]">
         <tr>
-          <th class="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-800">#</th>
-          <th class="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-800">UTC ISO-8601</th>
-          <th class="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-800">UTC Readable</th>
-          <th class="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-800">Local Browser Time</th>
+          <th class="border-b border-[#E2E8F0] px-4 py-2 font-semibold uppercase tracking-[0.06em] dark:border-[#262A30]">#</th>
+          <th class="border-b border-[#E2E8F0] px-4 py-2 font-semibold uppercase tracking-[0.06em] dark:border-[#262A30]">UTC</th>
+          <th class="border-b border-[#E2E8F0] px-4 py-2 font-semibold uppercase tracking-[0.06em] dark:border-[#262A30]">Local</th>
         </tr>
       </thead>
-      <tbody id="cron-runs-body" class="divide-y divide-slate-200 font-mono tabular-nums dark:divide-slate-800">
-        {initialCron.nextRuns.map((r, i) => (
+      <tbody id="cron-runs-body" class="divide-y divide-[#E2E8F0] font-mono tabular-nums dark:divide-[#262A30]">
+        {initialRuns.map((r, i) => (
           <tr>
-            <td class="px-3 py-2 text-slate-500">{i + 1}</td>
-            <td class="px-3 py-2 font-semibold text-slate-950 dark:text-white">{r.utcIso}</td>
-            <td class="px-3 py-2">{r.utcReadable}</td>
-            <td class="px-3 py-2">{r.localReadable}</td>
+            <td class="px-4 py-2.5 text-[#475569] dark:text-[#9CA3AF]">{i + 1}</td>
+            <td class="px-4 py-2.5 font-semibold text-[#0F172A] dark:text-[#F3F4F6]">{r.utcReadable}</td>
+            <td class="px-4 py-2.5 text-[#475569] dark:text-[#9CA3AF]">{r.localReadable}</td>
           </tr>
         ))}
       </tbody>
@@ -108,18 +104,14 @@ const initialCron = evaluateCronExpression(defaultExpr, 'auto', new Date('2026-1
   const runsBody = document.getElementById('cron-runs-body') as HTMLElement;
   const copyBtn = document.getElementById('cron-copy') as HTMLButtonElement;
 
-  function esc(s: string): string {
-    return s.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]!);
-  }
-
   function update() {
     const res = evaluateCronExpression(exprEl.value, dialectEl.value as CronDialect, new Date());
     if (!res.valid) {
       errorEl.textContent = res.error ?? 'Invalid cron expression.';
       errorEl.classList.remove('hidden');
       summaryEl.textContent = 'Invalid expression';
-      fieldsEl.innerHTML = '';
-      runsBody.innerHTML = '';
+      fieldsEl.textContent = '';
+      runsBody.textContent = '';
       return;
     }
 
@@ -127,28 +119,46 @@ const initialCron = evaluateCronExpression(defaultExpr, 'auto', new Date('2026-1
     dialectBadge.textContent = res.dialectUsed;
     summaryEl.textContent = res.summary;
 
-    fieldsEl.innerHTML = res.fields
-      .map(
-        (f) => `
-      <div class="rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950">
-        <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">${esc(f.label)}</div>
-        <div class="mt-1 font-mono text-sm font-bold text-slate-950 dark:text-white">${esc(f.raw)}</div>
-        <div class="mt-0.5 text-xs text-slate-600 dark:text-slate-400">${esc(f.explanation)}</div>
-      </div>`,
-      )
-      .join('');
+    fieldsEl.textContent = '';
+    for (const f of res.fields) {
+      const card = document.createElement('div');
+      card.className = 'rounded-md border border-[#E2E8F0] bg-[#F8FAFC] p-3 dark:border-[#262A30] dark:bg-[#111315]';
 
-    runsBody.innerHTML = res.nextRuns
-      .map(
-        (r, i) => `
-      <tr>
-        <td class="px-3 py-2 text-slate-500">${i + 1}</td>
-        <td class="px-3 py-2 font-semibold text-slate-950 dark:text-white">${esc(r.utcIso)}</td>
-        <td class="px-3 py-2">${esc(r.utcReadable)}</td>
-        <td class="px-3 py-2">${esc(r.localReadable)}</td>
-      </tr>`,
-      )
-      .join('');
+      const label = document.createElement('div');
+      label.className = 'text-[11px] font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#9CA3AF]';
+      label.textContent = f.label;
+
+      const raw = document.createElement('div');
+      raw.className = 'mt-1 font-mono text-sm font-bold text-[#0F172A] dark:text-[#F3F4F6]';
+      raw.textContent = f.raw;
+
+      const exp = document.createElement('div');
+      exp.className = 'mt-0.5 text-xs text-[#475569] dark:text-[#9CA3AF]';
+      exp.textContent = f.explanation;
+
+      card.append(label, raw, exp);
+      fieldsEl.appendChild(card);
+    }
+
+    runsBody.textContent = '';
+    res.nextRuns.slice(0, 5).forEach((r, i) => {
+      const tr = document.createElement('tr');
+
+      const tdIdx = document.createElement('td');
+      tdIdx.className = 'px-4 py-2.5 text-[#475569] dark:text-[#9CA3AF]';
+      tdIdx.textContent = String(i + 1);
+
+      const tdUtc = document.createElement('td');
+      tdUtc.className = 'px-4 py-2.5 font-semibold text-[#0F172A] dark:text-[#F3F4F6]';
+      tdUtc.textContent = r.utcReadable;
+
+      const tdLocal = document.createElement('td');
+      tdLocal.className = 'px-4 py-2.5 text-[#475569] dark:text-[#9CA3AF]';
+      tdLocal.textContent = r.localReadable;
+
+      tr.append(tdIdx, tdUtc, tdLocal);
+      runsBody.appendChild(tr);
+    });
   }
 
   exprEl?.addEventListener('input', update);

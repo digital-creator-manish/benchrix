@@ -8,38 +8,38 @@ const initialResult = executeRegexTest(defaultPattern, 'g', defaultText);
 ---
 
 <div id="regex-tool" class="space-y-5">
-  <div class="flex flex-wrap items-center justify-between gap-3">
-    <div class="flex flex-wrap items-center gap-2">
-      <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Presets:</span>
-      <button type="button" data-rx-preset="iso8601" class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">ISO-8601</button>
-      <button type="button" data-rx-preset="uuid" class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">UUIDv4</button>
-      <button type="button" data-rx-preset="jwt" class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">JWT</button>
-      <button type="button" data-rx-preset="ipv4" class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">IPv4</button>
-      <button type="button" data-rx-preset="semver" class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">SemVer</button>
-      <button type="button" data-rx-preset="redos" class="rounded-md border border-amber-300 bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-800 hover:bg-amber-100 dark:border-amber-900 dark:bg-amber-950/50 dark:text-amber-300">ReDoS Risk Sample</button>
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <div class="flex flex-wrap items-center gap-1.5">
+      <button type="button" data-rx-preset="iso8601" class="btn-secondary py-1.5">ISO-8601</button>
+      <button type="button" data-rx-preset="uuid" class="btn-secondary py-1.5">UUID</button>
+      <button type="button" data-rx-preset="ipv4" class="btn-secondary py-1.5">IPv4</button>
+      <button type="button" data-rx-preset="semver" class="btn-secondary py-1.5">SemVer</button>
     </div>
 
-    <button type="button" id="rx-copy-pattern" class="rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
-      Copy Regex Literal
+    <button type="button" id="rx-copy-pattern" class="btn-primary">
+      Copy Regex
     </button>
   </div>
 
   <div class="grid gap-3 sm:grid-cols-12">
     <div class="sm:col-span-8">
-      <label for="rx-pattern" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Regular Expression Pattern</label>
+      <label for="rx-pattern" class="block text-xs font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#9CA3AF]">
+        Pattern
+      </label>
       <input
         id="rx-pattern"
         type="text"
         value={defaultPattern}
-        class="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 font-mono text-sm text-slate-900 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+        spellcheck="false"
+        class="tool-input mt-1 font-mono text-sm"
       />
     </div>
     <div class="sm:col-span-4">
-      <span class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Flags</span>
-      <div class="mt-2 flex flex-wrap gap-3 text-xs font-mono">
+      <span class="block text-xs font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#9CA3AF]">Flags</span>
+      <div class="mt-2.5 flex flex-wrap gap-3 font-mono text-xs text-[#0F172A] dark:text-[#F3F4F6]">
         {(['g', 'i', 'm', 's', 'u'] as const).map((flag) => (
-          <label class="inline-flex items-center gap-1 cursor-pointer">
-            <input type="checkbox" data-rx-flag={flag} checked={flag === 'g'} class="accent-blue-600" />
+          <label class="inline-flex cursor-pointer items-center gap-1">
+            <input type="checkbox" data-rx-flag={flag} checked={flag === 'g'} class="accent-teal-700 dark:accent-teal-400" />
             <span>{flag}</span>
           </label>
         ))}
@@ -47,48 +47,51 @@ const initialResult = executeRegexTest(defaultPattern, 'g', defaultText);
     </div>
   </div>
 
-  <div id="rx-error" role="alert" class="hidden rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800 dark:border-red-900 dark:bg-red-950/60 dark:text-red-300"></div>
+  <div id="rx-error" role="alert" class="hidden rounded-md border border-[#B91C1C]/30 bg-[#B91C1C]/5 px-3.5 py-2.5 text-xs font-medium text-[#B91C1C] dark:border-red-900 dark:bg-red-950/40 dark:text-red-300"></div>
 
-  <div id="rx-redos-banner" class="rounded-lg border border-emerald-300 bg-emerald-50 p-3.5 text-xs text-emerald-900 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200">
-    <div class="font-semibold">ReDoS Heuristic Status: <span id="rx-redos-level" class="uppercase">{initialResult.redos.risk}</span> risk</div>
-    <div id="rx-redos-details" class="mt-1">No nested quantifiers or overlapping quantified alternations detected.</div>
+  <div id="rx-redos-banner" class="hidden rounded-md border p-3.5 text-xs">
+    <div class="font-semibold">Backtracking warning: <span id="rx-redos-level" class="uppercase">{initialResult.redos.risk}</span> risk</div>
+    <div id="rx-redos-details" class="mt-1 space-y-1"></div>
   </div>
 
   <div class="grid gap-4 lg:grid-cols-2">
     <div>
-      <label for="rx-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">Test Input</label>
+      <label for="rx-input" class="block text-xs font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#9CA3AF]">
+        Test Text
+      </label>
       <textarea
         id="rx-input"
         rows="7"
-        class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white p-3 font-mono text-xs leading-relaxed text-slate-900 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+        spellcheck="false"
+        class="tool-textarea mt-1.5"
       >{defaultText}</textarea>
     </div>
     <div>
       <div class="flex items-center justify-between">
-        <span class="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">Highlighted Matches</span>
-        <span id="rx-match-count" class="font-mono text-xs font-semibold text-slate-700 dark:text-slate-300">{initialResult.matches.length} matches</span>
+        <span class="text-xs font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#9CA3AF]">Matches</span>
+        <span id="rx-match-count" class="font-mono text-xs font-semibold text-teal-700 dark:text-teal-400">{initialResult.matches.length} matches</span>
       </div>
-      <pre id="rx-preview" class="mt-1.5 min-h-[168px] overflow-auto rounded-lg border border-slate-200 bg-slate-50 p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap break-words dark:border-slate-800 dark:bg-slate-950">{defaultText}</pre>
+      <pre id="rx-preview" class="mt-1.5 min-h-[168px] overflow-auto rounded-md border border-[#E2E8F0] bg-[#F8FAFC] p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap break-words dark:border-[#262A30] dark:bg-[#111315]">{defaultText}</pre>
     </div>
   </div>
 
-  <div class="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800">
+  <div class="overflow-x-auto rounded-md border border-[#E2E8F0] dark:border-[#262A30]">
     <table class="w-full border-collapse text-left text-xs">
-      <thead class="bg-slate-50 dark:bg-slate-950">
+      <thead class="bg-[#F8FAFC] text-[#475569] dark:bg-[#111315] dark:text-[#9CA3AF]">
         <tr>
-          <th class="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-800">Match #</th>
-          <th class="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-800">Span</th>
-          <th class="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-800">Matched Text</th>
-          <th class="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-800">Capture Groups</th>
+          <th class="border-b border-[#E2E8F0] px-4 py-2 font-semibold uppercase tracking-[0.06em] dark:border-[#262A30]">#</th>
+          <th class="border-b border-[#E2E8F0] px-4 py-2 font-semibold uppercase tracking-[0.06em] dark:border-[#262A30]">Span</th>
+          <th class="border-b border-[#E2E8F0] px-4 py-2 font-semibold uppercase tracking-[0.06em] dark:border-[#262A30]">Match</th>
+          <th class="border-b border-[#E2E8F0] px-4 py-2 font-semibold uppercase tracking-[0.06em] dark:border-[#262A30]">Groups</th>
         </tr>
       </thead>
-      <tbody id="rx-groups-body" class="divide-y divide-slate-200 font-mono dark:divide-slate-800">
+      <tbody id="rx-groups-body" class="divide-y divide-[#E2E8F0] font-mono dark:divide-[#262A30]">
         {initialResult.matches.map((m, i) => (
           <tr>
-            <td class="px-3 py-2 text-slate-500">#{i + 1}</td>
-            <td class="px-3 py-2 tabular-nums">[{m.index}, {m.end})</td>
-            <td class="px-3 py-2 font-semibold text-slate-950 dark:text-white">{m.match}</td>
-            <td class="px-3 py-2">{m.groups.map((g, gi) => `$${gi + 1}="${g}"`).join(', ') || 'None'}</td>
+            <td class="px-4 py-2 text-[#475569] dark:text-[#9CA3AF]">#{i + 1}</td>
+            <td class="px-4 py-2 tabular-nums text-[#475569] dark:text-[#9CA3AF]">[{m.index}, {m.end})</td>
+            <td class="px-4 py-2 font-semibold text-[#0F172A] dark:text-[#F3F4F6]">{m.match}</td>
+            <td class="px-4 py-2 text-[#475569] dark:text-[#9CA3AF]">{m.groups.map((g, gi) => `$${gi + 1}="${g}"`).join(', ') || 'None'}</td>
           </tr>
         ))}
       </tbody>
@@ -121,11 +124,6 @@ const initialResult = executeRegexTest(defaultPattern, 'g', defaultText);
       flags: 'gi',
       text: 'trace_id=550e8400-e29b-41d4-a716-446655440000\ninvalid=550e8400-e29b-11d4-a716-446655440000',
     },
-    jwt: {
-      pattern: '\\b([A-Za-z0-9_-]+)\\.([A-Za-z0-9_-]+)\\.([A-Za-z0-9_-]+)\\b',
-      flags: 'g',
-      text: 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTYifQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c',
-    },
     ipv4: {
       pattern: '\\b(?:(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)\\.){3}(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)\\b',
       flags: 'g',
@@ -135,11 +133,6 @@ const initialResult = executeRegexTest(defaultPattern, 'g', defaultText);
       pattern: '^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-([0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*))?(?:\\+([0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*))?$',
       flags: 'gm',
       text: '2.4.1-rc.1+build.42\n01.2.3\n1.0.0',
-    },
-    redos: {
-      pattern: '^([a-zA-Z0-9]+)+$',
-      flags: '',
-      text: 'safeInput123',
     },
   };
 
@@ -157,24 +150,32 @@ const initialResult = executeRegexTest(defaultPattern, 'g', defaultText);
     });
   }
 
-  function esc(s: string): string {
-    return s.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]!);
-  }
-
   function update() {
     const flags = getFlags();
     const res = executeRegexTest(patternEl.value, flags, inputEl.value);
 
     redosLevel.textContent = res.redos.risk;
+    redosDetails.textContent = '';
     if (res.redos.risk === 'high') {
-      redosBanner.className = 'rounded-lg border border-red-300 bg-red-50 p-3.5 text-xs text-red-900 dark:border-red-900 dark:bg-red-950/50 dark:text-red-200';
-      redosDetails.innerHTML = res.redos.findings.map((f) => `<div><code>${esc(f.snippet)}</code>: ${esc(f.explanation)}</div>`).join('');
+      redosBanner.className = 'rounded-md border border-[#B91C1C]/30 bg-[#B91C1C]/5 p-3.5 text-xs text-[#B91C1C] dark:border-red-900 dark:bg-red-950/40 dark:text-red-300';
+      for (const f of res.redos.findings) {
+        const div = document.createElement('div');
+        const code = document.createElement('code');
+        code.textContent = f.snippet;
+        div.append(code, `: ${f.explanation}`);
+        redosDetails.appendChild(div);
+      }
     } else if (res.redos.risk === 'medium') {
-      redosBanner.className = 'rounded-lg border border-amber-300 bg-amber-50 p-3.5 text-xs text-amber-900 dark:border-amber-900 dark:bg-amber-950/50 dark:text-amber-200';
-      redosDetails.innerHTML = res.redos.findings.map((f) => `<div><code>${esc(f.snippet)}</code>: ${esc(f.explanation)}</div>`).join('');
+      redosBanner.className = 'rounded-md border border-[#B45309]/30 bg-[#B45309]/5 p-3.5 text-xs text-[#B45309] dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-300';
+      for (const f of res.redos.findings) {
+        const div = document.createElement('div');
+        const code = document.createElement('code');
+        code.textContent = f.snippet;
+        div.append(code, `: ${f.explanation}`);
+        redosDetails.appendChild(div);
+      }
     } else {
-      redosBanner.className = 'rounded-lg border border-emerald-300 bg-emerald-50 p-3.5 text-xs text-emerald-900 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200';
-      redosDetails.textContent = 'No nested quantifiers or overlapping quantified alternations detected.';
+      redosBanner.className = 'hidden';
     }
 
     if (!res.valid) {
@@ -182,40 +183,61 @@ const initialResult = executeRegexTest(defaultPattern, 'g', defaultText);
       errorEl.classList.remove('hidden');
       countEl.textContent = '0 matches';
       previewEl.textContent = inputEl.value;
-      groupsBody.innerHTML = '';
+      groupsBody.textContent = '';
       return;
     }
 
     errorEl.classList.add('hidden');
     countEl.textContent = `${res.matches.length} ${res.matches.length === 1 ? 'match' : 'matches'}`;
 
-    // Build highlighted preview safely via string slicing and HTML escaping
     const text = inputEl.value;
-    let html = '';
-    let cursor = 0;
-    for (const m of res.matches) {
-      if (m.index < cursor) continue;
-      html += esc(text.slice(cursor, m.index));
-      html += `<mark class="rounded bg-blue-200 px-0.5 text-slate-950 dark:bg-blue-700 dark:text-white">${esc(m.match)}</mark>`;
-      cursor = m.end;
-    }
-    html += esc(text.slice(cursor));
-    previewEl.innerHTML = html || '<span class="text-slate-400">(empty input)</span>';
-
-    if (res.matches.length === 0) {
-      groupsBody.innerHTML = '<tr><td colspan="4" class="px-3 py-3 text-slate-400">No matches found.</td></tr>';
+    previewEl.textContent = '';
+    if (!text) {
+      const empty = document.createElement('span');
+      empty.className = 'text-[#475569] dark:text-[#9CA3AF]';
+      empty.textContent = '(empty input)';
+      previewEl.appendChild(empty);
     } else {
-      groupsBody.innerHTML = res.matches
-        .map(
-          (m, idx) => `
-        <tr>
-          <td class="px-3 py-2 text-slate-500">#${idx + 1}</td>
-          <td class="px-3 py-2 tabular-nums">[${m.index}, ${m.end})</td>
-          <td class="px-3 py-2 font-semibold text-slate-950 dark:text-white">${esc(m.match)}</td>
-          <td class="px-3 py-2">${esc(m.groups.map((g, gi) => `$${gi + 1}="${g}"`).join(', ') || 'None')}</td>
-        </tr>`,
-        )
-        .join('');
+      let cursor = 0;
+      for (const m of res.matches) {
+        if (m.index < cursor) continue;
+        if (m.index > cursor) previewEl.appendChild(document.createTextNode(text.slice(cursor, m.index)));
+        const mark = document.createElement('mark');
+        mark.className = 'rounded bg-teal-200/80 px-0.5 text-[#0F172A] dark:bg-teal-400/30 dark:text-[#F3F4F6]';
+        mark.textContent = m.match;
+        previewEl.appendChild(mark);
+        cursor = m.end;
+      }
+      if (cursor < text.length) previewEl.appendChild(document.createTextNode(text.slice(cursor)));
+    }
+
+    groupsBody.textContent = '';
+    if (res.matches.length === 0) {
+      const tr = document.createElement('tr');
+      const td = document.createElement('td');
+      td.colSpan = 4;
+      td.className = 'px-4 py-3 text-[#475569] dark:text-[#9CA3AF]';
+      td.textContent = 'No matches found.';
+      tr.appendChild(td);
+      groupsBody.appendChild(tr);
+    } else {
+      res.matches.forEach((m, idx) => {
+        const tr = document.createElement('tr');
+        const td1 = document.createElement('td');
+        td1.className = 'px-4 py-2 text-[#475569] dark:text-[#9CA3AF]';
+        td1.textContent = `#${idx + 1}`;
+        const td2 = document.createElement('td');
+        td2.className = 'px-4 py-2 tabular-nums text-[#475569] dark:text-[#9CA3AF]';
+        td2.textContent = `[${m.index}, ${m.end})`;
+        const td3 = document.createElement('td');
+        td3.className = 'px-4 py-2 font-semibold text-[#0F172A] dark:text-[#F3F4F6]';
+        td3.textContent = m.match;
+        const td4 = document.createElement('td');
+        td4.className = 'px-4 py-2 text-[#475569] dark:text-[#9CA3AF]';
+        td4.textContent = m.groups.map((g, gi) => `$${gi + 1}="${g}"`).join(', ') || 'None';
+        tr.append(td1, td2, td3, td4);
+        groupsBody.appendChild(tr);
+      });
     }
   }
 

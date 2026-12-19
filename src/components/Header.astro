@@ -9,8 +9,7 @@ interface Props {
 const { currentPath } = Astro.props;
 
 const navLinks = [
-  { href: '/', label: 'Home' },
-  { href: '/tools', label: 'All Tools' },
+  { href: '/tools', label: 'Tools' },
   { href: '/guides', label: 'Guides' },
 ];
 
@@ -22,6 +21,7 @@ function isActive(href: string, path: string): boolean {
 ---
 
 <header class="sticky top-0 z-40 border-b border-[#E2E8F0] bg-white dark:border-[#262A30] dark:bg-[#111315]">
+  <div class="h-0.5 w-full bg-teal-700 dark:bg-teal-400"></div>
   <div class="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
     <div class="flex items-center gap-6">
       <a
@@ -89,7 +89,7 @@ function isActive(href: string, path: string): boolean {
   </div>
 
   <!-- Secondary bar: direct links to all tools -->
-  <div class="hidden border-t border-[#E2E8F0] bg-[#F8FAFC] md:block dark:border-[#262A30] dark:bg-[#181B1F]">
+  <div class="hidden border-t border-[#E2E8F0] bg-slate-100/90 md:block dark:border-[#262A30] dark:bg-[#181B1F]">
     <nav aria-label="Tools" class="mx-auto flex max-w-6xl items-center gap-1 overflow-x-auto px-4 py-1.5 sm:px-6">
       {ALL_TOOLS.map((tool) => {
         const href = `/tools/${tool.slug}`;

@@ -34,7 +34,7 @@ export const prerender = true;
           <strong>Automated Scraping or Volumetric Abuse:</strong> Sending high-frequency automated traffic, headless bots, or distributed requests designed to bypass per-IP rate limits (30 requests per minute) or exhaust edge compute quotas.
         </li>
         <li>
-          <strong>Port Scanning, Network Reconnaissance, or SSRF Probing:</strong> Attempting to use <code>/api/inspect-headers</code>, <code>/api/inspect-meta</code>, <code>/api/verify-jwks</code>, or <code>/api/dns-lookup</code> to scan non-public IP addresses, cloud metadata endpoints, internal infrastructure, or third-party targets without authorization.
+          <strong>Port Scanning, Network Reconnaissance, or SSRF Probing:</strong> Attempting to use <code>/api/verify-jwks</code> or any edge endpoint to scan non-public IP addresses, cloud metadata endpoints, internal infrastructure, or third-party targets without authorization.
         </li>
         <li>
           <strong>Amplification or Proxy Abuse:</strong> Using {siteConfig.siteName} endpoints as an anonymizing proxy to deliver abusive payloads, trigger third-party webhooks, or amplify traffic against external systems.

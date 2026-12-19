@@ -29,7 +29,7 @@ export const prerender = true;
           <strong>Local Browser Processing:</strong> Tools marked <em>Browser Local</em> (JSON to TypeScript &amp; Zod Generator, Cron Expression Builder, Regex Tester &amp; ReDoS Analyzer, prompt token estimation, and JWT decoding/PEM verification) run strictly in client-side memory. Inputs entered into these tools are not transmitted to {siteConfig.siteName} servers.
         </li>
         <li>
-          <strong>Stateless Edge Inspection Endpoints:</strong> Tools marked <em>Hybrid Edge API</em> (<code>/api/dns-lookup</code>, <code>/api/inspect-headers</code>, <code>/api/verify-jwks</code>, and <code>/api/inspect-meta</code>) execute network requests on your behalf to public DNS-over-HTTPS resolvers or public HTTP endpoints. Request bodies and inspected remote payloads are held strictly in transient memory for the duration of the HTTP transaction and are never written to databases, object storage, or persistent request logs.
+          <strong>Stateless Edge Endpoints:</strong> Optional edge endpoints (such as <code>/api/verify-jwks</code> for remote JWT signature verification and <code>/api/llm-pricing</code> for model pricing) execute strictly in transient memory for the duration of the request and are never written to databases, object storage, or persistent request logs. All other tools execute entirely inside your browser.
         </li>
         <li>
           <strong>Ephemeral Rate Limiting:</strong> To prevent automated abuse and denial-of-service traffic, API endpoints maintain short-lived in-memory sliding-window request counters keyed by client IP address for 60 seconds, after which entries expire automatically.

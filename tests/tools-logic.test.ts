@@ -3,22 +3,18 @@ import { ADSENSE_PLACEHOLDER_ID, getAdsTxtAccountId, normalizeAdsenseClientId } 
 import { buildCanonicalUrl } from '../src/utils/url';
 import { calculateModelCosts, estimateTokens } from '../src/utils/llm-pricing';
 import {
-  inspectDomainDnsAndEmailAuth,
-  normalizeDomainInput,
-  parseDmarcRecord,
-  parseSpfRecord,
-} from '../src/utils/dns-auth';
-import { auditHttpHeaders, parseCspDirectives } from '../src/utils/http-headers';
-import {
   bytesToBase64Url,
   decodeJwt,
   verifyJwtWithJwk,
   verifyJwtWithPem,
 } from '../src/utils/jwt';
-import { parseHtmlMetaAndSchema } from '../src/utils/meta-schema';
 import { convertJsonToTypeScriptAndZod } from '../src/utils/json-to-ts';
 import { evaluateCronExpression } from '../src/utils/cron';
 import { analyzeRegexRedos, executeRegexTest } from '../src/utils/regex-analyzer';
+import { diffJson, formatJson } from '../src/utils/json-formatter';
+import { decodeBase64, decodeUrl, encodeBase64, encodeUrl, parseUrlParams } from '../src/utils/base64-url';
+import { convertTimestampInput, formatRelativeTime } from '../src/utils/timestamp';
+import { computeHash, computeHmac, generatePassword, generateUuids } from '../src/utils/uuid-hash';
 
 describe('Canonical URL Hygiene & AdSense Env Normalization', () => {
   it('strips query parameters and normalizes trailing slashes', () => {
@@ -39,7 +35,109 @@ describe('Canonical URL Hygiene & AdSense Env Normalization', () => {
   });
 });
 
-describe('Tool 1 — LLM Token & Cost Calculator', () => {
+describe('JSON Formatter, Validator & Diff', () => {
+  it('formats, sorts keys, minifies, and reports syntax errors with position', () => {
+    const formatted = formatJson('{"b":1,"a":2}', { indent: 2, sortKeys: true });
+    expect(formatted.valid).toBe(true);
+    expect(formatted.output).toBe('{\n  "a": 2,\n  "b": 1\n}');
+    expect(formatted.stats?.keys).toBe(2);
+
+    const minified = formatJson('{\n  "a": 1,\n  "b": 2\n}', { minify: true });
+    expect(minified.valid).toBe(true);
+    expect(minified.output).toBe('{"a":1,"b":2}');
+
+    const invalid = formatJson('{"a": }');
+    expect(invalid.valid).toBe(false);
+    expect(invalid.error).toBeTruthy();
+  });
+
+  it('diffs JSON structurally independent of key order', () => {
+    const same = diffJson('{"b":1,"a":2}', '{"a":2,"b":1}');
+    expect(same.valid).toBe(true);
+    expect(same.entries).toHaveLength(0);
+
+    const diff = diffJson('{"a":1,"removed":true}', '{"a":2,"added":"yes"}');
+    expect(diff.valid).toBe(true);
+    expect(diff.entries.map((e) => `${e.kind}:${e.path}`)).toEqual([
+      'changed:a',
+      'added:added',
+      'removed:removed',
+    ]);
+  });
+});
+
+describe('Base64 & URL Encoder / Decoder', () => {
+  it('round-trips UTF-8 text in standard and URL-safe Base64', () => {
+    const text = 'Benchrix UTF-8: cafe / naive + test?';
+    const std = encodeBase64(text, false);
+    expect(std.ok).toBe(true);
+    expect(decodeBase64(std.output).output).toBe(text);
+
+    const safe = encodeBase64(text, true);
+    expect(safe.ok).toBe(true);
+    expect(safe.output).not.toMatch(/[+/=]/);
+    expect(decodeBase64(safe.output).output).toBe(text);
+  });
+
+  it('encodes/decodes URL components and parses query parameters', () => {
+    const enc = encodeUrl('a=1&b=hello world', 'component');
+    expect(enc.ok).toBe(true);
+    expect(decodeUrl(enc.output, 'component').output).toBe('a=1&b=hello world');
+
+    const parsed = parseUrlParams('https://benchrix.com/tools?q=json+diff&sort=top#results');
+    expect(parsed.valid).toBe(true);
+    expect(parsed.origin).toBe('https://benchrix.com');
+    expect(parsed.hash).toBe('#results');
+    expect(parsed.params).toEqual([
+      { key: 'q', value: 'json diff' },
+      { key: 'sort', value: 'top' },
+    ]);
+  });
+});
+
+describe('Timestamp & Timezone Converter', () => {
+  it('detects seconds vs milliseconds and parses ISO strings', () => {
+    const nowMs = Date.UTC(2026, 11, 19, 12, 0, 0);
+    const sec = convertTimestampInput('1766145600', 'UTC', nowMs);
+    expect(sec.valid).toBe(true);
+    expect(sec.unit).toBe('seconds');
+    expect(sec.unixSeconds).toBe(1766145600);
+
+    const ms = convertTimestampInput('1766145600000', 'UTC', nowMs);
+    expect(ms.valid).toBe(true);
+    expect(ms.unit).toBe('milliseconds');
+    expect(ms.unixMs).toBe(1766145600000);
+
+    const iso = convertTimestampInput('2026-12-19T12:00:00Z', 'Asia/Kolkata', nowMs);
+    expect(iso.valid).toBe(true);
+    expect(iso.unit).toBe('date-string');
+    expect(iso.isoUtc).toBe('2026-12-19T12:00:00.000Z');
+    expect(formatRelativeTime(nowMs - 120_000, nowMs)).toBe('2 minutes ago');
+  });
+});
+
+describe('UUID, Password & Hash Generator', () => {
+  it('generates UUID v4s, unbiased passwords, SHA-256 hashes, and HMACs', async () => {
+    const uuids = generateUuids(3, true);
+    expect(uuids).toHaveLength(3);
+    for (const id of uuids) {
+      expect(id).toMatch(/^[0-9A-F]{8}-[0-9A-F]{4}-4[0-9A-F]{3}-[89AB][0-9A-F]{3}-[0-9A-F]{12}$/);
+    }
+
+    const pw = generatePassword({ length: 24, uppercase: true, lowercase: true, numbers: true, symbols: true });
+    expect(pw.password).toHaveLength(24);
+    expect(pw.strength).toBe('very-strong');
+
+    const sha = await computeHash('benchrix', 'SHA-256');
+    expect(sha).toMatch(/^[0-9a-f]{64}$/);
+
+    const mac = await computeHmac('payload', 'secret', 'SHA-256');
+    expect(mac).toMatch(/^[0-9a-f]{64}$/);
+    expect(mac).not.toBe(await computeHash('payload', 'SHA-256'));
+  });
+});
+
+describe('LLM Token & Cost Calculator', () => {
   it('estimates tokens across prose, JSON, and empty input', () => {
     expect(estimateTokens('').estimatedTokens).toBe(0);
     const jsonEst = estimateTokens('{"model":"gpt-4.1","temperature":0.2,"stream":true}');
@@ -55,78 +153,13 @@ describe('Tool 1 — LLM Token & Cost Calculator', () => {
       dailyRequests: 1,
     });
     const gpt41 = rows.find((r) => r.model.id === 'gpt-4.1')!;
-    // 500k * $2 + 500k * $0.5 = $1.25/request -> $37.50 / 30d
     expect(gpt41.perRequestUsd).toBeCloseTo(1.25, 6);
     expect(gpt41.monthlyUsd).toBeCloseTo(37.5, 4);
     expect(gpt41.monthlyCacheSavingsUsd).toBeCloseTo(22.5, 4);
   });
 });
 
-describe('Tool 2 — DNS & Email Auth Checker', () => {
-  it('normalizes domain input and rejects internal hosts', () => {
-    expect(normalizeDomainInput('https://Example.COM/path')).toBe('example.com');
-    expect(() => normalizeDomainInput('localhost')).toThrow();
-    expect(() => normalizeDomainInput('service.internal')).toThrow();
-  });
-
-  it('counts RFC 7208 SPF lookups and flags >10 PermError', () => {
-    const okSpf = parseSpfRecord('v=spf1 ip4:192.0.2.0/24 include:_spf.google.com mx -all');
-    expect(okSpf.directLookupCount).toBe(2);
-    expect(okSpf.status).toBe('pass');
-
-    const badSpf = parseSpfRecord(
-      'v=spf1 include:a.com include:b.com include:c.com include:d.com include:e.com include:f.com include:g.com include:h.com include:i.com include:j.com include:k.com -all',
-    );
-    expect(badSpf.recursiveLookupCount).toBe(11);
-    expect(badSpf.status).toBe('fail');
-  });
-
-  it('parses DMARC policy tags and computes recursive SPF counts', async () => {
-    const dmarc = parseDmarcRecord('v=DMARC1; p=reject; pct=100; adkim=s; rua=mailto:dmarc@example.com');
-    expect(dmarc.status).toBe('pass');
-    expect(dmarc.policy).toBe('reject');
-
-    const mocked = await inspectDomainDnsAndEmailAuth('example.com', 's1', async (name, type) => {
-      if (name === 'example.com' && type === 'TXT') {
-        return [{ name, type, ttl: 300, data: 'v=spf1 include:spf.vendor.com -all' }];
-      }
-      if (name === 'spf.vendor.com' && type === 'TXT') {
-        return [{ name, type, ttl: 300, data: 'v=spf1 a mx ip4:198.51.100.1 -all' }];
-      }
-      if (name === '_dmarc.example.com' && type === 'TXT') {
-        return [{ name, type, ttl: 300, data: 'v=DMARC1; p=none; rua=mailto:agg@example.com' }];
-      }
-      return [];
-    });
-    // 1 (include:spf.vendor.com) + 2 (a + mx inside vendor) = 3
-    expect(mocked.spf.recursiveLookupCount).toBe(3);
-    expect(mocked.dmarc.status).toBe('warn');
-  });
-});
-
-describe('Tool 3 — HTTP Header Inspector', () => {
-  it('parses CSP directives and grades hardened security headers A+', () => {
-    const directives = parseCspDirectives("default-src 'self'; script-src 'self' 'unsafe-inline'");
-    expect(directives).toHaveLength(2);
-    expect(directives[1]!.warnings.length).toBeGreaterThan(0);
-
-    const audit = auditHttpHeaders('https://benchrix.com/', {
-      'Strict-Transport-Security': 'max-age=31536000; includeSubDomains; preload',
-      'Content-Security-Policy': "default-src 'self'; frame-ancestors 'none'",
-      'X-Content-Type-Options': 'nosniff',
-      'X-Frame-Options': 'DENY',
-      'Referrer-Policy': 'strict-origin-when-cross-origin',
-      'Permissions-Policy': 'camera=()',
-      'Access-Control-Allow-Origin': 'https://benchrix.com',
-      'Cache-Control': 'public, s-maxage=3600',
-    });
-    expect(audit.grade).toBe('A+');
-    expect(audit.score).toBe(100);
-    expect(audit.corsHeaders['access-control-allow-origin']).toBe('https://benchrix.com');
-  });
-});
-
-describe('Tool 4 — JWT Decoder & Web Crypto Verifier', () => {
+describe('JWT Decoder & Web Crypto Verifier', () => {
   it('decodes JWT timestamps and verifies live ES256 signatures via PEM and JWK', async () => {
     const kp = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
     const now = Math.floor(Date.now() / 1000);
@@ -149,40 +182,13 @@ describe('Tool 4 — JWT Decoder & Web Crypto Verifier', () => {
     const pemRes = await verifyJwtWithPem(token, pem);
     expect(pemRes.verified).toBe(true);
 
-    // Tampered payload fails verification
     const tampered = `${h}.${bytesToBase64Url(enc.encode(JSON.stringify({ sub: 'admin', iat: now, exp: now + 600 })))}.${bytesToBase64Url(new Uint8Array(sig))}`;
     const failRes = await verifyJwtWithPem(tampered, pem);
     expect(failRes.verified).toBe(false);
   });
 });
 
-describe('Tool 5 — Meta & JSON-LD Schema Validator', () => {
-  it('extracts meta tags, canonical, and detects broken JSON-LD blocks', () => {
-    const html = `<!doctype html><html><head>
-      <title>Benchrix Diagnostic Platform for Engineers</title>
-      <meta name="description" content="Production stateless developer utilities and authoritative technical references for modern cloud infrastructure teams." />
-      <link rel="canonical" href="https://benchrix.com/tools" />
-      <meta name="robots" content="index, follow" />
-      <meta property="og:title" content="Benchrix" />
-      <meta name="twitter:card" content="summary" />
-      <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Benchrix"}</script>
-      <script type="application/ld+json">{"@context":"https://schema.org", broken}</script>
-    </head></html>`;
-
-    const parsed = parseHtmlMetaAndSchema(html, 'all');
-    expect(parsed.titleStatus).toBe('pass');
-    expect(parsed.descriptionStatus).toBe('pass');
-    expect(parsed.canonical).toBe('https://benchrix.com/tools');
-    expect(parsed.xRobotsTag).toBe('all');
-    expect(parsed.openGraph['og:title']).toBe('Benchrix');
-    expect(parsed.jsonLdBlocks).toHaveLength(2);
-    expect(parsed.jsonLdBlocks[0]!.validJson).toBe(true);
-    expect(parsed.jsonLdBlocks[0]!.types).toEqual(['SoftwareApplication']);
-    expect(parsed.jsonLdBlocks[1]!.validJson).toBe(false);
-  });
-});
-
-describe('Tool 6 — JSON to TypeScript & Zod', () => {
+describe('JSON to TypeScript & Zod', () => {
   it('merges heterogeneous arrays and generates matching TS and Zod output', () => {
     const sample = JSON.stringify({
       id: 1,
@@ -204,7 +210,7 @@ describe('Tool 6 — JSON to TypeScript & Zod', () => {
   });
 });
 
-describe('Tool 7 — Cron Expression Builder', () => {
+describe('Cron Expression Builder', () => {
   it('computes next 10 runs for 5-field POSIX and 6-field Quartz / EventBridge', () => {
     const posix = evaluateCronExpression('*/15 9-17 * * 1-5', 'posix-5', new Date('2026-12-14T08:50:00Z'));
     expect(posix.valid).toBe(true);
@@ -223,7 +229,7 @@ describe('Tool 7 — Cron Expression Builder', () => {
   });
 });
 
-describe('Tool 8 — Regex Tester & ReDoS Static Analyzer', () => {
+describe('Regex Tester & ReDoS Static Analyzer', () => {
   it('extracts matches and capture groups and detects nested quantifiers', () => {
     const res = executeRegexTest('(\\w+)=(\\d+)', 'g', 'a=10 b=20');
     expect(res.valid).toBe(true);

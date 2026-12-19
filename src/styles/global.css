@@ -5,20 +5,83 @@
 @layer base {
   :root {
     color-scheme: light;
+    /* Crisp Technical (light) */
+    --bg-canvas: #f8fafc;
+    --bg-surface: #ffffff;
+    --bg-muted: #f1f5f9;
+    --border-subtle: #e2e8f0;
+    --text-ink: #0f172a;
+    --text-muted: #475569;
+    --accent: #0f766e;
+    --accent-hover: #115e59;
+    /* Semantic */
+    --status-success: #15803d;
+    --status-warning: #b45309;
+    --status-error: #b91c1c;
+    --status-info: #0369a1;
   }
 
   .dark {
     color-scheme: dark;
+    /* Graphite Studio (dark) */
+    --bg-canvas: #111315;
+    --bg-surface: #181b1f;
+    --bg-muted: #1f2329;
+    --border-subtle: #262a30;
+    --text-ink: #f3f4f6;
+    --text-muted: #9ca3af;
+    --accent: #2dd4bf;
+    --accent-hover: #5eead4;
   }
 
   html {
     font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-ink);
   }
 
   code, pre, kbd, samp, .font-mono {
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-teal-700 dark:text-teal-400;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-md bg-teal-700 px-4 py-2 text-xs font-semibold text-white transition-all duration-150 ease-out hover:bg-teal-800 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2 dark:bg-teal-400 dark:text-[#111315] dark:hover:bg-teal-300 dark:focus-visible:ring-teal-400 dark:focus-visible:ring-offset-[#111315];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-md border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-semibold text-[#0F172A] transition-all duration-150 ease-out hover:bg-slate-50 hover:border-slate-300 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 dark:border-[#262A30] dark:bg-[#181B1F] dark:text-[#F3F4F6] dark:hover:bg-[#1F2329] dark:focus-visible:ring-teal-400;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center rounded-md px-3 py-1.5 text-xs font-medium text-[#475569] transition-colors duration-150 ease-out hover:bg-slate-100 hover:text-[#0F172A] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 dark:text-[#9CA3AF] dark:hover:bg-[#1F2329] dark:hover:text-[#F3F4F6] dark:focus-visible:ring-teal-400;
+  }
+
+  .tool-input {
+    @apply w-full rounded-md border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#0F172A] placeholder:text-slate-400 transition-colors duration-150 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/15 dark:border-[#262A30] dark:bg-[#111315] dark:text-[#F3F4F6] dark:placeholder:text-neutral-500 dark:focus:border-teal-400 dark:focus:ring-teal-400/20;
+  }
+
+  .tool-textarea {
+    @apply w-full rounded-md border border-[#E2E8F0] bg-white p-3 font-mono text-xs leading-relaxed text-[#0F172A] placeholder:text-slate-400 transition-colors duration-150 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/15 dark:border-[#262A30] dark:bg-[#111315] dark:text-[#F3F4F6] dark:placeholder:text-neutral-500 dark:focus:border-teal-400 dark:focus:ring-teal-400/20;
   }
 }
 
@@ -26,34 +89,46 @@
   font-variant-numeric: tabular-nums;
 }
 
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.dark .surface-card {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
 /* Technical reference article prose styling */
 .tech-prose h2 {
   margin-top: 2.25rem;
-  margin-bottom: 0.875rem;
-  font-size: 1.375rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
   font-weight: 700;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.025em;
   line-height: 1.3;
 }
 
 .tech-prose h3 {
   margin-top: 1.5rem;
-  margin-bottom: 0.625rem;
-  font-size: 1.0625rem;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1.4;
 }
 
 .tech-prose p {
-  margin-top: 0.875rem;
-  margin-bottom: 0.875rem;
-  line-height: 1.75;
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.65;
+  max-width: 68ch;
 }
 
 .tech-prose ul, .tech-prose ol {
   margin-top: 0.75rem;
   margin-bottom: 1rem;
   padding-left: 1.5rem;
+  max-width: 68ch;
 }
 
 .tech-prose ul {
@@ -66,7 +141,13 @@
 
 .tech-prose li {
   margin-top: 0.375rem;
-  line-height: 1.7;
+  line-height: 1.65;
+}
+
+.tech-prose a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .tech-prose pre {
@@ -77,24 +158,18 @@
   overflow-x: auto;
   font-size: 0.8125rem;
   line-height: 1.6;
-  background-color: #0f172a;
-  color: #e2e8f0;
-  border: 1px solid #1e293b;
+  background-color: #111315;
+  color: #f3f4f6;
+  border: 1px solid #262a30;
 }
 
 .tech-prose :not(pre) > code {
   padding: 0.125rem 0.375rem;
   border-radius: 0.25rem;
   font-size: 0.84em;
-  background-color: #f1f5f9;
-  color: #0f172a;
-  border: 1px solid #e2e8f0;
-}
-
-.dark .tech-prose :not(pre) > code {
-  background-color: #1e293b;
-  color: #e2e8f0;
-  border-color: #334155;
+  background-color: var(--bg-muted);
+  color: var(--text-ink);
+  border: 1px solid var(--border-subtle);
 }
 
 .tech-prose table {
@@ -108,31 +183,18 @@
 .tech-prose th, .tech-prose td {
   text-align: left;
   padding: 0.625rem 0.875rem;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border-subtle);
   vertical-align: top;
-}
-
-.dark .tech-prose th, .dark .tech-prose td {
-  border-color: #334155;
 }
 
 .tech-prose th {
   font-weight: 600;
-  background-color: #f8fafc;
-}
-
-.dark .tech-prose th {
-  background-color: #0f172a;
+  background-color: var(--bg-muted);
 }
 
 .tech-prose blockquote {
   margin: 1rem 0;
   padding: 0.75rem 1rem;
-  border-left: 3px solid #2563eb;
-  background-color: #f8fafc;
-}
-
-.dark .tech-prose blockquote {
-  background-color: #0f172a;
-  border-left-color: #3b82f6;
+  border-left: 3px solid var(--accent);
+  background-color: var(--bg-muted);
 }

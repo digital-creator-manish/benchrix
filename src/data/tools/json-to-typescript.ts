@@ -2,11 +2,11 @@ import type { ToolDefinition } from './types';
 
 export const jsonToTypescriptTool: ToolDefinition = {
   slug: 'json-to-typescript',
-  title: 'JSON to TypeScript & Zod Schema Generator',
+  title: 'JSON to TypeScript & Zod',
   shortName: 'JSON to TypeScript',
-  category: 'Developer Core',
+  category: 'Developer',
   executionMode: 'Browser Local',
-  tagline: 'Infer strict TypeScript interfaces or types and runtime-safe Zod schemas from raw JSON with nested object extraction, array union merging, and optional property detection.',
+  tagline: 'Paste sample JSON and get clean TypeScript types and Zod schemas instantly.',
   description: 'Convert raw JSON payloads into strict TypeScript interfaces, type aliases, and matching Zod validation schemas locally in your browser.',
   readingTimeMinutes: 8,
   tags: ['TypeScript', 'Zod', 'JSON', 'Type Inference', 'Runtime Validation'],

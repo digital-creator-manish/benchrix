@@ -4,53 +4,54 @@ import { siteConfig } from '../config/site';
 const currentYear = new Date().getUTCFullYear();
 ---
 
-<footer class="border-t border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-950">
+<footer class="border-t border-[#E2E8F0] bg-white dark:border-[#262A30] dark:bg-[#111315]">
   <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
     <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
       <div>
-        <div class="font-mono text-sm font-bold text-slate-950 dark:text-white">{siteConfig.siteName}</div>
-        <p class="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-          Stateless edge diagnostics and deterministic browser utilities for systems, security, and AI engineers.
+        <div class="font-mono text-sm font-bold text-[#0F172A] dark:text-[#F3F4F6]">{siteConfig.siteName}</div>
+        <p class="mt-2 max-w-[26ch] text-xs leading-relaxed text-[#475569] dark:text-[#9CA3AF]">
+          Simple, fast tools that run right in your browser. Your data stays on your device.
         </p>
       </div>
 
       <div>
-        <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-slate-100">Edge Diagnostics</h2>
-        <ul class="mt-3 space-y-2 text-xs text-slate-600 dark:text-slate-400">
-          <li><a href="/tools/llm-token-cost-calculator" class="hover:text-slate-950 dark:hover:text-white">LLM Token &amp; Cost Calculator</a></li>
-          <li><a href="/tools/dns-email-auth-checker" class="hover:text-slate-950 dark:hover:text-white">DNS &amp; Email Auth Checker</a></li>
-          <li><a href="/tools/http-header-inspector" class="hover:text-slate-950 dark:hover:text-white">HTTP Header Inspector</a></li>
-          <li><a href="/tools/jwt-decoder-verifier" class="hover:text-slate-950 dark:hover:text-white">JWT Decoder &amp; Verifier</a></li>
-          <li><a href="/tools/meta-schema-validator" class="hover:text-slate-950 dark:hover:text-white">Meta &amp; Schema Validator</a></li>
+        <h2 class="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#0F172A] dark:text-[#F3F4F6]">Core Tools</h2>
+        <ul class="mt-3 space-y-2 text-xs text-[#475569] dark:text-[#9CA3AF]">
+          <li><a href="/tools/json-formatter" class="transition-colors hover:text-teal-700 dark:hover:text-teal-400">JSON Formatter &amp; Diff</a></li>
+          <li><a href="/tools/base64-url-encoder" class="transition-colors hover:text-teal-700 dark:hover:text-teal-400">Base64 &amp; URL Encoder</a></li>
+          <li><a href="/tools/timestamp-converter" class="transition-colors hover:text-teal-700 dark:hover:text-teal-400">Timestamp Converter</a></li>
+          <li><a href="/tools/json-to-typescript" class="transition-colors hover:text-teal-700 dark:hover:text-teal-400">JSON to TypeScript &amp; Zod</a></li>
+          <li><a href="/tools/regex-tester" class="transition-colors hover:text-teal-700 dark:hover:text-teal-400">Regex Tester</a></li>
         </ul>
       </div>
 
       <div>
-        <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-slate-100">Browser Utilities</h2>
-        <ul class="mt-3 space-y-2 text-xs text-slate-600 dark:text-slate-400">
-          <li><a href="/tools/json-to-typescript" class="hover:text-slate-950 dark:hover:text-white">JSON to TypeScript &amp; Zod</a></li>
-          <li><a href="/tools/cron-expression-builder" class="hover:text-slate-950 dark:hover:text-white">Cron Expression Builder</a></li>
-          <li><a href="/tools/regex-tester" class="hover:text-slate-950 dark:hover:text-white">Regex Tester &amp; ReDoS Analyzer</a></li>
-          <li><a href="/guides" class="hover:text-slate-950 dark:hover:text-white">Engineering Reference Guides</a></li>
+        <h2 class="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#0F172A] dark:text-[#F3F4F6]">Security &amp; AI</h2>
+        <ul class="mt-3 space-y-2 text-xs text-[#475569] dark:text-[#9CA3AF]">
+          <li><a href="/tools/uuid-hash-generator" class="transition-colors hover:text-teal-700 dark:hover:text-teal-400">UUID, Password &amp; Hash</a></li>
+          <li><a href="/tools/jwt-decoder-verifier" class="transition-colors hover:text-teal-700 dark:hover:text-teal-400">JWT Decoder &amp; Verifier</a></li>
+          <li><a href="/tools/cron-expression-builder" class="transition-colors hover:text-teal-700 dark:hover:text-teal-400">Cron Expression Builder</a></li>
+          <li><a href="/tools/llm-token-cost-calculator" class="transition-colors hover:text-teal-700 dark:hover:text-teal-400">LLM Token &amp; Cost Calculator</a></li>
+          <li><a href="/guides" class="transition-colors hover:text-teal-700 dark:hover:text-teal-400">Guides</a></li>
         </ul>
       </div>
 
       <div>
-        <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-slate-100">Governance &amp; Legal</h2>
-        <ul class="mt-3 space-y-2 text-xs text-slate-600 dark:text-slate-400">
-          <li><a href="/about" class="hover:text-slate-950 dark:hover:text-white">About</a></li>
-          <li><a href="/contact" class="hover:text-slate-950 dark:hover:text-white">Contact</a></li>
-          <li><a href="/privacy-policy" class="hover:text-slate-950 dark:hover:text-white">Privacy Policy</a></li>
-          <li><a href="/terms" class="hover:text-slate-950 dark:hover:text-white">Terms of Service</a></li>
-          <li><a href="/disclaimer" class="hover:text-slate-950 dark:hover:text-white">Editorial Methodology &amp; Disclaimer</a></li>
-          <li><a href="/sitemap.xml" class="hover:text-slate-950 dark:hover:text-white">XML Sitemap</a></li>
+        <h2 class="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#0F172A] dark:text-[#F3F4F6]">Info &amp; Legal</h2>
+        <ul class="mt-3 space-y-2 text-xs text-[#475569] dark:text-[#9CA3AF]">
+          <li><a href="/about" class="transition-colors hover:text-teal-700 dark:hover:text-teal-400">About</a></li>
+          <li><a href="/contact" class="transition-colors hover:text-teal-700 dark:hover:text-teal-400">Contact</a></li>
+          <li><a href="/privacy-policy" class="transition-colors hover:text-teal-700 dark:hover:text-teal-400">Privacy Policy</a></li>
+          <li><a href="/terms" class="transition-colors hover:text-teal-700 dark:hover:text-teal-400">Terms of Service</a></li>
+          <li><a href="/disclaimer" class="transition-colors hover:text-teal-700 dark:hover:text-teal-400">Disclaimer</a></li>
+          <li><a href="/sitemap.xml" class="transition-colors hover:text-teal-700 dark:hover:text-teal-400">Sitemap</a></li>
         </ul>
       </div>
     </div>
 
-    <div class="mt-8 flex flex-col items-start justify-between gap-3 border-t border-slate-200 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center dark:border-slate-800 dark:text-slate-400">
-      <p>&copy; {currentYear} {siteConfig.siteName}. All diagnostics execute statelessly.</p>
-      <p class="font-mono">Contact: {siteConfig.contactEmail}</p>
+    <div class="mt-8 flex flex-col items-start justify-between gap-2 border-t border-[#E2E8F0] pt-5 text-xs text-[#475569] sm:flex-row sm:items-center dark:border-[#262A30] dark:text-[#9CA3AF]">
+      <p>&copy; {currentYear} {siteConfig.siteName}.</p>
+      <p class="font-mono">{siteConfig.contactEmail}</p>
     </div>
   </div>
 </footer>

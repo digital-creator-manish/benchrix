@@ -1,33 +1,46 @@
 import type { ToolDefinition, ToolCategory } from './types';
-import { llmTokenCostCalculatorTool } from './llm-token-cost-calculator';
-import { dnsEmailAuthCheckerTool } from './dns-email-auth-checker';
-import { httpHeaderInspectorTool } from './http-header-inspector';
-import { jwtDecoderVerifierTool } from './jwt-decoder-verifier';
-import { metaSchemaValidatorTool } from './meta-schema-validator';
+import { jsonFormatterTool } from './json-formatter';
+import { base64UrlEncoderTool } from './base64-url-encoder';
+import { timestampConverterTool } from './timestamp-converter';
+import { uuidHashGeneratorTool } from './uuid-hash-generator';
 import { jsonToTypescriptTool } from './json-to-typescript';
 import { cronExpressionBuilderTool } from './cron-expression-builder';
 import { regexTesterTool } from './regex-tester';
+import { jwtDecoderVerifierTool } from './jwt-decoder-verifier';
+import { llmTokenCostCalculatorTool } from './llm-token-cost-calculator';
 
 export type { ToolDefinition, ToolCategory, ExecutionMode } from './types';
 
 export const ALL_TOOLS: ToolDefinition[] = [
-  llmTokenCostCalculatorTool,
-  dnsEmailAuthCheckerTool,
-  httpHeaderInspectorTool,
+  jsonFormatterTool,
+  base64UrlEncoderTool,
+  timestampConverterTool,
+  uuidHashGeneratorTool,
   jwtDecoderVerifierTool,
-  metaSchemaValidatorTool,
   jsonToTypescriptTool,
   cronExpressionBuilderTool,
   regexTesterTool,
+  llmTokenCostCalculatorTool,
 ];
 
 export const TOOL_CATEGORIES: ToolCategory[] = [
+  'Developer',
+  'Security',
   'AI & LLM',
-  'Network & Security',
-  'Web & SEO',
-  'Developer Core',
 ];
 
 export function getToolBySlug(slug: string): ToolDefinition | undefined {
   return ALL_TOOLS.find((tool) => tool.slug === slug);
 }
+
+export const TOOL_NAV_LABELS: Record<string, string> = {
+  'json-formatter': 'JSON',
+  'base64-url-encoder': 'Base64 / URL',
+  'timestamp-converter': 'Timestamp',
+  'uuid-hash-generator': 'UUID / Hash',
+  'jwt-decoder-verifier': 'JWT',
+  'json-to-typescript': 'JSON to TS',
+  'cron-expression-builder': 'Cron',
+  'regex-tester': 'Regex',
+  'llm-token-cost-calculator': 'LLM Cost',
+};

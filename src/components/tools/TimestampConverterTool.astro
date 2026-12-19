@@ -1,0 +1,173 @@
+---
+import { COMMON_TIMEZONES } from '../../utils/timestamp';
+---
+
+<div class="space-y-6">
+  <div class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 dark:border-slate-800 dark:bg-slate-950/60">
+    <div>
+      <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Current Unix Time</div>
+      <div id="ts-live-now" class="mt-0.5 font-mono text-xl font-bold text-slate-950 tabular-nums dark:text-white">--</div>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <button type="button" id="ts-use-now" class="btn-secondary">Use Now</button>
+      <button type="button" id="ts-copy-now" class="btn-ghost">Copy Seconds</button>
+    </div>
+  </div>
+
+  <div class="grid gap-4 md:grid-cols-3">
+    <div class="md:col-span-2 space-y-1.5">
+      <label for="ts-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+        Unix Timestamp or Date String
+      </label>
+      <input
+        id="ts-input"
+        type="text"
+        spellcheck="false"
+        placeholder="1766150400 or 2026-12-19T12:00:00Z"
+        class="tool-input font-mono text-sm"
+      />
+    </div>
+
+    <div class="space-y-1.5">
+      <label for="ts-tz" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+        Display Timezone
+      </label>
+      <select id="ts-tz" class="tool-input text-sm">
+        {COMMON_TIMEZONES.map((tz) => (
+          <option value={tz}>{tz}</option>
+        ))}
+      </select>
+    </div>
+  </div>
+
+  <div id="ts-error" class="hidden rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-800 dark:border-rose-900 dark:bg-rose-950/60 dark:text-rose-300" role="alert"></div>
+
+  <div id="ts-results" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="rounded-lg border border-slate-200 p-3.5 dark:border-slate-800">
+      <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Unix (seconds)</div>
+      <div class="mt-1 flex items-center justify-between gap-2">
+        <code id="ts-out-sec" class="font-mono text-sm font-semibold text-slate-950 tabular-nums dark:text-white">--</code>
+        <button type="button" data-copy-target="ts-out-sec" class="btn-ghost px-2 py-0.5 text-[11px]">Copy</button>
+      </div>
+    </div>
+
+    <div class="rounded-lg border border-slate-200 p-3.5 dark:border-slate-800">
+      <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Unix (milliseconds)</div>
+      <div class="mt-1 flex items-center justify-between gap-2">
+        <code id="ts-out-ms" class="font-mono text-sm font-semibold text-slate-950 tabular-nums dark:text-white">--</code>
+        <button type="button" data-copy-target="ts-out-ms" class="btn-ghost px-2 py-0.5 text-[11px]">Copy</button>
+      </div>
+    </div>
+
+    <div class="rounded-lg border border-slate-200 p-3.5 dark:border-slate-800">
+      <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Relative</div>
+      <div id="ts-out-rel" class="mt-1 font-mono text-sm font-semibold text-teal-700 dark:text-teal-400">--</div>
+    </div>
+
+    <div class="rounded-lg border border-slate-200 p-3.5 sm:col-span-2 lg:col-span-3 dark:border-slate-800">
+      <div class="grid gap-3 sm:grid-cols-2">
+        <div>
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">ISO 8601 (UTC)</div>
+          <div class="mt-1 flex items-center justify-between gap-2">
+            <code id="ts-out-iso" class="break-all font-mono text-sm text-slate-900 dark:text-slate-100">--</code>
+            <button type="button" data-copy-target="ts-out-iso" class="btn-ghost px-2 py-0.5 text-[11px]">Copy</button>
+          </div>
+        </div>
+        <div>
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Selected Timezone</div>
+          <code id="ts-out-local" class="mt-1 block break-all font-mono text-sm text-slate-900 dark:text-slate-100">--</code>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { convertTimestampInput } from '../../utils/timestamp';
+
+  const liveNowEl = document.getElementById('ts-live-now')!;
+  const inputEl = document.getElementById('ts-input') as HTMLInputElement;
+  const tzEl = document.getElementById('ts-tz') as HTMLSelectElement;
+  const errorEl = document.getElementById('ts-error')!;
+  const outSec = document.getElementById('ts-out-sec')!;
+  const outMs = document.getElementById('ts-out-ms')!;
+  const outRel = document.getElementById('ts-out-rel')!;
+  const outIso = document.getElementById('ts-out-iso')!;
+  const outLocal = document.getElementById('ts-out-local')!;
+
+  // Default timezone to browser timezone if it's in the list
+  try {
+    const localTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (localTz && Array.from(tzEl.options).some((o) => o.value === localTz)) {
+      tzEl.value = localTz;
+    }
+  } catch {
+    // Fallback to UTC
+  }
+
+  function tickNow() {
+    liveNowEl.textContent = String(Math.floor(Date.now() / 1000));
+  }
+  tickNow();
+  setInterval(tickNow, 1000);
+
+  function render() {
+    const res = convertTimestampInput(inputEl.value, tzEl.value);
+    if (!res.valid) {
+      errorEl.textContent = res.error ?? 'Invalid input.';
+      errorEl.classList.remove('hidden');
+      outSec.textContent = '--';
+      outMs.textContent = '--';
+      outRel.textContent = '--';
+      outIso.textContent = '--';
+      outLocal.textContent = '--';
+      return;
+    }
+    errorEl.classList.add('hidden');
+    outSec.textContent = String(res.unixSeconds);
+    outMs.textContent = String(res.unixMs);
+    outRel.textContent = res.relative ?? '--';
+    outIso.textContent = res.isoUtc ?? '--';
+    outLocal.textContent = res.localFormatted ?? '--';
+  }
+
+  document.getElementById('ts-use-now')?.addEventListener('click', () => {
+    inputEl.value = String(Math.floor(Date.now() / 1000));
+    render();
+  });
+
+  document.getElementById('ts-copy-now')?.addEventListener('click', async (e) => {
+    const btn = e.currentTarget as HTMLButtonElement;
+    try {
+      await navigator.clipboard.writeText(String(Math.floor(Date.now() / 1000)));
+      const prev = btn.textContent;
+      btn.textContent = 'Copied';
+      setTimeout(() => { btn.textContent = prev; }, 1200);
+    } catch {
+      // Ignore clipboard failures
+    }
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-target]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const targetId = btn.getAttribute('data-copy-target');
+      const el = targetId ? document.getElementById(targetId) : null;
+      if (!el || !el.textContent || el.textContent === '--') return;
+      try {
+        await navigator.clipboard.writeText(el.textContent);
+        const prev = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(() => { btn.textContent = prev; }, 1200);
+      } catch {
+        // Ignore clipboard failures
+      }
+    });
+  });
+
+  inputEl.addEventListener('input', render);
+  tzEl.addEventListener('change', render);
+
+  // Initialize with current timestamp
+  inputEl.value = String(Math.floor(Date.now() / 1000));
+  render();
+</script>

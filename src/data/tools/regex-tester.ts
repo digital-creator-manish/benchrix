@@ -2,11 +2,11 @@ import type { ToolDefinition } from './types';
 
 export const regexTesterTool: ToolDefinition = {
   slug: 'regex-tester',
-  title: 'Regex Tester & ReDoS Static Analyzer',
-  shortName: 'Regex Tester & ReDoS',
-  category: 'Developer Core',
+  title: 'Regex Tester',
+  shortName: 'Regex Tester',
+  category: 'Developer',
   executionMode: 'Browser Local',
-  tagline: 'Test JavaScript regular expressions with live match highlighting, capture group inspection, developer presets, and static ReDoS catastrophic-backtracking analysis.',
+  tagline: 'Test regex patterns live, see matches and groups, and catch slow patterns.',
   description: 'Debug regular expressions in real time with flag controls, capture group tables, UUID/JWT/ISO-8601/IPv4/SemVer presets, and static ReDoS vulnerability detection.',
   readingTimeMinutes: 9,
   tags: ['Regex', 'ReDoS', 'Backtracking', 'Security', 'Validation'],

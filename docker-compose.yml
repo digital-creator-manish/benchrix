@@ -1,0 +1,12 @@
+services:
+  benchrix:
+    build:
+      context: .
+      args:
+        PUBLIC_ADSENSE_PUBLISHER_ID: ${PUBLIC_ADSENSE_PUBLISHER_ID:-}
+    ports:
+      - "4321:4321"
+    env_file:
+      - path: .env
+        required: false
+    restart: unless-stopped

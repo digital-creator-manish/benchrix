@@ -16,11 +16,29 @@ const categoryPillClass: Record<string, string> = {
   Security: 'category-pill category-security',
   'AI & LLM': 'category-pill category-ai',
 };
+
+const websiteJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: siteConfig.siteName,
+    url: `${siteConfig.siteUrl}/`,
+    description: 'Free browser-based developer tools for JSON, Base64, URLs, timestamps, UUIDs, JWTs, TypeScript, cron, and regex.',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: siteConfig.siteName,
+    url: `${siteConfig.siteUrl}/`,
+    logo: `${siteConfig.siteUrl}/favicon.svg`,
+  },
+];
 ---
 
 <BaseLayout
-  title={`${siteConfig.siteName} — Developer Tools`}
-  description="Crisp, fast developer utilities that run right in your browser: JSON formatter, Base64/URL encoder, timestamp converter, UUID/hash generator, JWT decoder, regex tester, cron builder, and LLM cost calculator."
+  title={`${siteConfig.siteName} — Free JSON Formatter, Base64, JWT & Developer Tools`}
+  description="Simple, fast developer tools that run right in your browser: JSON formatter & diff, Base64/URL encoder, timestamp converter, UUID/hash generator, JWT decoder, regex tester, cron builder, and LLM cost calculator."
+  jsonLd={websiteJsonLd}
 >
   <!-- Asymmetric Hero -->
   <section class="border-b border-teal-200/70 bg-[#F0FDFA] dark:border-teal-900/60 dark:bg-[#132022]">
@@ -109,7 +127,7 @@ const categoryPillClass: Record<string, string> = {
       <div>
         <div class="eyebrow">Browse</div>
         <h2 id="directory-heading" class="mt-1 text-2xl font-bold tracking-[-0.025em] text-[#0F172A] dark:text-[#F3F4F6]">
-          All {ALL_TOOLS.length} tools
+          All tools
         </h2>
       </div>
 

@@ -9,6 +9,12 @@ interface Props {
   tool: ToolDefinition;
 }
 
+const categoryPillClass: Record<string, string> = {
+  Developer: 'category-pill category-developer',
+  Security: 'category-pill category-security',
+  'AI & LLM': 'category-pill category-ai',
+};
+
 const { tool } = Astro.props;
 const canonicalUrl = buildCanonicalUrl(siteConfig.siteUrl, `/tools/${tool.slug}`);
 
@@ -48,8 +54,8 @@ const softwareAppJsonLd = {
     </nav>
 
     <header class="mb-6">
-      <div class="eyebrow">{tool.category}</div>
-      <h1 class="mt-1.5 text-2xl font-bold tracking-[-0.03em] text-[#0F172A] sm:text-3xl dark:text-[#F3F4F6]">
+      <span class={categoryPillClass[tool.category] ?? 'category-pill category-developer'}>{tool.category}</span>
+      <h1 class="mt-2.5 text-2xl font-bold tracking-[-0.03em] text-[#0F172A] sm:text-3xl dark:text-[#F3F4F6]">
         {tool.title}
       </h1>
       <p class="mt-1.5 max-w-prose text-[15px] leading-relaxed text-[#475569] dark:text-[#9CA3AF]">
@@ -57,7 +63,7 @@ const softwareAppJsonLd = {
       </p>
     </header>
 
-    <section aria-label={tool.shortName} class="surface-card rounded-lg p-4 sm:p-6">
+    <section aria-label={tool.shortName} class="surface-card rounded-lg border-t-2 border-t-teal-700 p-4 sm:p-6 dark:border-t-teal-400">
       <slot />
     </section>
 

@@ -10,6 +10,12 @@ const featuredSlugs = ['json-formatter', 'base64-url-encoder', 'timestamp-conver
 const featuredTools = featuredSlugs
   .map((slug) => ALL_TOOLS.find((t) => t.slug === slug))
   .filter((t): t is (typeof ALL_TOOLS)[number] => Boolean(t));
+
+const categoryPillClass: Record<string, string> = {
+  Developer: 'category-pill category-developer',
+  Security: 'category-pill category-security',
+  'AI & LLM': 'category-pill category-ai',
+};
 ---
 
 <BaseLayout
@@ -17,7 +23,7 @@ const featuredTools = featuredSlugs
   description="Crisp, fast developer utilities that run right in your browser: JSON formatter, Base64/URL encoder, timestamp converter, UUID/hash generator, JWT decoder, regex tester, cron builder, and LLM cost calculator."
 >
   <!-- Asymmetric Hero -->
-  <section class="border-b border-[#E2E8F0] bg-white dark:border-[#262A30] dark:bg-[#111315]">
+  <section class="border-b border-teal-200/70 bg-[#F0FDFA] dark:border-teal-900/60 dark:bg-[#132022]">
     <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:items-center lg:gap-12 lg:py-16">
       <div class="lg:col-span-7">
         <div class="eyebrow">Developer Tools</div>
@@ -29,7 +35,7 @@ const featuredTools = featuredSlugs
         </p>
 
         <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <div class="relative w-full max-w-sm">
+          <div class="relative w-full max-w-sm" id="home-search-wrap">
             <label for="home-search" class="sr-only">Search tools</label>
             <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#475569] dark:text-[#9CA3AF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <circle cx="11" cy="11" r="8" />
@@ -38,9 +44,19 @@ const featuredTools = featuredSlugs
             <input
               id="home-search"
               type="search"
+              autocomplete="off"
+              aria-autocomplete="list"
+              aria-controls="home-search-results"
+              aria-expanded="false"
               placeholder="Search tools (json, jwt, cron)..."
               class="tool-input py-2.5 pl-9 pr-3"
             />
+            <div
+              id="home-search-results"
+              role="listbox"
+              aria-label="Search results"
+              class="surface-card absolute left-0 right-0 top-full z-30 mt-1.5 hidden max-h-72 overflow-y-auto rounded-md divide-y divide-[#E2E8F0] dark:divide-[#262A30]"
+            ></div>
           </div>
           <a href="/tools/json-formatter" class="btn-primary shrink-0 py-2.5">
             Open JSON Formatter
@@ -51,20 +67,20 @@ const featuredTools = featuredSlugs
       <!-- Featured Quick-Launch Stack -->
       <aside aria-label="Quick launch tools" class="lg:col-span-5">
         <div class="surface-card overflow-hidden rounded-lg">
-          <div class="flex items-center justify-between border-b border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2.5 dark:border-[#262A30] dark:bg-[#1F2329]">
-            <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#9CA3AF]">
+          <div class="flex items-center justify-between bg-teal-700 px-4 py-2.5 dark:border-b dark:border-teal-900/60 dark:bg-teal-400/15">
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-white dark:text-teal-300">
               Popular
             </span>
-            <span class="font-mono text-[11px] text-teal-700 dark:text-teal-400">Private</span>
+            <span class="font-mono text-[11px] text-teal-100 dark:text-teal-400">Private</span>
           </div>
           <div class="divide-y divide-[#E2E8F0] dark:divide-[#262A30]">
             {featuredTools.map((tool, i) => (
               <a
                 href={`/tools/${tool.slug}`}
-                class="group flex items-center justify-between gap-4 px-4 py-3.5 transition-colors duration-150 ease-out hover:bg-[#F8FAFC] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-700 dark:hover:bg-[#1F2329] dark:focus-visible:ring-teal-400"
+                class="group flex items-center justify-between gap-4 px-4 py-3.5 transition-colors duration-150 ease-out hover:bg-teal-50/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-700 dark:hover:bg-[#1F2329] dark:focus-visible:ring-teal-400"
               >
                 <div class="flex items-center gap-3.5">
-                  <span class="font-mono text-xs font-semibold tabular-nums text-teal-700 dark:text-teal-400">
+                  <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal-100 font-mono text-[11px] font-semibold tabular-nums text-teal-800 dark:bg-teal-950/70 dark:text-teal-300">
                     0{i + 1}
                   </span>
                   <div>
@@ -124,6 +140,8 @@ const featuredTools = featuredSlugs
           data-home-card
           data-category={tool.category}
           data-search={`${tool.title} ${tool.shortName} ${tool.tagline} ${tool.tags.join(' ')}`.toLowerCase()}
+          data-title={tool.title}
+          data-tagline={tool.tagline}
           class="group flex items-start justify-between gap-4 border-b border-[#E2E8F0] p-5 transition-colors duration-150 ease-out hover:bg-[#F8FAFC] md:odd:border-r focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-700 dark:border-[#262A30] dark:hover:bg-[#1F2329] dark:focus-visible:ring-teal-400"
         >
           <div class="min-w-0">
@@ -135,9 +153,8 @@ const featuredTools = featuredSlugs
             <p class="mt-1 text-xs leading-relaxed text-[#475569] dark:text-[#9CA3AF]">
               {tool.tagline}
             </p>
-            <div class="mt-2.5 flex items-center gap-2 font-mono text-[11px] text-[#475569] dark:text-[#9CA3AF]">
-              <span class="text-teal-700 dark:text-teal-400">{tool.category}</span>
-              <span aria-hidden="true">/</span>
+            <div class="mt-2.5 flex items-center gap-2.5 font-mono text-[11px] text-[#475569] dark:text-[#9CA3AF]">
+              <span class={categoryPillClass[tool.category] ?? 'category-pill category-developer'}>{tool.category}</span>
               <span>{tool.executionMode}</span>
             </div>
           </div>
@@ -161,10 +178,84 @@ const featuredTools = featuredSlugs
 <script is:inline>
   (function () {
     let activeCategory = 'all';
+    let activeResultIndex = -1;
+    let currentMatches = [];
+    const searchWrap = document.getElementById('home-search-wrap');
     const searchInput = document.getElementById('home-search');
+    const resultsBox = document.getElementById('home-search-results');
     const cards = Array.from(document.querySelectorAll('[data-home-card]'));
     const emptyEl = document.getElementById('home-empty');
     const buttons = Array.from(document.querySelectorAll('.home-cat-btn'));
+
+    function hideDropdown() {
+      if (!resultsBox || !searchInput) return;
+      resultsBox.classList.add('hidden');
+      searchInput.setAttribute('aria-expanded', 'false');
+      activeResultIndex = -1;
+    }
+
+    function updateHighlight() {
+      if (!resultsBox) return;
+      const items = Array.from(resultsBox.querySelectorAll('[data-search-item]'));
+      items.forEach(function (el, idx) {
+        const selected = idx === activeResultIndex;
+        el.setAttribute('aria-selected', String(selected));
+        el.classList.toggle('bg-teal-50/80', selected);
+        el.classList.toggle('dark:bg-[#1F2329]', selected);
+      });
+    }
+
+    function renderDropdown(q) {
+      if (!resultsBox || !searchInput) return;
+      if (!q) {
+        hideDropdown();
+        return;
+      }
+
+      currentMatches = cards.filter(function (card) {
+        const haystack = card.getAttribute('data-search') || '';
+        return haystack.indexOf(q) !== -1;
+      });
+
+      resultsBox.textContent = '';
+      activeResultIndex = -1;
+
+      if (currentMatches.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'px-3.5 py-3 text-xs text-[#475569] dark:text-[#9CA3AF]';
+        empty.textContent = 'No matching tools found.';
+        resultsBox.appendChild(empty);
+      } else {
+        currentMatches.forEach(function (card, idx) {
+          const link = document.createElement('a');
+          link.href = card.getAttribute('href') || '/tools';
+          link.setAttribute('role', 'option');
+          link.setAttribute('aria-selected', 'false');
+          link.setAttribute('data-search-item', String(idx));
+          link.className = 'flex items-center justify-between gap-3 px-3.5 py-2.5 transition-colors hover:bg-teal-50/80 dark:hover:bg-[#1F2329]';
+
+          const info = document.createElement('div');
+          info.className = 'min-w-0';
+          const title = document.createElement('div');
+          title.className = 'truncate text-sm font-semibold text-[#0F172A] dark:text-[#F3F4F6]';
+          title.textContent = card.getAttribute('data-title') || '';
+          const tag = document.createElement('div');
+          tag.className = 'truncate text-xs text-[#475569] dark:text-[#9CA3AF]';
+          tag.textContent = card.getAttribute('data-tagline') || '';
+          info.append(title, tag);
+
+          const arrow = document.createElement('span');
+          arrow.className = 'shrink-0 font-mono text-xs text-teal-700 dark:text-teal-400';
+          arrow.textContent = '->';
+
+          link.append(info, arrow);
+          resultsBox.appendChild(link);
+        });
+      }
+
+      resultsBox.classList.remove('hidden');
+      searchInput.setAttribute('aria-expanded', 'true');
+    }
 
     function applyFilter() {
       const q = (searchInput && searchInput.value ? searchInput.value : '').trim().toLowerCase();
@@ -177,6 +268,7 @@ const featuredTools = featuredSlugs
         if (show) visible += 1;
       });
       if (emptyEl) emptyEl.classList.toggle('hidden', visible > 0);
+      renderDropdown(q);
     }
 
     buttons.forEach(function (btn) {
@@ -194,6 +286,42 @@ const featuredTools = featuredSlugs
 
     if (searchInput) {
       searchInput.addEventListener('input', applyFilter);
+      searchInput.addEventListener('focus', function () {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        if (q) renderDropdown(q);
+      });
+      searchInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          hideDropdown();
+          return;
+        }
+        if (e.key === 'ArrowDown' && currentMatches.length > 0) {
+          e.preventDefault();
+          activeResultIndex = (activeResultIndex + 1) % currentMatches.length;
+          updateHighlight();
+          return;
+        }
+        if (e.key === 'ArrowUp' && currentMatches.length > 0) {
+          e.preventDefault();
+          activeResultIndex = (activeResultIndex - 1 + currentMatches.length) % currentMatches.length;
+          updateHighlight();
+          return;
+        }
+        if (e.key === 'Enter' && currentMatches.length > 0) {
+          const target = currentMatches[activeResultIndex >= 0 ? activeResultIndex : 0];
+          const href = target && target.getAttribute('href');
+          if (href) {
+            e.preventDefault();
+            window.location.href = href;
+          }
+        }
+      });
     }
+
+    document.addEventListener('click', function (e) {
+      if (searchWrap && !searchWrap.contains(e.target)) {
+        hideDropdown();
+      }
+    });
   })();
 </script>

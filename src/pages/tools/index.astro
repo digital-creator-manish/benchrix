@@ -4,6 +4,12 @@ import { ALL_TOOLS, TOOL_CATEGORIES } from '../../data/tools';
 import { siteConfig } from '../../config/site';
 
 export const prerender = false;
+
+const categoryPillClass: Record<string, string> = {
+  Developer: 'category-pill category-developer',
+  Security: 'category-pill category-security',
+  'AI & LLM': 'category-pill category-ai',
+};
 ---
 
 <BaseLayout
@@ -70,7 +76,7 @@ export const prerender = false;
             </p>
           </div>
           <div class="flex shrink-0 items-center gap-4 font-mono text-[11px]">
-            <span class="text-teal-700 dark:text-teal-400">{tool.category}</span>
+            <span class={categoryPillClass[tool.category] ?? 'category-pill category-developer'}>{tool.category}</span>
             <span class="text-[#475569] transition-transform duration-150 ease-out group-hover:translate-x-0.5 group-hover:text-teal-700 dark:text-[#9CA3AF] dark:group-hover:text-teal-400">
               Open &rarr;
             </span>

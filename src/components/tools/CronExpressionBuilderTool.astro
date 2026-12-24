@@ -161,8 +161,34 @@ const initialRuns = initialCron.nextRuns.slice(0, 5);
     });
   }
 
-  exprEl?.addEventListener('input', update);
-  dialectEl?.addEventListener('change', update);
+  function readHashState() {
+    const hash = window.location.hash.slice(1);
+    if (!hash) return;
+    const params = new URLSearchParams(hash);
+    const expr = params.get('expr');
+    const dialect = params.get('dialect');
+    if (expr) exprEl.value = expr;
+    if (dialect && Array.from(dialectEl.options).some((o) => o.value === dialect)) {
+      dialectEl.value = dialect;
+    }
+  }
+
+  function writeHashState() {
+    const params = new URLSearchParams();
+    params.set('expr', exprEl.value.trim());
+    if (dialectEl.value !== 'auto') params.set('dialect', dialectEl.value);
+    history.replaceState(null, '', `#${params.toString()}`);
+  }
+
+  exprEl?.addEventListener('input', () => {
+    writeHashState();
+    update();
+  });
+  dialectEl?.addEventListener('change', () => {
+    writeHashState();
+    update();
+  });
+  readHashState();
   update();
 
   document.querySelectorAll<HTMLButtonElement>('[data-cron-expr]').forEach((btn) => {

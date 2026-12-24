@@ -21,6 +21,8 @@ const tool = getToolBySlug(slug);
 
 if (!tool) {
   Astro.response.status = 404;
+} else {
+  Astro.response.headers.set('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
 }
 ---
 

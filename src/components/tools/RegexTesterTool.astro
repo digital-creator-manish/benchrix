@@ -241,9 +241,34 @@ const initialResult = executeRegexTest(defaultPattern, 'g', defaultText);
     }
   }
 
-  patternEl?.addEventListener('input', update);
-  inputEl?.addEventListener('input', update);
-  document.querySelectorAll('[data-rx-flag]').forEach((cb) => cb.addEventListener('change', update));
+  function readHashState() {
+    const hash = window.location.hash.slice(1);
+    if (!hash) return;
+    const params = new URLSearchParams(hash);
+    const pat = params.get('p');
+    const fl = params.get('f');
+    const txt = params.get('t');
+    if (pat !== null) patternEl.value = pat;
+    if (fl !== null) setFlags(fl);
+    if (txt !== null) inputEl.value = txt;
+  }
+
+  function writeHashState() {
+    const params = new URLSearchParams();
+    params.set('p', patternEl.value);
+    params.set('f', getFlags());
+    if (inputEl.value.length <= 500) params.set('t', inputEl.value);
+    history.replaceState(null, '', `#${params.toString()}`);
+  }
+
+  const onChange = () => {
+    writeHashState();
+    update();
+  };
+  patternEl?.addEventListener('input', onChange);
+  inputEl?.addEventListener('input', onChange);
+  document.querySelectorAll('[data-rx-flag]').forEach((cb) => cb.addEventListener('change', onChange));
+  readHashState();
   update();
 
   document.querySelectorAll<HTMLButtonElement>('[data-rx-preset]').forEach((btn) => {

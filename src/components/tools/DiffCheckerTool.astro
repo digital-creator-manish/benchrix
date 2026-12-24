@@ -1,0 +1,136 @@
+<div id="diff-tool" class="space-y-5">
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <div class="flex flex-wrap items-center gap-3 text-xs text-[#475569] dark:text-[#CBD5E1]">
+      <label class="inline-flex cursor-pointer items-center gap-1.5">
+        <input id="diff-ignore-ws" type="checkbox" class="accent-teal-700 dark:accent-teal-400" />
+        Ignore whitespace
+      </label>
+      <label class="inline-flex cursor-pointer items-center gap-1.5">
+        <input id="diff-ignore-case" type="checkbox" class="accent-teal-700 dark:accent-teal-400" />
+        Ignore case
+      </label>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-1.5">
+      <button type="button" id="diff-sample" class="btn-secondary py-1.5">Load Sample</button>
+      <button type="button" id="diff-swap" class="btn-ghost">Swap</button>
+      <button type="button" id="diff-clear" class="btn-ghost">Clear</button>
+    </div>
+  </div>
+
+  <div class="grid gap-4 lg:grid-cols-2">
+    <div class="space-y-1.5">
+      <label for="diff-left" class="block text-xs font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#CBD5E1]">
+        Original Text
+      </label>
+      <textarea id="diff-left" rows="10" spellcheck="false" placeholder="Paste original text..." class="tool-textarea"></textarea>
+    </div>
+
+    <div class="space-y-1.5">
+      <label for="diff-right" class="block text-xs font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#CBD5E1]">
+        Modified Text
+      </label>
+      <textarea id="diff-right" rows="10" spellcheck="false" placeholder="Paste modified text..." class="tool-textarea"></textarea>
+    </div>
+  </div>
+
+  <div class="flex flex-wrap items-center gap-3 font-mono text-xs">
+    <span class="rounded border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-semibold text-[#15803D] dark:border-emerald-500/40 dark:bg-emerald-950/40 dark:text-emerald-300" id="diff-added-count">+0 added</span>
+    <span class="rounded border border-red-200 bg-red-50 px-2.5 py-1 font-semibold text-[#B91C1C] dark:border-red-500/40 dark:bg-red-950/40 dark:text-red-300" id="diff-removed-count">-0 removed</span>
+    <span class="rounded border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-[#475569] dark:border-[#2E3A47] dark:bg-[#0F1419] dark:text-[#CBD5E1]" id="diff-same-count">0 unchanged</span>
+  </div>
+
+  <div id="diff-output" class="overflow-x-auto rounded-md border border-[#E2E8F0] bg-white font-mono text-xs dark:border-[#2E3A47] dark:bg-[#0F1419]"></div>
+</div>
+
+<script>
+  import { computeLineDiff } from '../../utils/text-diff';
+
+  const leftEl = document.getElementById('diff-left') as HTMLTextAreaElement;
+  const rightEl = document.getElementById('diff-right') as HTMLTextAreaElement;
+  const wsEl = document.getElementById('diff-ignore-ws') as HTMLInputElement;
+  const caseEl = document.getElementById('diff-ignore-case') as HTMLInputElement;
+  const outEl = document.getElementById('diff-output') as HTMLElement;
+  const addedEl = document.getElementById('diff-added-count') as HTMLElement;
+  const removedEl = document.getElementById('diff-removed-count') as HTMLElement;
+  const sameEl = document.getElementById('diff-same-count') as HTMLElement;
+
+  const SAMPLE_LEFT = `server: localhost
+port: 3000
+debug: true
+timeout_ms: 5000`;
+
+  const SAMPLE_RIGHT = `server: benchrix.com
+port: 443
+tls: true
+timeout_ms: 5000`;
+
+  function render() {
+    const res = computeLineDiff(leftEl.value, rightEl.value, {
+      ignoreWhitespace: wsEl.checked,
+      ignoreCase: caseEl.checked,
+    });
+
+    addedEl.textContent = `+${res.added} added`;
+    removedEl.textContent = `-${res.removed} removed`;
+    sameEl.textContent = `${res.unchanged} unchanged`;
+
+    outEl.textContent = '';
+    if (res.lines.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'p-4 text-[#475569] dark:text-[#CBD5E1]';
+      empty.textContent = 'Paste text in both boxes to compare lines.';
+      outEl.appendChild(empty);
+      return;
+    }
+
+    for (const line of res.lines) {
+      const row = document.createElement('div');
+      row.className =
+        line.kind === 'added'
+          ? 'flex gap-3 border-b border-[#E2E8F0] bg-emerald-50/80 px-3 py-1 text-[#14532D] last:border-b-0 dark:border-[#2E3A47] dark:bg-emerald-950/35 dark:text-emerald-200'
+          : line.kind === 'removed'
+            ? 'flex gap-3 border-b border-[#E2E8F0] bg-red-50/80 px-3 py-1 text-[#7F1D1D] last:border-b-0 dark:border-[#2E3A47] dark:bg-red-950/35 dark:text-red-200'
+            : 'flex gap-3 border-b border-[#E2E8F0] px-3 py-1 text-[#475569] last:border-b-0 dark:border-[#2E3A47] dark:text-[#CBD5E1]';
+
+      const ln = document.createElement('span');
+      ln.className = 'w-14 shrink-0 select-none text-right opacity-70 tabular-nums';
+      ln.textContent = `${line.leftLine ?? ''}:${line.rightLine ?? ''}`;
+
+      const sign = document.createElement('span');
+      sign.className = 'w-3 shrink-0 select-none font-bold';
+      sign.textContent = line.kind === 'added' ? '+' : line.kind === 'removed' ? '-' : ' ';
+
+      const text = document.createElement('span');
+      text.className = 'whitespace-pre-wrap break-all';
+      text.textContent = line.text || ' ';
+
+      row.append(ln, sign, text);
+      outEl.appendChild(row);
+    }
+  }
+
+  [leftEl, rightEl].forEach((el) => el.addEventListener('input', render));
+  [wsEl, caseEl].forEach((el) => el.addEventListener('change', render));
+
+  document.getElementById('diff-sample')?.addEventListener('click', () => {
+    leftEl.value = SAMPLE_LEFT;
+    rightEl.value = SAMPLE_RIGHT;
+    render();
+  });
+  document.getElementById('diff-swap')?.addEventListener('click', () => {
+    const tmp = leftEl.value;
+    leftEl.value = rightEl.value;
+    rightEl.value = tmp;
+    render();
+  });
+  document.getElementById('diff-clear')?.addEventListener('click', () => {
+    leftEl.value = '';
+    rightEl.value = '';
+    render();
+  });
+
+  leftEl.value = SAMPLE_LEFT;
+  rightEl.value = SAMPLE_RIGHT;
+  render();
+</script>

@@ -5,6 +5,8 @@ import { siteConfig } from '../../config/site';
 
 export const prerender = false;
 
+Astro.response.headers.set('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
+
 const categoryPillClass: Record<string, string> = {
   Developer: 'category-pill category-developer',
   Security: 'category-pill category-security',

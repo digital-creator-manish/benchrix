@@ -164,10 +164,40 @@ import { COMMON_TIMEZONES } from '../../utils/timestamp';
     });
   });
 
-  inputEl.addEventListener('input', render);
-  tzEl.addEventListener('change', render);
+  function readHashState() {
+    const hash = window.location.hash.slice(1);
+    if (!hash) return false;
+    const params = new URLSearchParams(hash);
+    const ts = params.get('ts');
+    const tz = params.get('tz');
+    if (tz && Array.from(tzEl.options).some((o) => o.value === tz)) {
+      tzEl.value = tz;
+    }
+    if (ts) {
+      inputEl.value = ts;
+      return true;
+    }
+    return false;
+  }
 
-  // Initialize with current timestamp
-  inputEl.value = String(Math.floor(Date.now() / 1000));
+  function writeHashState() {
+    const params = new URLSearchParams();
+    if (inputEl.value.trim()) params.set('ts', inputEl.value.trim());
+    params.set('tz', tzEl.value);
+    history.replaceState(null, '', `#${params.toString()}`);
+  }
+
+  inputEl.addEventListener('input', () => {
+    writeHashState();
+    render();
+  });
+  tzEl.addEventListener('change', () => {
+    writeHashState();
+    render();
+  });
+
+  if (!readHashState()) {
+    inputEl.value = String(Math.floor(Date.now() / 1000));
+  }
   render();
 </script>

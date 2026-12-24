@@ -14,6 +14,7 @@ interface Props {
 
 const { title, description, jsonLd, noindex = false } = Astro.props;
 const canonicalUrl = buildCanonicalUrl(siteConfig.siteUrl, Astro.url.pathname);
+const ogImageUrl = `${siteConfig.siteUrl.replace(/\/+$/, '')}/og-image.png`;
 const isAdSenseActive = siteConfig.adsensePublisherId !== ADSENSE_PLACEHOLDER_ID;
 const jsonLdItems = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
@@ -34,9 +35,13 @@ const jsonLdItems = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
 
     <script is:inline>
       (function () {

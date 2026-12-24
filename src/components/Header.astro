@@ -186,5 +186,23 @@ function isActive(href: string, path: string): boolean {
         mobileNav.classList.toggle('hidden');
       });
     }
+
+    document.addEventListener('keydown', function (e) {
+      const target = e.target;
+      const isTyping = target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable);
+      const isCmdK = (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k';
+      const isSlash = e.key === '/' && !isTyping && !e.ctrlKey && !e.metaKey && !e.altKey;
+      if (!isCmdK && !isSlash) return;
+
+      const localSearch = document.getElementById('home-search') || document.getElementById('tools-search');
+      if (localSearch) {
+        e.preventDefault();
+        localSearch.focus();
+        if (typeof localSearch.select === 'function') localSearch.select();
+      } else if (isCmdK) {
+        e.preventDefault();
+        window.location.href = '/#home-search';
+      }
+    });
   })();
 </script>

@@ -6,6 +6,8 @@ import { siteConfig } from '../config/site';
 
 export const prerender = false;
 
+Astro.response.headers.set('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
+
 const featuredSlugs = ['json-formatter', 'base64-url-encoder', 'timestamp-converter'];
 const featuredTools = featuredSlugs
   .map((slug) => ALL_TOOLS.find((t) => t.slug === slug))

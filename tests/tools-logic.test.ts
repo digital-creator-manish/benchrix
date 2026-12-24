@@ -15,6 +15,9 @@ import { diffJson, formatJson } from '../src/utils/json-formatter';
 import { decodeBase64, decodeUrl, encodeBase64, encodeUrl, parseUrlParams } from '../src/utils/base64-url';
 import { convertTimestampInput, formatRelativeTime } from '../src/utils/timestamp';
 import { computeHash, computeHmac, generatePassword, generateUuids } from '../src/utils/uuid-hash';
+import { computeLineDiff } from '../src/utils/text-diff';
+import { checkColorContrast, parseColor } from '../src/utils/color-contrast';
+import { getMarkdownStats, renderMarkdown } from '../src/utils/markdown';
 
 describe('Canonical URL Hygiene & AdSense Env Normalization', () => {
   it('strips query parameters and normalizes trailing slashes', () => {
@@ -240,5 +243,56 @@ describe('Regex Tester & ReDoS Static Analyzer', () => {
     expect(analyzeRegexRedos('^([a-z0-9]+)+$').risk).toBe('high');
     expect(analyzeRegexRedos('(a|ab)+$').risk).toBe('high');
     expect(analyzeRegexRedos('^[a-z0-9]+(?:-[a-z0-9]+)*$').risk).toBe('low');
+  });
+});
+
+describe('Text Diff Checker', () => {
+  it('computes line diffs and supports ignoreWhitespace and ignoreCase', () => {
+    const diff = computeLineDiff('a\nb\nc', 'a\nx\nc');
+    expect(diff.added).toBe(1);
+    expect(diff.removed).toBe(1);
+    expect(diff.unchanged).toBe(2);
+
+    const wsDiff = computeLineDiff('  Hello   World  ', 'hello world', {
+      ignoreWhitespace: true,
+      ignoreCase: true,
+    });
+    expect(wsDiff.added).toBe(0);
+    expect(wsDiff.removed).toBe(0);
+    expect(wsDiff.unchanged).toBe(1);
+  });
+});
+
+describe('Color Converter & WCAG Contrast Checker', () => {
+  it('parses HEX/RGB/HSL and computes accurate contrast ratios', () => {
+    const parsed = parseColor('#0f766e');
+    expect(parsed?.hex).toBe('#0F766E');
+    expect(parsed?.rgbString).toBe('rgb(15, 118, 110)');
+
+    const bw = checkColorContrast('#000000', '#FFFFFF');
+    expect(bw.valid).toBe(true);
+    expect(bw.ratio).toBeCloseTo(21, 1);
+    expect(bw.aaaNormal).toBe(true);
+
+    const teal = checkColorContrast('#FFFFFF', '#0F766E');
+    expect(teal.valid).toBe(true);
+    expect(teal.aaNormal).toBe(true);
+
+    expect(checkColorContrast('not-a-color', '#FFFFFF').valid).toBe(false);
+  });
+});
+
+describe('Markdown Preview & Safe HTML Converter', () => {
+  it('renders headings, code blocks, links, and escapes raw HTML and javascript: URLs', () => {
+    const html = renderMarkdown('# Title\n\n<script>alert(1)</script>\n\n[Bad](javascript:alert(1)) [Good](https://benchrix.com)');
+    expect(html).toContain('<h1>Title</h1>');
+    expect(html).not.toContain('<script>');
+    expect(html).toContain('&lt;script&gt;alert(1)&lt;/script&gt;');
+    expect(html).not.toContain('javascript:');
+    expect(html).toContain('href="https://benchrix.com"');
+
+    const stats = getMarkdownStats('one two three four');
+    expect(stats.words).toBe(4);
+    expect(stats.readingMinutes).toBe(1);
   });
 });

@@ -1,0 +1,141 @@
+<div id="color-tool" class="space-y-5">
+  <div class="grid gap-4 md:grid-cols-2">
+    <div class="space-y-2">
+      <label for="cc-fg" class="block text-xs font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#CBD5E1]">
+        Text Color (Foreground)
+      </label>
+      <div class="flex items-center gap-2">
+        <input id="cc-fg-picker" type="color" value="#0F172A" aria-label="Pick text color" class="h-10 w-12 cursor-pointer rounded border border-[#E2E8F0] bg-transparent p-0.5 dark:border-[#3B4A5A]" />
+        <input id="cc-fg" type="text" value="#0F172A" spellcheck="false" placeholder="#0F172A, rgb(...), or hsl(...)" class="tool-input font-mono text-sm" />
+      </div>
+      <div id="cc-fg-formats" class="flex flex-wrap gap-2 font-mono text-[11px] text-[#475569] dark:text-[#CBD5E1]"></div>
+    </div>
+
+    <div class="space-y-2">
+      <label for="cc-bg" class="block text-xs font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#CBD5E1]">
+        Background Color
+      </label>
+      <div class="flex items-center gap-2">
+        <input id="cc-bg-picker" type="color" value="#F0FDFA" aria-label="Pick background color" class="h-10 w-12 cursor-pointer rounded border border-[#E2E8F0] bg-transparent p-0.5 dark:border-[#3B4A5A]" />
+        <input id="cc-bg" type="text" value="#F0FDFA" spellcheck="false" placeholder="#F0FDFA, rgb(...), or hsl(...)" class="tool-input font-mono text-sm" />
+      </div>
+      <div id="cc-bg-formats" class="flex flex-wrap gap-2 font-mono text-[11px] text-[#475569] dark:text-[#CBD5E1]"></div>
+    </div>
+  </div>
+
+  <div class="flex flex-wrap items-center gap-2">
+    <button type="button" id="cc-swap" class="btn-secondary">Swap Colors</button>
+    <button type="button" data-cc-preset="#0F172A|#F8FAFC" class="btn-ghost">Dark on Light</button>
+    <button type="button" data-cc-preset="#F8FAFC|#0F1419" class="btn-ghost">Light on Dark</button>
+    <button type="button" data-cc-preset="#FFFFFF|#0F766E" class="btn-ghost">Teal Button</button>
+  </div>
+
+  <div id="cc-error" role="alert" class="hidden rounded-md border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-[#B91C1C] dark:border-red-900 dark:bg-red-950/40 dark:text-red-300"></div>
+
+  <div class="grid gap-4 lg:grid-cols-12">
+    <div id="cc-preview" class="flex flex-col justify-center rounded-md border border-[#E2E8F0] p-6 lg:col-span-7 dark:border-[#2E3A47]" style="color:#0F172A;background-color:#F0FDFA;">
+      <div class="text-2xl font-bold tracking-tight">Large Heading Preview (24px bold)</div>
+      <p class="mt-2 text-sm leading-relaxed">
+        The quick brown fox jumps over the lazy dog. Body text needs at least 4.5:1 contrast to pass WCAG AA readability checks.
+      </p>
+    </div>
+
+    <div class="space-y-3 lg:col-span-5">
+      <div class="stat-accent rounded-md border p-4">
+        <div class="eyebrow">Contrast Ratio</div>
+        <div id="cc-ratio" class="mt-1 font-mono text-3xl font-bold tabular-nums text-[#0F172A] dark:text-[#F8FAFC]">--</div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 text-xs">
+        <div id="cc-aa-normal" class="rounded-md border px-3 py-2 font-mono font-semibold">AA Normal (4.5:1)</div>
+        <div id="cc-aa-large" class="rounded-md border px-3 py-2 font-mono font-semibold">AA Large (3.0:1)</div>
+        <div id="cc-aaa-normal" class="rounded-md border px-3 py-2 font-mono font-semibold">AAA Normal (7.0:1)</div>
+        <div id="cc-aaa-large" class="rounded-md border px-3 py-2 font-mono font-semibold">AAA Large (4.5:1)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { checkColorContrast } from '../../utils/color-contrast';
+
+  const fgEl = document.getElementById('cc-fg') as HTMLInputElement;
+  const bgEl = document.getElementById('cc-bg') as HTMLInputElement;
+  const fgPicker = document.getElementById('cc-fg-picker') as HTMLInputElement;
+  const bgPicker = document.getElementById('cc-bg-picker') as HTMLInputElement;
+  const fgFormats = document.getElementById('cc-fg-formats') as HTMLElement;
+  const bgFormats = document.getElementById('cc-bg-formats') as HTMLElement;
+  const previewEl = document.getElementById('cc-preview') as HTMLElement;
+  const ratioEl = document.getElementById('cc-ratio') as HTMLElement;
+  const errorEl = document.getElementById('cc-error') as HTMLElement;
+
+  const badgeEls = {
+    aaNormal: document.getElementById('cc-aa-normal') as HTMLElement,
+    aaLarge: document.getElementById('cc-aa-large') as HTMLElement,
+    aaaNormal: document.getElementById('cc-aaa-normal') as HTMLElement,
+    aaaLarge: document.getElementById('cc-aaa-large') as HTMLElement,
+  };
+
+  function setBadge(el: HTMLElement, label: string, pass: boolean) {
+    el.textContent = `${label}: ${pass ? 'PASS' : 'FAIL'}`;
+    el.className = pass
+      ? 'rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 font-mono text-xs font-semibold text-[#15803D] dark:border-emerald-500/40 dark:bg-emerald-950/40 dark:text-emerald-300'
+      : 'rounded-md border border-red-200 bg-red-50 px-3 py-2 font-mono text-xs font-semibold text-[#B91C1C] dark:border-red-500/40 dark:bg-red-950/40 dark:text-red-300';
+  }
+
+  function render() {
+    const res = checkColorContrast(fgEl.value, bgEl.value);
+    if (!res.valid || !res.fg || !res.bg) {
+      errorEl.textContent = res.error ?? 'Invalid color value.';
+      errorEl.classList.remove('hidden');
+      ratioEl.textContent = '--';
+      return;
+    }
+
+    errorEl.classList.add('hidden');
+    ratioEl.textContent = res.ratioText;
+    previewEl.style.color = res.fg.hex;
+    previewEl.style.backgroundColor = res.bg.hex;
+    fgPicker.value = res.fg.hex;
+    bgPicker.value = res.bg.hex;
+
+    fgFormats.textContent = `${res.fg.hex}  |  ${res.fg.rgbString}  |  ${res.fg.hslString}`;
+    bgFormats.textContent = `${res.bg.hex}  |  ${res.bg.rgbString}  |  ${res.bg.hslString}`;
+
+    setBadge(badgeEls.aaNormal, 'AA Normal', res.aaNormal);
+    setBadge(badgeEls.aaLarge, 'AA Large', res.aaLarge);
+    setBadge(badgeEls.aaaNormal, 'AAA Normal', res.aaaNormal);
+    setBadge(badgeEls.aaaLarge, 'AAA Large', res.aaaLarge);
+  }
+
+  fgEl.addEventListener('input', render);
+  bgEl.addEventListener('input', render);
+  fgPicker.addEventListener('input', () => {
+    fgEl.value = fgPicker.value.toUpperCase();
+    render();
+  });
+  bgPicker.addEventListener('input', () => {
+    bgEl.value = bgPicker.value.toUpperCase();
+    render();
+  });
+
+  document.getElementById('cc-swap')?.addEventListener('click', () => {
+    const tmp = fgEl.value;
+    fgEl.value = bgEl.value;
+    bgEl.value = tmp;
+    render();
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-cc-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const [fg, bg] = (btn.dataset.ccPreset ?? '').split('|');
+      if (fg && bg) {
+        fgEl.value = fg;
+        bgEl.value = bg;
+        render();
+      }
+    });
+  });
+
+  render();
+</script>

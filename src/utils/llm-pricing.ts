@@ -9,7 +9,7 @@ export interface LlmModelPricing {
   outputPerMillionUsd: number;
 }
 
-export const LLM_PRICING_UPDATED_AT = '2026-12-01';
+export const LLM_PRICING_UPDATED_AT = '2026-12-24';
 
 export const LLM_PRICING_CATALOG: LlmModelPricing[] = [
   {
@@ -69,7 +69,7 @@ export const LLM_PRICING_CATALOG: LlmModelPricing[] = [
     tier: 'Frontier',
     contextWindow: 1_048_576,
     inputPerMillionUsd: 1.25,
-    cachedInputPerMillionUsd: 0.3125,
+    cachedInputPerMillionUsd: 0.125,
     outputPerMillionUsd: 10.0,
   },
   {
@@ -88,9 +88,9 @@ export const LLM_PRICING_CATALOG: LlmModelPricing[] = [
     name: 'DeepSeek V3 (Chat)',
     tier: 'Budget',
     contextWindow: 128_000,
-    inputPerMillionUsd: 0.27,
-    cachedInputPerMillionUsd: 0.07,
-    outputPerMillionUsd: 1.1,
+    inputPerMillionUsd: 0.14,
+    cachedInputPerMillionUsd: 0.014,
+    outputPerMillionUsd: 0.28,
   },
   {
     id: 'deepseek-reasoner-r1',

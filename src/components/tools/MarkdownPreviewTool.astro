@@ -1,0 +1,87 @@
+<div id="md-tool" class="space-y-4">
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <div id="md-stats" class="font-mono text-xs text-[#475569] dark:text-[#CBD5E1]">0 words · 0 chars · 1 min read</div>
+    <div class="flex flex-wrap items-center gap-1.5">
+      <button type="button" id="md-sample" class="btn-secondary py-1.5">Sample</button>
+      <button type="button" id="md-copy-html" class="btn-primary py-1.5">Copy HTML</button>
+      <button type="button" id="md-clear" class="btn-ghost">Clear</button>
+    </div>
+  </div>
+
+  <div class="grid gap-4 lg:grid-cols-2">
+    <div class="space-y-1.5">
+      <label for="md-input" class="block text-xs font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#CBD5E1]">
+        Markdown
+      </label>
+      <textarea id="md-input" rows="16" spellcheck="false" placeholder="Write Markdown here..." class="tool-textarea"></textarea>
+    </div>
+
+    <div class="space-y-1.5">
+      <span class="block text-xs font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#CBD5E1]">
+        Preview
+      </span>
+      <div
+        id="md-preview"
+        class="tech-prose min-h-[344px] overflow-auto rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A] dark:border-[#2E3A47] dark:bg-[#0F1419] dark:text-[#F8FAFC]"
+      ></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { getMarkdownStats, renderMarkdown } from '../../utils/markdown';
+
+  const inputEl = document.getElementById('md-input') as HTMLTextAreaElement;
+  const previewEl = document.getElementById('md-preview') as HTMLElement;
+  const statsEl = document.getElementById('md-stats') as HTMLElement;
+  const copyBtn = document.getElementById('md-copy-html') as HTMLButtonElement;
+
+  const SAMPLE_MD = `# Release Notes
+
+A quick summary of changes in **v1.4**.
+
+## What changed
+- Added **dark mode** contrast fixes
+- Fixed \`/favicon.ico\` 404 responses
+- [x] Verified sitemap in Search Console
+- [ ] Write changelog post
+
+> Tip: Raw HTML tags are escaped automatically so previews stay safe.
+
+\`\`\`js
+console.log('Hello, Benchrix');
+\`\`\`
+
+See [Benchrix](https://benchrix.com) for more tools.`;
+
+  let currentHtml = '';
+
+  function render() {
+    currentHtml = renderMarkdown(inputEl.value);
+    previewEl.innerHTML = currentHtml;
+    const stats = getMarkdownStats(inputEl.value);
+    statsEl.textContent = `${stats.words} words · ${stats.chars} chars · ${stats.readingMinutes} min read`;
+  }
+
+  inputEl.addEventListener('input', render);
+  document.getElementById('md-sample')?.addEventListener('click', () => {
+    inputEl.value = SAMPLE_MD;
+    render();
+  });
+  document.getElementById('md-clear')?.addEventListener('click', () => {
+    inputEl.value = '';
+    render();
+  });
+  copyBtn.addEventListener('click', async () => {
+    if (!currentHtml) return;
+    await navigator.clipboard.writeText(currentHtml);
+    const orig = copyBtn.textContent;
+    copyBtn.textContent = 'Copied';
+    setTimeout(() => {
+      copyBtn.textContent = orig;
+    }, 1400);
+  });
+
+  inputEl.value = SAMPLE_MD;
+  render();
+</script>

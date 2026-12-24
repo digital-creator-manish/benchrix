@@ -8,6 +8,9 @@ import { cronExpressionBuilderTool } from './cron-expression-builder';
 import { regexTesterTool } from './regex-tester';
 import { jwtDecoderVerifierTool } from './jwt-decoder-verifier';
 import { llmTokenCostCalculatorTool } from './llm-token-cost-calculator';
+import { diffCheckerTool } from './diff-checker';
+import { colorContrastCheckerTool } from './color-contrast-checker';
+import { markdownPreviewTool } from './markdown-preview';
 
 export type { ToolDefinition, ToolCategory, ExecutionMode } from './types';
 
@@ -21,6 +24,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   cronExpressionBuilderTool,
   regexTesterTool,
   llmTokenCostCalculatorTool,
+  diffCheckerTool,
+  colorContrastCheckerTool,
+  markdownPreviewTool,
 ];
 
 export const TOOL_CATEGORIES: ToolCategory[] = [
@@ -43,4 +49,7 @@ export const TOOL_NAV_LABELS: Record<string, string> = {
   'cron-expression-builder': 'Cron',
   'regex-tester': 'Regex',
   'llm-token-cost-calculator': 'LLM Cost',
+  'diff-checker': 'Diff',
+  'color-contrast-checker': 'Contrast',
+  'markdown-preview': 'Markdown',
 };

@@ -13,6 +13,9 @@ import JsonToTypeScriptTool from '../../components/tools/JsonToTypeScriptTool.as
 import CronExpressionBuilderTool from '../../components/tools/CronExpressionBuilderTool.astro';
 import RegexTesterTool from '../../components/tools/RegexTesterTool.astro';
 import LlmTokenCostTool from '../../components/tools/LlmTokenCostTool.astro';
+import DiffCheckerTool from '../../components/tools/DiffCheckerTool.astro';
+import ColorContrastTool from '../../components/tools/ColorContrastTool.astro';
+import MarkdownPreviewTool from '../../components/tools/MarkdownPreviewTool.astro';
 
 export const prerender = false;
 
@@ -35,6 +38,9 @@ if (!tool) {
     {tool.slug === 'cron-expression-builder' && <CronExpressionBuilderTool />}
     {tool.slug === 'regex-tester' && <RegexTesterTool />}
     {tool.slug === 'llm-token-cost-calculator' && <LlmTokenCostTool />}
+    {tool.slug === 'diff-checker' && <DiffCheckerTool />}
+    {tool.slug === 'color-contrast-checker' && <ColorContrastTool />}
+    {tool.slug === 'markdown-preview' && <MarkdownPreviewTool />}
   </ToolLayout>
 ) : (
   <BaseLayout

@@ -1,9 +1,11 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import AdSlot from '../components/AdSlot.astro';
+import { ALL_TOOLS } from '../data/tools';
 import type { ToolDefinition } from '../data/tools/types';
 import { siteConfig } from '../config/site';
 import { buildCanonicalUrl } from '../utils/url';
+import { getRelatedTools } from '../utils/seo';
 
 interface Props {
   tool: ToolDefinition;
@@ -16,7 +18,9 @@ const categoryPillClass: Record<string, string> = {
 };
 
 const { tool } = Astro.props;
+const baseUrl = siteConfig.siteUrl.replace(/\/+$/, '');
 const canonicalUrl = buildCanonicalUrl(siteConfig.siteUrl, `/tools/${tool.slug}`);
+const relatedTools = getRelatedTools(tool, ALL_TOOLS, 4);
 
 const softwareAppJsonLd = {
   '@context': 'https://schema.org',
@@ -37,12 +41,37 @@ const softwareAppJsonLd = {
     url: siteConfig.siteUrl,
   },
 };
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: siteConfig.siteName,
+      item: `${baseUrl}/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Tools',
+      item: `${baseUrl}/tools`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: tool.shortName,
+      item: canonicalUrl,
+    },
+  ],
+};
 ---
 
 <BaseLayout
   title={`${tool.title} | ${siteConfig.siteName}`}
   description={tool.description}
-  jsonLd={softwareAppJsonLd}
+  jsonLd={[softwareAppJsonLd, breadcrumbJsonLd]}
 >
   <div class="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-10">
     <nav aria-label="Breadcrumb" class="mb-4 flex items-center justify-between gap-2 text-xs text-[#475569] dark:text-[#CBD5E1]">
@@ -69,6 +98,39 @@ const softwareAppJsonLd = {
     <section aria-label={tool.shortName} class="surface-card rounded-lg border-t-2 border-t-teal-700 p-4 sm:p-6 dark:border-t-teal-400">
       <slot />
     </section>
+
+    {relatedTools.length > 0 && (
+      <section aria-labelledby="related-tools-heading" class="mt-10">
+        <div class="mb-3 flex items-center justify-between gap-2">
+          <h2 id="related-tools-heading" class="font-mono text-xs font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#CBD5E1]">
+            Related tools
+          </h2>
+          <a href="/tools" class="text-xs font-medium text-teal-700 hover:underline dark:text-teal-400">
+            Browse all tools &rarr;
+          </a>
+        </div>
+        <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {relatedTools.map((rel) => (
+            <a
+              href={`/tools/${rel.slug}`}
+              class="surface-card group flex flex-col justify-between rounded-lg p-3.5 transition-colors hover:border-teal-700/60 dark:hover:border-teal-400/60"
+            >
+              <div>
+                <div class="text-sm font-semibold text-[#0F172A] transition-colors group-hover:text-teal-700 dark:text-[#F8FAFC] dark:group-hover:text-teal-400">
+                  {rel.shortName}
+                </div>
+                <p class="mt-1 line-clamp-2 text-xs leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
+                  {rel.tagline}
+                </p>
+              </div>
+              <span class="mt-2.5 font-mono text-[11px] font-medium text-teal-700 dark:text-teal-400">
+                Open &rarr;
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
 
     <div class="mt-10">
       <AdSlot format="banner" label="Tool page advertisement" />

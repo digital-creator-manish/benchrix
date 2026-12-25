@@ -1,22 +1,24 @@
 import type { APIRoute } from 'astro';
 import { ALL_TOOLS } from '../data/tools';
 import { siteConfig } from '../config/site';
+import { getLatestLastReviewed } from '../utils/seo';
 
 export const prerender = false;
 
 export const GET: APIRoute = async () => {
   const base = siteConfig.siteUrl.replace(/\/+$/, '');
-  const today = siteConfig.lastReviewed;
+  const siteUpdated = siteConfig.lastReviewed;
+  const latestCatalogDate = getLatestLastReviewed(ALL_TOOLS, siteUpdated);
 
   const staticRoutes = [
-    { path: '/', lastmod: today, priority: '1.0', changefreq: 'weekly' },
-    { path: '/tools', lastmod: today, priority: '0.9', changefreq: 'weekly' },
-    { path: '/guides', lastmod: today, priority: '0.9', changefreq: 'weekly' },
-    { path: '/about', lastmod: today, priority: '0.6', changefreq: 'monthly' },
-    { path: '/contact', lastmod: today, priority: '0.5', changefreq: 'monthly' },
-    { path: '/privacy-policy', lastmod: today, priority: '0.4', changefreq: 'monthly' },
-    { path: '/terms', lastmod: today, priority: '0.4', changefreq: 'monthly' },
-    { path: '/disclaimer', lastmod: today, priority: '0.4', changefreq: 'monthly' },
+    { path: '/', lastmod: latestCatalogDate, priority: '1.0', changefreq: 'weekly' },
+    { path: '/tools', lastmod: latestCatalogDate, priority: '0.9', changefreq: 'weekly' },
+    { path: '/guides', lastmod: latestCatalogDate, priority: '0.9', changefreq: 'weekly' },
+    { path: '/about', lastmod: siteUpdated, priority: '0.6', changefreq: 'monthly' },
+    { path: '/contact', lastmod: siteUpdated, priority: '0.5', changefreq: 'monthly' },
+    { path: '/privacy-policy', lastmod: siteUpdated, priority: '0.4', changefreq: 'monthly' },
+    { path: '/terms', lastmod: siteUpdated, priority: '0.4', changefreq: 'monthly' },
+    { path: '/disclaimer', lastmod: siteUpdated, priority: '0.4', changefreq: 'monthly' },
   ];
 
   const toolRoutes = ALL_TOOLS.map((tool) => ({

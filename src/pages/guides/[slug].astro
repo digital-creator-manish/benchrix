@@ -5,6 +5,7 @@ import FaqSection from '../../components/FaqSection.astro';
 import { getToolBySlug } from '../../data/tools';
 import { siteConfig } from '../../config/site';
 import { buildCanonicalUrl } from '../../utils/url';
+import { buildGuideMetaDescription } from '../../utils/seo';
 
 export const prerender = false;
 
@@ -17,15 +18,23 @@ if (!tool) {
   Astro.response.headers.set('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
 }
 
+const baseUrl = siteConfig.siteUrl.replace(/\/+$/, '');
 const canonicalUrl = tool ? buildCanonicalUrl(siteConfig.siteUrl, `/guides/${tool.slug}`) : '';
+const ogImageUrl = `${baseUrl}/og-image.png`;
+const guideDescription = tool ? buildGuideMetaDescription(tool) : '';
 
 const articleJsonLd = tool
   ? {
       '@context': 'https://schema.org',
       '@type': 'TechArticle',
       headline: tool.guideTitle,
-      description: tool.description,
+      description: guideDescription,
       url: canonicalUrl,
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': canonicalUrl,
+      },
+      image: ogImageUrl,
       dateModified: tool.lastReviewed,
       author: {
         '@type': 'Person',
@@ -53,13 +62,42 @@ const faqJsonLd = tool
       })),
     }
   : undefined;
+
+const breadcrumbJsonLd = tool
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: siteConfig.siteName,
+          item: `${baseUrl}/`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Guides',
+          item: `${baseUrl}/guides`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: tool.shortName,
+          item: canonicalUrl,
+        },
+      ],
+    }
+  : undefined;
 ---
 
 {tool ? (
   <BaseLayout
     title={`${tool.guideTitle} | ${siteConfig.siteName}`}
-    description={tool.description}
-    jsonLd={[articleJsonLd!, faqJsonLd!]}
+    description={guideDescription}
+    ogType="article"
+    modifiedTime={tool.lastReviewed}
+    jsonLd={[articleJsonLd!, faqJsonLd!, breadcrumbJsonLd!]}
   >
     <div class="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
       <nav aria-label="Breadcrumb" class="mb-4 text-xs text-[#475569] dark:text-[#CBD5E1]">

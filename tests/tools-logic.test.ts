@@ -26,6 +26,12 @@ import {
   stripTrackingParams,
 } from '../src/utils/url-editor';
 import { formatSql, minifySql } from '../src/utils/sql-formatter';
+import { ALL_TOOLS } from '../src/data/tools';
+import {
+  buildGuideMetaDescription,
+  getLatestLastReviewed,
+  getRelatedTools,
+} from '../src/utils/seo';
 
 describe('Canonical URL Hygiene & AdSense Env Normalization', () => {
   it('strips query parameters and normalizes trailing slashes', () => {
@@ -440,5 +446,33 @@ describe('SQL Formatter & Minifier', () => {
     const min = minifySql(raw, 'postgresql');
     expect(min.output).toBe("SELECT a, 'keep  spaces' FROM t WHERE x = 1;");
     expect(min.stats.lines).toBe(1);
+  });
+});
+
+describe('SEO Helpers (Descriptions, Related Tools, Sitemap lastmod)', () => {
+  it('generates distinct <= 160 char guide descriptions that never duplicate tool descriptions', () => {
+    for (const tool of ALL_TOOLS) {
+      const desc = buildGuideMetaDescription(tool);
+      expect(desc.length, `${tool.slug} guide description too long`).toBeLessThanOrEqual(160);
+      expect(desc).not.toBe(tool.description);
+      expect(desc.endsWith('FAQs.')).toBe(true);
+    }
+  });
+
+  it('selects related tools excluding the current tool and preferring shared tags/category', () => {
+    const yaml = ALL_TOOLS.find((t) => t.slug === 'yaml-json-converter')!;
+    const related = getRelatedTools(yaml, ALL_TOOLS, 4);
+    expect(related).toHaveLength(4);
+    expect(related.some((t) => t.slug === yaml.slug)).toBe(false);
+    expect(related.some((t) => t.tags.includes('json'))).toBe(true);
+  });
+
+  it('returns the latest lastReviewed date across tools', () => {
+    const latest = getLatestLastReviewed(
+      [{ lastReviewed: '2026-12-13' }, { lastReviewed: '2026-12-25' }, { lastReviewed: '2026-12-19' }],
+      '2026-12-13',
+    );
+    expect(latest).toBe('2026-12-25');
+    expect(getLatestLastReviewed([], '2026-12-13')).toBe('2026-12-13');
   });
 });

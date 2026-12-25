@@ -25,10 +25,10 @@ function collectSrcFiles(dir: string): string[] {
 }
 
 describe('E-E-A-T Content & Runtime Portability Guarantees', () => {
-  it('registers all 12 distinct tools with >= 1,200-word guides, comparison tables, 5 FAQs, and zero emojis', () => {
-    expect(ALL_TOOLS).toHaveLength(12);
+  it('registers all 15 distinct tools with >= 1,200-word guides, comparison tables, 5 FAQs, and zero emojis', () => {
+    expect(ALL_TOOLS).toHaveLength(15);
     const slugs = new Set(ALL_TOOLS.map((t) => t.slug));
-    expect(slugs.size).toBe(12);
+    expect(slugs.size).toBe(15);
 
     // Emoji / Extended_Pictographic detector
     const emojiPattern = /\p{Extended_Pictographic}/u;

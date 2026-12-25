@@ -16,6 +16,9 @@ import LlmTokenCostTool from '../../components/tools/LlmTokenCostTool.astro';
 import DiffCheckerTool from '../../components/tools/DiffCheckerTool.astro';
 import ColorContrastTool from '../../components/tools/ColorContrastTool.astro';
 import MarkdownPreviewTool from '../../components/tools/MarkdownPreviewTool.astro';
+import YamlJsonTool from '../../components/tools/YamlJsonTool.astro';
+import UrlParserEditorTool from '../../components/tools/UrlParserEditorTool.astro';
+import SqlFormatterTool from '../../components/tools/SqlFormatterTool.astro';
 
 export const prerender = false;
 
@@ -43,6 +46,9 @@ if (!tool) {
     {tool.slug === 'diff-checker' && <DiffCheckerTool />}
     {tool.slug === 'color-contrast-checker' && <ColorContrastTool />}
     {tool.slug === 'markdown-preview' && <MarkdownPreviewTool />}
+    {tool.slug === 'yaml-json-converter' && <YamlJsonTool />}
+    {tool.slug === 'url-parser-editor' && <UrlParserEditorTool />}
+    {tool.slug === 'sql-formatter' && <SqlFormatterTool />}
   </ToolLayout>
 ) : (
   <BaseLayout

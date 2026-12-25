@@ -18,6 +18,14 @@ import { computeHash, computeHmac, generatePassword, generateUuids } from '../sr
 import { computeLineDiff } from '../src/utils/text-diff';
 import { checkColorContrast, parseColor } from '../src/utils/color-contrast';
 import { getMarkdownStats, renderMarkdown } from '../src/utils/markdown';
+import { jsonToYaml, yamlToJson } from '../src/utils/yaml-json';
+import {
+  buildUrlFromState,
+  parseEditableUrl,
+  sortQueryParams,
+  stripTrackingParams,
+} from '../src/utils/url-editor';
+import { formatSql, minifySql } from '../src/utils/sql-formatter';
 
 describe('Canonical URL Hygiene & AdSense Env Normalization', () => {
   it('strips query parameters and normalizes trailing slashes', () => {
@@ -294,5 +302,143 @@ describe('Markdown Preview & Safe HTML Converter', () => {
     const stats = getMarkdownStats('one two three four');
     expect(stats.words).toBe(4);
     expect(stats.readingMinutes).toBe(1);
+  });
+});
+
+describe('YAML to JSON & JSON to YAML Converter', () => {
+  it('converts nested YAML with lists, flow collections, comments, and block scalars to JSON', () => {
+    const yaml = `# config
+service: api
+port: 443
+enabled: true
+tags: [edge, prod]
+routes:
+  - path: /health
+    methods: [GET]
+notes: |-
+  line one
+  line two`;
+    const res = yamlToJson(yaml, { indent: 2 });
+    expect(res.valid).toBe(true);
+    const parsed = JSON.parse(res.output);
+    expect(parsed).toEqual({
+      service: 'api',
+      port: 443,
+      enabled: true,
+      tags: ['edge', 'prod'],
+      routes: [{ path: '/health', methods: ['GET'] }],
+      notes: 'line one\nline two',
+    });
+  });
+
+  it('rejects tab indentation and duplicate mapping keys with line numbers', () => {
+    const tabbed = yamlToJson('a:\n\tb: 1');
+    expect(tabbed.valid).toBe(false);
+    expect(tabbed.error).toContain('Line 2');
+
+    const dup = yamlToJson('a: 1\na: 2');
+    expect(dup.valid).toBe(false);
+    expect(dup.error).toContain('Duplicate key "a"');
+  });
+
+  it('round-trips JSON to YAML and quotes ambiguous string scalars', () => {
+    const json = JSON.stringify({
+      flag: 'true',
+      norway: 'no',
+      version: '1.20',
+      multiline: 'alpha\nbeta',
+      empty: [],
+    });
+    const yamlRes = jsonToYaml(json);
+    expect(yamlRes.valid).toBe(true);
+    expect(yamlRes.output).toContain('flag: "true"');
+    expect(yamlRes.output).toContain('norway: "no"');
+    expect(yamlRes.output).toContain('version: "1.20"');
+
+    const back = yamlToJson(yamlRes.output);
+    expect(back.valid).toBe(true);
+    expect(JSON.parse(back.output)).toEqual(JSON.parse(json));
+  });
+});
+
+describe('URL Parser & Query Parameter Editor', () => {
+  it('parses URLs while preserving duplicate query keys and detects warnings', () => {
+    const parsed = parseEditableUrl(
+      'http://user:pass@example.com:8080/v1/items?tag=eu&tag=vip&utm_source=test&q=hello+world#top',
+    );
+    expect(parsed.valid).toBe(true);
+    expect(parsed.protocol).toBe('http:');
+    expect(parsed.hostname).toBe('example.com');
+    expect(parsed.port).toBe('8080');
+    expect(parsed.hash).toBe('#top');
+    expect(parsed.params.map((p) => [p.key, p.value])).toEqual([
+      ['tag', 'eu'],
+      ['tag', 'vip'],
+      ['utm_source', 'test'],
+      ['q', 'hello world'],
+    ]);
+    expect(parsed.warnings.length).toBeGreaterThanOrEqual(3);
+
+    const cleaned = stripTrackingParams(parsed.params);
+    expect(cleaned.some((p) => p.key === 'utm_source')).toBe(false);
+    expect(cleaned.filter((p) => p.key === 'tag')).toHaveLength(2);
+  });
+
+  it('rebuilds URLs in standard (+) and RFC 3986 (%20) encoding modes and sorts params', () => {
+    const params = sortQueryParams([
+      { id: '1', key: 'z', value: 'a b!' },
+      { id: '2', key: 'a', value: '1' },
+    ]);
+    const std = buildUrlFromState({
+      protocol: 'https:',
+      username: '',
+      password: '',
+      hostname: 'benchrix.com',
+      port: '',
+      pathname: 'search',
+      hash: 'list',
+      params,
+      encodeMode: 'standard',
+    });
+    expect(std.valid).toBe(true);
+    expect(std.href).toBe('https://benchrix.com/search?a=1&z=a+b%21#list');
+
+    const rfc = buildUrlFromState({
+      protocol: 'https:',
+      username: '',
+      password: '',
+      hostname: 'benchrix.com',
+      port: '',
+      pathname: '/search',
+      hash: '',
+      params,
+      encodeMode: 'rfc3986',
+    });
+    expect(rfc.valid).toBe(true);
+    expect(rfc.href).toBe('https://benchrix.com/search?a=1&z=a%20b%21');
+  });
+});
+
+describe('SQL Formatter & Minifier', () => {
+  it('formats clauses, preserves string literals and Postgres casts, and supports leading commas', () => {
+    const raw = `select id, 'from select' as label, created_at::date from users where active = true and role = $1 order by id desc limit 10;`;
+    const formatted = formatSql(raw, { dialect: 'postgresql', keywordCase: 'upper' });
+    expect(formatted.output).toContain('SELECT');
+    expect(formatted.output).toContain("'from select'");
+    expect(formatted.output).toContain('created_at::date');
+    expect(formatted.output).toContain('FROM users');
+    expect(formatted.output).toContain('WHERE active = TRUE');
+    expect(formatted.output).toContain('\n  AND role = $1');
+    expect(formatted.stats.statements).toBe(1);
+
+    const leading = formatSql('select a, b from t', { commaPosition: 'leading' });
+    expect(leading.output).toContain('\n  , b');
+  });
+
+  it('minifies SQL while stripping comments and keeping string literals intact', () => {
+    const raw = `-- header comment\nSELECT a, 'keep  spaces' /* inline */ FROM t WHERE x = 1;`;
+    const min = minifySql(raw, 'postgresql');
+    expect(min.output).toBe("SELECT a, 'keep  spaces' FROM t WHERE x = 1;");
+    expect(min.stats.lines).toBe(1);
   });
 });

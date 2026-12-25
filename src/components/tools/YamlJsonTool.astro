@@ -1,0 +1,256 @@
+<div id="yaml-json-tool" class="space-y-4">
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <div class="flex flex-wrap items-center gap-2">
+      <div class="inline-flex rounded-md border border-[#E2E8F0] bg-[#F8FAFC] p-0.5 text-xs dark:border-[#2E3A47] dark:bg-[#0F1419]" role="tablist" aria-label="Conversion direction">
+        <button type="button" id="yj-mode-y2j" role="tab" aria-selected="true" class="rounded px-3 py-1.5 font-semibold bg-white text-[#0F172A] shadow-xs dark:bg-[#161D24] dark:text-[#F8FAFC]">
+          YAML to JSON
+        </button>
+        <button type="button" id="yj-mode-j2y" role="tab" aria-selected="false" class="rounded px-3 py-1.5 font-medium text-[#475569] hover:text-[#0F172A] dark:text-[#CBD5E1] dark:hover:text-[#F8FAFC]">
+          JSON to YAML
+        </button>
+      </div>
+
+      <label class="inline-flex items-center gap-1.5 text-xs text-[#475569] dark:text-[#CBD5E1]">
+        <span>Indent</span>
+        <select id="yj-indent" class="rounded border border-[#E2E8F0] bg-white px-2 py-1 text-xs text-[#0F172A] dark:border-[#2E3A47] dark:bg-[#0F1419] dark:text-[#F8FAFC]">
+          <option value="2" selected>2 spaces</option>
+          <option value="4">4 spaces</option>
+        </select>
+      </label>
+
+      <label class="inline-flex cursor-pointer items-center gap-1.5 text-xs text-[#475569] dark:text-[#CBD5E1]">
+        <input id="yj-sort-keys" type="checkbox" class="accent-teal-700 dark:accent-teal-400" />
+        Sort keys
+      </label>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-1.5">
+      <button type="button" id="yj-sample" class="btn-secondary py-1.5">Sample</button>
+      <button type="button" id="yj-swap" class="btn-ghost">Swap</button>
+      <span class="relative inline-flex items-center">
+        <button type="button" id="yj-copy" class="btn-primary py-1.5">Copy Output</button>
+        <span id="yj-copy-status" role="status" class="ml-2 font-mono text-xs text-teal-700 opacity-0 transition-opacity dark:text-teal-400"></span>
+      </span>
+      <button type="button" id="yj-clear" class="btn-ghost">Clear</button>
+    </div>
+  </div>
+
+  <div id="yj-error" role="alert" class="hidden rounded-md border border-red-200 bg-red-50 px-3 py-2 font-mono text-xs text-[#B91C1C] dark:border-red-500/40 dark:bg-red-950/40 dark:text-red-300"></div>
+
+  <div class="grid gap-4 lg:grid-cols-2">
+    <div class="space-y-1.5">
+      <label id="yj-input-label" for="yj-input" class="block text-xs font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#CBD5E1]">
+        YAML Input
+      </label>
+      <textarea
+        id="yj-input"
+        rows="15"
+        spellcheck="false"
+        aria-invalid="false"
+        placeholder="Paste YAML here..."
+        class="tool-textarea"
+      ></textarea>
+    </div>
+
+    <div class="space-y-1.5">
+      <label id="yj-output-label" for="yj-output" class="block text-xs font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#CBD5E1]">
+        JSON Output
+      </label>
+      <textarea
+        id="yj-output"
+        rows="15"
+        readonly
+        spellcheck="false"
+        placeholder="Converted output appears here..."
+        class="tool-textarea bg-[#F8FAFC] dark:bg-[#0F1419]"
+      ></textarea>
+    </div>
+  </div>
+
+  <div id="yj-stats" class="font-mono text-xs text-[#475569] dark:text-[#CBD5E1]">0 keys · 0 lines · 0 bytes</div>
+</div>
+
+<script>
+  import { jsonToYaml, yamlToJson } from '../../utils/yaml-json';
+
+  const modeY2JBtn = document.getElementById('yj-mode-y2j') as HTMLButtonElement;
+  const modeJ2YBtn = document.getElementById('yj-mode-j2y') as HTMLButtonElement;
+  const indentEl = document.getElementById('yj-indent') as HTMLSelectElement;
+  const sortKeysEl = document.getElementById('yj-sort-keys') as HTMLInputElement;
+  const inputEl = document.getElementById('yj-input') as HTMLTextAreaElement;
+  const outputEl = document.getElementById('yj-output') as HTMLTextAreaElement;
+  const inputLabel = document.getElementById('yj-input-label') as HTMLLabelElement;
+  const outputLabel = document.getElementById('yj-output-label') as HTMLLabelElement;
+  const errorEl = document.getElementById('yj-error') as HTMLElement;
+  const statsEl = document.getElementById('yj-stats') as HTMLElement;
+  const copyBtn = document.getElementById('yj-copy') as HTMLButtonElement;
+  const copyStatus = document.getElementById('yj-copy-status') as HTMLElement;
+
+  const SAMPLE_YAML = `# Deployment configuration
+service: benchrix-api
+version: 2
+enabled: true
+regions:
+  - us-east1
+  - ap-south1
+server:
+  host: benchrix.com
+  port: 443
+  tls:
+    minVersion: "1.2"
+    enabled: true
+notes: |-
+  Zero-dependency YAML conversion.
+  Runs locally in your browser.
+routes:
+  - path: /api/llm-pricing
+    methods: [GET]
+    cacheSeconds: 3600
+  - path: /api/verify-jwks
+    methods: [POST]
+    cacheSeconds: 0`;
+
+  const SAMPLE_JSON = JSON.stringify(
+    {
+      service: 'benchrix-api',
+      version: 2,
+      enabled: true,
+      regions: ['us-east1', 'ap-south1'],
+      server: {
+        host: 'benchrix.com',
+        port: 443,
+        tls: { minVersion: '1.2', enabled: true },
+      },
+      notes: 'Zero-dependency YAML conversion.\nRuns locally in your browser.',
+      routes: [
+        { path: '/api/llm-pricing', methods: ['GET'], cacheSeconds: 3600 },
+        { path: '/api/verify-jwks', methods: ['POST'], cacheSeconds: 0 },
+      ],
+    },
+    null,
+    2,
+  );
+
+  type Mode = 'y2j' | 'j2y';
+  let mode: Mode = 'y2j';
+  let copyTimer: number | undefined;
+  let lastCopyMessage = '';
+
+  const ACTIVE_TAB = 'rounded px-3 py-1.5 font-semibold bg-white text-[#0F172A] shadow-xs dark:bg-[#161D24] dark:text-[#F8FAFC]';
+  const INACTIVE_TAB = 'rounded px-3 py-1.5 font-medium text-[#475569] hover:text-[#0F172A] dark:text-[#CBD5E1] dark:hover:text-[#F8FAFC]';
+
+  function setMode(next: Mode) {
+    mode = next;
+    modeY2JBtn.setAttribute('aria-selected', String(mode === 'y2j'));
+    modeJ2YBtn.setAttribute('aria-selected', String(mode === 'j2y'));
+    modeY2JBtn.className = mode === 'y2j' ? ACTIVE_TAB : INACTIVE_TAB;
+    modeJ2YBtn.className = mode === 'j2y' ? ACTIVE_TAB : INACTIVE_TAB;
+    inputLabel.textContent = mode === 'y2j' ? 'YAML Input' : 'JSON Input';
+    outputLabel.textContent = mode === 'y2j' ? 'JSON Output' : 'YAML Output';
+    inputEl.placeholder = mode === 'y2j' ? 'Paste YAML here...' : 'Paste JSON here...';
+  }
+
+  function showError(message: string | null) {
+    if (!message) {
+      errorEl.textContent = '';
+      errorEl.classList.add('hidden');
+      inputEl.setAttribute('aria-invalid', 'false');
+      inputEl.removeAttribute('aria-describedby');
+      return;
+    }
+    errorEl.textContent = message;
+    errorEl.classList.remove('hidden');
+    inputEl.setAttribute('aria-invalid', 'true');
+    inputEl.setAttribute('aria-describedby', 'yj-error');
+  }
+
+  function render() {
+    const raw = inputEl.value;
+    if (!raw.trim()) {
+      outputEl.value = '';
+      statsEl.textContent = '0 keys · 0 lines · 0 bytes';
+      showError(null);
+      return;
+    }
+
+    const opts = {
+      indent: Number(indentEl.value) || 2,
+      sortKeys: sortKeysEl.checked,
+    };
+    const res = mode === 'y2j' ? yamlToJson(raw, opts) : jsonToYaml(raw, opts);
+
+    if (!res.valid) {
+      outputEl.value = '';
+      statsEl.textContent = '0 keys · 0 lines · 0 bytes';
+      showError(res.error ?? 'Conversion error.');
+      return;
+    }
+
+    showError(null);
+    outputEl.value = res.output;
+    if (res.stats) {
+      statsEl.textContent = `${res.stats.keys} keys · ${res.stats.lines} lines · ${res.stats.bytes} bytes`;
+    }
+  }
+
+  function reportCopy(ok: boolean) {
+    window.clearTimeout(copyTimer);
+    let msg = ok ? 'Copied' : 'Copy failed';
+    if (msg === lastCopyMessage) msg += '\u00A0';
+    lastCopyMessage = msg;
+    copyStatus.textContent = '';
+    copyStatus.classList.remove('opacity-0');
+    requestAnimationFrame(() => {
+      copyStatus.textContent = msg;
+    });
+    copyTimer = window.setTimeout(() => {
+      copyStatus.classList.add('opacity-0');
+      copyStatus.textContent = '';
+    }, 1800);
+  }
+
+  modeY2JBtn.addEventListener('click', () => {
+    setMode('y2j');
+    render();
+  });
+  modeJ2YBtn.addEventListener('click', () => {
+    setMode('j2y');
+    render();
+  });
+  [inputEl].forEach((el) => el.addEventListener('input', render));
+  [indentEl, sortKeysEl].forEach((el) => el.addEventListener('change', render));
+
+  document.getElementById('yj-sample')?.addEventListener('click', () => {
+    inputEl.value = mode === 'y2j' ? SAMPLE_YAML : SAMPLE_JSON;
+    render();
+  });
+
+  document.getElementById('yj-swap')?.addEventListener('click', () => {
+    const nextInput = outputEl.value;
+    setMode(mode === 'y2j' ? 'j2y' : 'y2j');
+    if (nextInput.trim()) {
+      inputEl.value = nextInput;
+    }
+    render();
+  });
+
+  document.getElementById('yj-clear')?.addEventListener('click', () => {
+    inputEl.value = '';
+    render();
+    inputEl.focus();
+  });
+
+  copyBtn.addEventListener('click', async () => {
+    const text = outputEl.value;
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      reportCopy(true);
+    } catch {
+      reportCopy(false);
+    }
+  });
+
+  inputEl.value = SAMPLE_YAML;
+  render();
+</script>

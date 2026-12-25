@@ -89,8 +89,8 @@ function isActive(href: string, path: string): boolean {
   </div>
 
   <!-- Secondary bar: direct links to all tools -->
-  <div class="hidden border-t border-[#E2E8F0] bg-slate-100/90 md:block dark:border-[#2E3A47] dark:bg-[#161D24]">
-    <nav aria-label="Tools" class="mx-auto flex max-w-6xl items-center gap-1 overflow-x-auto px-4 py-1.5 sm:px-6">
+  <div class="relative hidden border-t border-[#E2E8F0] bg-slate-100/90 md:block dark:border-[#2E3A47] dark:bg-[#161D24]">
+    <nav aria-label="Tools" class="mx-auto flex max-w-6xl items-center gap-1 overflow-x-auto px-4 py-1.5 pr-10 sm:px-6 sm:pr-12">
       {ALL_TOOLS.map((tool) => {
         const href = `/tools/${tool.slug}`;
         const active = isActive(href, currentPath);
@@ -110,6 +110,10 @@ function isActive(href: string, path: string): boolean {
         );
       })}
     </nav>
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-slate-100 to-transparent dark:from-[#161D24]"
+    ></div>
   </div>
 
   <!-- Mobile menu with all tools -->

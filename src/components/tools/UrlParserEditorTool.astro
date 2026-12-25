@@ -1,3 +1,11 @@
+---
+import { parseEditableUrl } from '../../utils/url-editor';
+
+const initialRawUrl =
+  'https://api.example.com:8443/v2/orders?status=open&tag=priority&tag=eu&q=blue%20widgets&limit=25#results';
+const initialParsed = parseEditableUrl(initialRawUrl);
+---
+
 <div id="url-editor-tool" class="space-y-5">
   <div class="space-y-1.5">
     <div class="flex flex-wrap items-center justify-between gap-2">
@@ -17,7 +25,7 @@
       aria-invalid="false"
       placeholder="https://example.com/path?foo=bar#section"
       class="tool-textarea"
-    ></textarea>
+    >{initialRawUrl}</textarea>
     <div id="ue-error" role="alert" class="hidden rounded-md border border-red-200 bg-red-50 px-3 py-2 font-mono text-xs text-[#B91C1C] dark:border-red-500/40 dark:bg-red-950/40 dark:text-red-300"></div>
   </div>
 
@@ -26,23 +34,23 @@
   <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
     <div class="space-y-1">
       <label for="ue-protocol" class="block text-[11px] font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#CBD5E1]">Protocol</label>
-      <input id="ue-protocol" type="text" spellcheck="false" class="w-full rounded-md border border-[#E2E8F0] bg-white px-2.5 py-1.5 font-mono text-xs text-[#0F172A] dark:border-[#2E3A47] dark:bg-[#0F1419] dark:text-[#F8FAFC]" />
+      <input id="ue-protocol" type="text" value={initialParsed.protocol} spellcheck="false" class="w-full rounded-md border border-[#E2E8F0] bg-white px-2.5 py-1.5 font-mono text-xs text-[#0F172A] dark:border-[#2E3A47] dark:bg-[#0F1419] dark:text-[#F8FAFC]" />
     </div>
     <div class="space-y-1 sm:col-span-2">
       <label for="ue-hostname" class="block text-[11px] font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#CBD5E1]">Hostname</label>
-      <input id="ue-hostname" type="text" spellcheck="false" class="w-full rounded-md border border-[#E2E8F0] bg-white px-2.5 py-1.5 font-mono text-xs text-[#0F172A] dark:border-[#2E3A47] dark:bg-[#0F1419] dark:text-[#F8FAFC]" />
+      <input id="ue-hostname" type="text" value={initialParsed.hostname} spellcheck="false" class="w-full rounded-md border border-[#E2E8F0] bg-white px-2.5 py-1.5 font-mono text-xs text-[#0F172A] dark:border-[#2E3A47] dark:bg-[#0F1419] dark:text-[#F8FAFC]" />
     </div>
     <div class="space-y-1">
       <label for="ue-port" class="block text-[11px] font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#CBD5E1]">Port</label>
-      <input id="ue-port" type="text" inputmode="numeric" placeholder="default" class="w-full rounded-md border border-[#E2E8F0] bg-white px-2.5 py-1.5 font-mono text-xs text-[#0F172A] dark:border-[#2E3A47] dark:bg-[#0F1419] dark:text-[#F8FAFC]" />
+      <input id="ue-port" type="text" inputmode="numeric" value={initialParsed.port} placeholder="default" class="w-full rounded-md border border-[#E2E8F0] bg-white px-2.5 py-1.5 font-mono text-xs text-[#0F172A] dark:border-[#2E3A47] dark:bg-[#0F1419] dark:text-[#F8FAFC]" />
     </div>
     <div class="space-y-1 sm:col-span-2">
       <label for="ue-pathname" class="block text-[11px] font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#CBD5E1]">Path</label>
-      <input id="ue-pathname" type="text" spellcheck="false" class="w-full rounded-md border border-[#E2E8F0] bg-white px-2.5 py-1.5 font-mono text-xs text-[#0F172A] dark:border-[#2E3A47] dark:bg-[#0F1419] dark:text-[#F8FAFC]" />
+      <input id="ue-pathname" type="text" value={initialParsed.pathname} spellcheck="false" class="w-full rounded-md border border-[#E2E8F0] bg-white px-2.5 py-1.5 font-mono text-xs text-[#0F172A] dark:border-[#2E3A47] dark:bg-[#0F1419] dark:text-[#F8FAFC]" />
     </div>
     <div class="space-y-1">
       <label for="ue-hash" class="block text-[11px] font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#CBD5E1]">Hash / Fragment</label>
-      <input id="ue-hash" type="text" spellcheck="false" placeholder="#section" class="w-full rounded-md border border-[#E2E8F0] bg-white px-2.5 py-1.5 font-mono text-xs text-[#0F172A] dark:border-[#2E3A47] dark:bg-[#0F1419] dark:text-[#F8FAFC]" />
+      <input id="ue-hash" type="text" value={initialParsed.hash} spellcheck="false" placeholder="#section" class="w-full rounded-md border border-[#E2E8F0] bg-white px-2.5 py-1.5 font-mono text-xs text-[#0F172A] dark:border-[#2E3A47] dark:bg-[#0F1419] dark:text-[#F8FAFC]" />
     </div>
     <div class="space-y-1">
       <label for="ue-encode-mode" class="block text-[11px] font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#CBD5E1]">Space Encoding</label>
@@ -87,12 +95,15 @@
         <button type="button" id="ue-copy" class="btn-primary py-1">Copy URL</button>
       </span>
     </div>
-    <output id="ue-output" class="block break-all font-mono text-xs text-[#0F172A] dark:text-[#F8FAFC]"></output>
-    <div id="ue-meta" class="font-mono text-[11px] text-[#475569] dark:text-[#CBD5E1]"></div>
+    <output id="ue-output" class="block break-all font-mono text-xs text-[#0F172A] dark:text-[#F8FAFC]">{initialParsed.href}</output>
+    <div id="ue-meta" class="font-mono text-[11px] text-[#475569] dark:text-[#CBD5E1]">
+      {initialParsed.origin} · {initialParsed.params.length} params · {initialParsed.href.length} chars
+    </div>
   </div>
 </div>
 
 <script>
+  import { copyTextWithStatus } from '../../utils/clipboard';
   import {
     buildUrlFromState,
     createParamId,
@@ -126,8 +137,6 @@
   let params: UrlQueryParam[] = [];
   let username = '';
   let password = '';
-  let copyTimer: number | undefined;
-  let lastCopyMessage = '';
 
   function showError(msg: string | null) {
     if (!msg) {
@@ -275,22 +284,6 @@
     rebuildFromParts();
   }
 
-  function reportCopy(ok: boolean) {
-    window.clearTimeout(copyTimer);
-    let msg = ok ? 'Copied' : 'Copy failed';
-    if (msg === lastCopyMessage) msg += '\u00A0';
-    lastCopyMessage = msg;
-    copyStatus.textContent = '';
-    copyStatus.classList.remove('opacity-0');
-    requestAnimationFrame(() => {
-      copyStatus.textContent = msg;
-    });
-    copyTimer = window.setTimeout(() => {
-      copyStatus.classList.add('opacity-0');
-      copyStatus.textContent = '';
-    }, 1800);
-  }
-
   rawUrlEl.addEventListener('input', () => {
     const val = rawUrlEl.value;
     if (!val.trim()) {
@@ -381,15 +374,8 @@
     rawUrlEl.focus();
   });
 
-  copyBtn.addEventListener('click', async () => {
-    const text = outputEl.textContent ?? '';
-    if (!text) return;
-    try {
-      await navigator.clipboard.writeText(text);
-      reportCopy(true);
-    } catch {
-      reportCopy(false);
-    }
+  copyBtn.addEventListener('click', () => {
+    void copyTextWithStatus(outputEl.textContent ?? '', copyStatus);
   });
 
   rawUrlEl.value = SAMPLE_API;

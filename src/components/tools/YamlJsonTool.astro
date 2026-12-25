@@ -1,3 +1,36 @@
+---
+import { yamlToJson } from '../../utils/yaml-json';
+
+const initialYaml = `# Deployment configuration
+service: benchrix-api
+version: 2
+enabled: true
+regions:
+  - us-east1
+  - ap-south1
+server:
+  host: benchrix.com
+  port: 443
+  tls:
+    minVersion: "1.2"
+    enabled: true
+notes: |-
+  Zero-dependency YAML conversion.
+  Runs locally in your browser.
+routes:
+  - path: /api/llm-pricing
+    methods: [GET]
+    cacheSeconds: 3600
+  - path: /api/verify-jwks
+    methods: [POST]
+    cacheSeconds: 0`;
+
+const initialResult = yamlToJson(initialYaml, { indent: 2 });
+const initialStats = initialResult.stats
+  ? `${initialResult.stats.keys} keys · ${initialResult.stats.lines} lines · ${initialResult.stats.bytes} bytes`
+  : '0 keys · 0 lines · 0 bytes';
+---
+
 <div id="yaml-json-tool" class="space-y-4">
   <div class="flex flex-wrap items-center justify-between gap-2">
     <div class="flex flex-wrap items-center gap-2">
@@ -49,7 +82,7 @@
         aria-invalid="false"
         placeholder="Paste YAML here..."
         class="tool-textarea"
-      ></textarea>
+      >{initialYaml}</textarea>
     </div>
 
     <div class="space-y-1.5">
@@ -63,14 +96,15 @@
         spellcheck="false"
         placeholder="Converted output appears here..."
         class="tool-textarea bg-[#F8FAFC] dark:bg-[#0F1419]"
-      ></textarea>
+      >{initialResult.output}</textarea>
     </div>
   </div>
 
-  <div id="yj-stats" class="font-mono text-xs text-[#475569] dark:text-[#CBD5E1]">0 keys · 0 lines · 0 bytes</div>
+  <div id="yj-stats" class="font-mono text-xs text-[#475569] dark:text-[#CBD5E1]">{initialStats}</div>
 </div>
 
 <script>
+  import { copyTextWithStatus } from '../../utils/clipboard';
   import { jsonToYaml, yamlToJson } from '../../utils/yaml-json';
 
   const modeY2JBtn = document.getElementById('yj-mode-y2j') as HTMLButtonElement;
@@ -86,29 +120,7 @@
   const copyBtn = document.getElementById('yj-copy') as HTMLButtonElement;
   const copyStatus = document.getElementById('yj-copy-status') as HTMLElement;
 
-  const SAMPLE_YAML = `# Deployment configuration
-service: benchrix-api
-version: 2
-enabled: true
-regions:
-  - us-east1
-  - ap-south1
-server:
-  host: benchrix.com
-  port: 443
-  tls:
-    minVersion: "1.2"
-    enabled: true
-notes: |-
-  Zero-dependency YAML conversion.
-  Runs locally in your browser.
-routes:
-  - path: /api/llm-pricing
-    methods: [GET]
-    cacheSeconds: 3600
-  - path: /api/verify-jwks
-    methods: [POST]
-    cacheSeconds: 0`;
+  const SAMPLE_YAML = inputEl.value;
 
   const SAMPLE_JSON = JSON.stringify(
     {
@@ -133,8 +145,6 @@ routes:
 
   type Mode = 'y2j' | 'j2y';
   let mode: Mode = 'y2j';
-  let copyTimer: number | undefined;
-  let lastCopyMessage = '';
 
   const ACTIVE_TAB = 'rounded px-3 py-1.5 font-semibold bg-white text-[#0F172A] shadow-xs dark:bg-[#161D24] dark:text-[#F8FAFC]';
   const INACTIVE_TAB = 'rounded px-3 py-1.5 font-medium text-[#475569] hover:text-[#0F172A] dark:text-[#CBD5E1] dark:hover:text-[#F8FAFC]';
@@ -193,22 +203,6 @@ routes:
     }
   }
 
-  function reportCopy(ok: boolean) {
-    window.clearTimeout(copyTimer);
-    let msg = ok ? 'Copied' : 'Copy failed';
-    if (msg === lastCopyMessage) msg += '\u00A0';
-    lastCopyMessage = msg;
-    copyStatus.textContent = '';
-    copyStatus.classList.remove('opacity-0');
-    requestAnimationFrame(() => {
-      copyStatus.textContent = msg;
-    });
-    copyTimer = window.setTimeout(() => {
-      copyStatus.classList.add('opacity-0');
-      copyStatus.textContent = '';
-    }, 1800);
-  }
-
   modeY2JBtn.addEventListener('click', () => {
     setMode('y2j');
     render();
@@ -217,7 +211,7 @@ routes:
     setMode('j2y');
     render();
   });
-  [inputEl].forEach((el) => el.addEventListener('input', render));
+  inputEl.addEventListener('input', render);
   [indentEl, sortKeysEl].forEach((el) => el.addEventListener('change', render));
 
   document.getElementById('yj-sample')?.addEventListener('click', () => {
@@ -240,17 +234,7 @@ routes:
     inputEl.focus();
   });
 
-  copyBtn.addEventListener('click', async () => {
-    const text = outputEl.value;
-    if (!text) return;
-    try {
-      await navigator.clipboard.writeText(text);
-      reportCopy(true);
-    } catch {
-      reportCopy(false);
-    }
+  copyBtn.addEventListener('click', () => {
+    void copyTextWithStatus(outputEl.value, copyStatus);
   });
-
-  inputEl.value = SAMPLE_YAML;
-  render();
 </script>

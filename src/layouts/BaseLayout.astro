@@ -10,9 +10,11 @@ interface Props {
   description: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   noindex?: boolean;
+  ogType?: 'website' | 'article';
+  modifiedTime?: string;
 }
 
-const { title, description, jsonLd, noindex = false } = Astro.props;
+const { title, description, jsonLd, noindex = false, ogType = 'website', modifiedTime } = Astro.props;
 const canonicalUrl = buildCanonicalUrl(siteConfig.siteUrl, Astro.url.pathname);
 const ogImageUrl = `${siteConfig.siteUrl.replace(/\/+$/, '')}/og-image.png`;
 const isAdSenseActive = siteConfig.adsensePublisherId !== ADSENSE_PLACEHOLDER_ID;
@@ -34,7 +36,10 @@ const jsonLdItems = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
+    {ogType === 'article' && modifiedTime && (
+      <meta property="article:modified_time" content={modifiedTime} />
+    )}
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />

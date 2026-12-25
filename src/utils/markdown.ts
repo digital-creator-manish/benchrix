@@ -17,6 +17,7 @@ function sanitizeHref(raw: string): string {
 
 function renderInline(raw: string): string {
   const codeSpans: string[] = [];
+  const linkSpans: string[] = [];
   let text = escapeHtml(raw);
 
   text = text.replace(/`([^`]+)`/g, (_, code: string) => {
@@ -25,19 +26,27 @@ function renderInline(raw: string): string {
     return `\u0000CODE${idx}\u0000`;
   });
 
-  // Links [label](url)
+  // Protect links before emphasis regexes so underscores/asterisks inside URLs stay intact
   text = text.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label: string, url: string) => {
-    return `<a href="${sanitizeHref(url)}" rel="noopener noreferrer">${label}</a>`;
+    const idx = linkSpans.length;
+    const formattedLabel = applyEmphasis(label);
+    linkSpans.push(`<a href="${sanitizeHref(url)}" rel="noopener noreferrer">${formattedLabel}</a>`);
+    return `\u0000LINK${idx}\u0000`;
   });
 
-  // Bold, italic, strikethrough
-  text = text.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-  text = text.replace(/__([^_]+)__/g, '<strong>$1</strong>');
-  text = text.replace(/\*([^*]+)\*/g, '<em>$1</em>');
-  text = text.replace(/_([^_]+)_/g, '<em>$1</em>');
-  text = text.replace(/~~([^~]+)~~/g, '<del>$1</del>');
+  text = applyEmphasis(text);
 
+  text = text.replace(/\u0000LINK(\d+)\u0000/g, (_, idx: string) => linkSpans[Number(idx)] ?? '');
   return text.replace(/\u0000CODE(\d+)\u0000/g, (_, idx: string) => codeSpans[Number(idx)] ?? '');
+}
+
+function applyEmphasis(text: string): string {
+  return text
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/__([^_]+)__/g, '<strong>$1</strong>')
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+    .replace(/_([^_]+)_/g, '<em>$1</em>')
+    .replace(/~~([^~]+)~~/g, '<del>$1</del>');
 }
 
 export function renderMarkdown(source: string): string {

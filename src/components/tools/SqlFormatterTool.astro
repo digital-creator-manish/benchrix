@@ -1,3 +1,15 @@
+---
+import { formatSql } from '../../utils/sql-formatter';
+
+const initialSql = `with recent_orders as (select o.id, o.customer_id, o.total_cents, o.created_at from orders o where o.status = 'paid' and o.created_at >= $1) select c.email, count(ro.id) as order_count, coalesce(sum(ro.total_cents), 0) as revenue_cents, case when sum(ro.total_cents) >= 100000 then 'vip' else 'standard' end as tier from customers c left join recent_orders ro on ro.customer_id = c.id where c.deleted_at is null group by c.email having count(ro.id) > 0 order by revenue_cents desc limit 50;`;
+const initialResult = formatSql(initialSql, {
+  dialect: 'postgresql',
+  keywordCase: 'upper',
+  indent: '  ',
+  commaPosition: 'trailing',
+});
+---
+
 <div id="sql-formatter-tool" class="space-y-4">
   <div class="flex flex-wrap items-center justify-between gap-2">
     <div class="flex flex-wrap items-center gap-2 text-xs text-[#475569] dark:text-[#CBD5E1]">
@@ -60,7 +72,7 @@
         spellcheck="false"
         placeholder="Paste SQL query here..."
         class="tool-textarea"
-      ></textarea>
+      >{initialSql}</textarea>
     </div>
 
     <div class="space-y-1.5">
@@ -74,14 +86,17 @@
         spellcheck="false"
         placeholder="Formatted SQL appears here..."
         class="tool-textarea bg-[#F8FAFC] dark:bg-[#0F1419]"
-      ></textarea>
+      >{initialResult.output}</textarea>
     </div>
   </div>
 
-  <div id="sql-stats" class="font-mono text-xs text-[#475569] dark:text-[#CBD5E1]">0 statements · 0 keywords · 0 lines · 0 chars</div>
+  <div id="sql-stats" class="font-mono text-xs text-[#475569] dark:text-[#CBD5E1]">
+    {initialResult.stats.statements} statements · {initialResult.stats.keywords} keywords · {initialResult.stats.lines} lines · {initialResult.stats.chars} chars
+  </div>
 </div>
 
 <script>
+  import { copyTextWithStatus } from '../../utils/clipboard';
   import {
     formatSql,
     minifySql,
@@ -101,11 +116,8 @@
   const copyBtn = document.getElementById('sql-copy') as HTMLButtonElement;
   const copyStatus = document.getElementById('sql-copy-status') as HTMLElement;
 
-  const SAMPLE_SQL = `with recent_orders as (select o.id, o.customer_id, o.total_cents, o.created_at from orders o where o.status = 'paid' and o.created_at >= $1) select c.email, count(ro.id) as order_count, coalesce(sum(ro.total_cents), 0) as revenue_cents, case when sum(ro.total_cents) >= 100000 then 'vip' else 'standard' end as tier from customers c left join recent_orders ro on ro.customer_id = c.id where c.deleted_at is null group by c.email having count(ro.id) > 0 order by revenue_cents desc limit 50;`;
-
+  const SAMPLE_SQL = inputEl.value;
   let minified = false;
-  let copyTimer: number | undefined;
-  let lastCopyMessage = '';
 
   function render() {
     const dialect = dialectEl.value as SqlDialect;
@@ -121,22 +133,6 @@
     outputEl.value = res.output;
     statsEl.textContent = `${res.stats.statements} statements · ${res.stats.keywords} keywords · ${res.stats.lines} lines · ${res.stats.chars} chars`;
     minifyBtn.textContent = minified ? 'Format' : 'Minify';
-  }
-
-  function reportCopy(ok: boolean) {
-    window.clearTimeout(copyTimer);
-    let msg = ok ? 'Copied' : 'Copy failed';
-    if (msg === lastCopyMessage) msg += '\u00A0';
-    lastCopyMessage = msg;
-    copyStatus.textContent = '';
-    copyStatus.classList.remove('opacity-0');
-    requestAnimationFrame(() => {
-      copyStatus.textContent = msg;
-    });
-    copyTimer = window.setTimeout(() => {
-      copyStatus.classList.add('opacity-0');
-      copyStatus.textContent = '';
-    }, 1800);
   }
 
   inputEl.addEventListener('input', () => {
@@ -168,17 +164,7 @@
     inputEl.focus();
   });
 
-  copyBtn.addEventListener('click', async () => {
-    const text = outputEl.value;
-    if (!text) return;
-    try {
-      await navigator.clipboard.writeText(text);
-      reportCopy(true);
-    } catch {
-      reportCopy(false);
-    }
+  copyBtn.addEventListener('click', () => {
+    void copyTextWithStatus(outputEl.value, copyStatus);
   });
-
-  inputEl.value = SAMPLE_SQL;
-  render();
 </script>

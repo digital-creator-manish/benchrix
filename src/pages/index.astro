@@ -25,21 +25,22 @@ const websiteJsonLd = [
     '@type': 'WebSite',
     name: siteConfig.siteName,
     url: `${siteConfig.siteUrl}/`,
-    description: 'Free browser-based developer tools for JSON, Base64, URLs, timestamps, UUIDs, JWTs, TypeScript, cron, and regex.',
+    description:
+      'Free browser-based developer tools for JSON, YAML, SQL, URLs, Base64, diffs, Markdown, color contrast, timestamps, UUIDs, JWTs, TypeScript, cron, regex, and LLM token costs.',
   },
   {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: siteConfig.siteName,
     url: `${siteConfig.siteUrl}/`,
-    logo: `${siteConfig.siteUrl}/favicon.svg`,
+    logo: `${siteConfig.siteUrl}/logo.png`,
   },
 ];
 ---
 
 <BaseLayout
-  title={`${siteConfig.siteName} — Free JSON Formatter, Base64, JWT & Developer Tools`}
-  description="Simple, fast developer tools that run right in your browser: JSON formatter & diff, Base64/URL encoder, timestamp converter, UUID/hash generator, JWT decoder, regex tester, cron builder, and LLM cost calculator."
+  title={`${siteConfig.siteName} — Free JSON, YAML, SQL, JWT & Developer Tools`}
+  description="Fast, browser-local developer tools with zero clutter: JSON/YAML/SQL formatters, URL editor, diff checker, Markdown preview, Base64, timestamps, UUID/hash, JWT verifier, regex, cron, contrast checker, and LLM cost calculator."
   jsonLd={websiteJsonLd}
 >
   <!-- Asymmetric Hero -->
@@ -343,5 +344,10 @@ const websiteJsonLd = [
         hideDropdown();
       }
     });
+
+    if (searchInput && window.location.hash === '#home-search') {
+      searchInput.focus();
+      if (typeof searchInput.select === 'function') searchInput.select();
+    }
   })();
 </script>

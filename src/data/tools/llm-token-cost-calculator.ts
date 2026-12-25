@@ -10,7 +10,7 @@ export const llmTokenCostCalculatorTool: ToolDefinition = {
   description: 'Calculate BPE token counts and compare per-request and 30-day LLM inference costs across GPT-4.1, o3, Claude Sonnet 4, Gemini 2.5, and DeepSeek with cached prompt ratios.',
   readingTimeMinutes: 8,
   tags: ['LLM', 'BPE', 'Prompt Caching', 'FinOps', 'Tokenization'],
-  lastReviewed: '2026-12-13',
+  lastReviewed: '2026-12-24',
   guideTitle: 'Byte-Pair Encoding Internals, Prompt Caching Economics, and Production Inference Cost Modeling',
   guideHtml: `
 <h2>How Subword Tokenization (BPE) Works Internally</h2>

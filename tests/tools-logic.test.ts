@@ -298,12 +298,14 @@ describe('Color Converter & WCAG Contrast Checker', () => {
 
 describe('Markdown Preview & Safe HTML Converter', () => {
   it('renders headings, code blocks, links, and escapes raw HTML and javascript: URLs', () => {
-    const html = renderMarkdown('# Title\n\n<script>alert(1)</script>\n\n[Bad](javascript:alert(1)) [Good](https://benchrix.com)');
+    const html = renderMarkdown('# Title\n\n<script>alert(1)</script>\n\n[Bad](javascript:alert(1)) [Good](https://benchrix.com) [Docs](https://example.com/my_page_name)');
     expect(html).toContain('<h1>Title</h1>');
     expect(html).not.toContain('<script>');
     expect(html).toContain('&lt;script&gt;alert(1)&lt;/script&gt;');
     expect(html).not.toContain('javascript:');
     expect(html).toContain('href="https://benchrix.com"');
+    expect(html).toContain('href="https://example.com/my_page_name"');
+    expect(html).not.toContain('<em>page</em>');
 
     const stats = getMarkdownStats('one two three four');
     expect(stats.words).toBe(4);

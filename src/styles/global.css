@@ -195,6 +195,15 @@
   font-size: 0.875rem;
 }
 
+@media (max-width: 767px) {
+  .tech-prose table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
 .tech-prose th, .tech-prose td {
   text-align: left;
   padding: 0.625rem 0.875rem;

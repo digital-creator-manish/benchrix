@@ -1,0 +1,184 @@
+<div id="sql-formatter-tool" class="space-y-4">
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <div class="flex flex-wrap items-center gap-2 text-xs text-[#475569] dark:text-[#CBD5E1]">
+      <label class="inline-flex items-center gap-1.5">
+        <span>Dialect</span>
+        <select id="sql-dialect" class="rounded border border-[#E2E8F0] bg-white px-2 py-1 text-xs text-[#0F172A] dark:border-[#2E3A47] dark:bg-[#0F1419] dark:text-[#F8FAFC]">
+          <option value="postgresql" selected>PostgreSQL</option>
+          <option value="mysql">MySQL</option>
+          <option value="sqlite">SQLite</option>
+          <option value="standard">Standard SQL</option>
+        </select>
+      </label>
+
+      <label class="inline-flex items-center gap-1.5">
+        <span>Keywords</span>
+        <select id="sql-case" class="rounded border border-[#E2E8F0] bg-white px-2 py-1 text-xs text-[#0F172A] dark:border-[#2E3A47] dark:bg-[#0F1419] dark:text-[#F8FAFC]">
+          <option value="upper" selected>UPPERCASE</option>
+          <option value="lower">lowercase</option>
+          <option value="preserve">Preserve</option>
+        </select>
+      </label>
+
+      <label class="inline-flex items-center gap-1.5">
+        <span>Indent</span>
+        <select id="sql-indent" class="rounded border border-[#E2E8F0] bg-white px-2 py-1 text-xs text-[#0F172A] dark:border-[#2E3A47] dark:bg-[#0F1419] dark:text-[#F8FAFC]">
+          <option value="  " selected>2 spaces</option>
+          <option value="    ">4 spaces</option>
+          <option value="&#9;">Tab</option>
+        </select>
+      </label>
+
+      <label class="inline-flex items-center gap-1.5">
+        <span>Commas</span>
+        <select id="sql-comma" class="rounded border border-[#E2E8F0] bg-white px-2 py-1 text-xs text-[#0F172A] dark:border-[#2E3A47] dark:bg-[#0F1419] dark:text-[#F8FAFC]">
+          <option value="trailing" selected>Trailing</option>
+          <option value="leading">Leading</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-1.5">
+      <button type="button" id="sql-minify" class="btn-secondary py-1.5">Minify</button>
+      <button type="button" id="sql-sample" class="btn-secondary py-1.5">Sample</button>
+      <span class="inline-flex items-center gap-2">
+        <button type="button" id="sql-copy" class="btn-primary py-1.5">Copy SQL</button>
+        <span id="sql-copy-status" role="status" class="font-mono text-xs text-teal-700 opacity-0 transition-opacity dark:text-teal-400"></span>
+      </span>
+      <button type="button" id="sql-clear" class="btn-ghost">Clear</button>
+    </div>
+  </div>
+
+  <div class="grid gap-4 lg:grid-cols-2">
+    <div class="space-y-1.5">
+      <label for="sql-input" class="block text-xs font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#CBD5E1]">
+        Raw SQL
+      </label>
+      <textarea
+        id="sql-input"
+        rows="16"
+        spellcheck="false"
+        placeholder="Paste SQL query here..."
+        class="tool-textarea"
+      ></textarea>
+    </div>
+
+    <div class="space-y-1.5">
+      <label for="sql-output" class="block text-xs font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#CBD5E1]">
+        Formatted SQL
+      </label>
+      <textarea
+        id="sql-output"
+        rows="16"
+        readonly
+        spellcheck="false"
+        placeholder="Formatted SQL appears here..."
+        class="tool-textarea bg-[#F8FAFC] dark:bg-[#0F1419]"
+      ></textarea>
+    </div>
+  </div>
+
+  <div id="sql-stats" class="font-mono text-xs text-[#475569] dark:text-[#CBD5E1]">0 statements · 0 keywords · 0 lines · 0 chars</div>
+</div>
+
+<script>
+  import {
+    formatSql,
+    minifySql,
+    type SqlCommaPosition,
+    type SqlDialect,
+    type SqlKeywordCase,
+  } from '../../utils/sql-formatter';
+
+  const dialectEl = document.getElementById('sql-dialect') as HTMLSelectElement;
+  const caseEl = document.getElementById('sql-case') as HTMLSelectElement;
+  const indentEl = document.getElementById('sql-indent') as HTMLSelectElement;
+  const commaEl = document.getElementById('sql-comma') as HTMLSelectElement;
+  const inputEl = document.getElementById('sql-input') as HTMLTextAreaElement;
+  const outputEl = document.getElementById('sql-output') as HTMLTextAreaElement;
+  const statsEl = document.getElementById('sql-stats') as HTMLElement;
+  const minifyBtn = document.getElementById('sql-minify') as HTMLButtonElement;
+  const copyBtn = document.getElementById('sql-copy') as HTMLButtonElement;
+  const copyStatus = document.getElementById('sql-copy-status') as HTMLElement;
+
+  const SAMPLE_SQL = `with recent_orders as (select o.id, o.customer_id, o.total_cents, o.created_at from orders o where o.status = 'paid' and o.created_at >= $1) select c.email, count(ro.id) as order_count, coalesce(sum(ro.total_cents), 0) as revenue_cents, case when sum(ro.total_cents) >= 100000 then 'vip' else 'standard' end as tier from customers c left join recent_orders ro on ro.customer_id = c.id where c.deleted_at is null group by c.email having count(ro.id) > 0 order by revenue_cents desc limit 50;`;
+
+  let minified = false;
+  let copyTimer: number | undefined;
+  let lastCopyMessage = '';
+
+  function render() {
+    const dialect = dialectEl.value as SqlDialect;
+    const res = minified
+      ? minifySql(inputEl.value, dialect)
+      : formatSql(inputEl.value, {
+          dialect,
+          keywordCase: caseEl.value as SqlKeywordCase,
+          indent: indentEl.value,
+          commaPosition: commaEl.value as SqlCommaPosition,
+        });
+
+    outputEl.value = res.output;
+    statsEl.textContent = `${res.stats.statements} statements · ${res.stats.keywords} keywords · ${res.stats.lines} lines · ${res.stats.chars} chars`;
+    minifyBtn.textContent = minified ? 'Format' : 'Minify';
+  }
+
+  function reportCopy(ok: boolean) {
+    window.clearTimeout(copyTimer);
+    let msg = ok ? 'Copied' : 'Copy failed';
+    if (msg === lastCopyMessage) msg += '\u00A0';
+    lastCopyMessage = msg;
+    copyStatus.textContent = '';
+    copyStatus.classList.remove('opacity-0');
+    requestAnimationFrame(() => {
+      copyStatus.textContent = msg;
+    });
+    copyTimer = window.setTimeout(() => {
+      copyStatus.classList.add('opacity-0');
+      copyStatus.textContent = '';
+    }, 1800);
+  }
+
+  inputEl.addEventListener('input', () => {
+    minified = false;
+    render();
+  });
+  [dialectEl, caseEl, indentEl, commaEl].forEach((el) =>
+    el.addEventListener('change', () => {
+      minified = false;
+      render();
+    }),
+  );
+
+  minifyBtn.addEventListener('click', () => {
+    minified = !minified;
+    render();
+  });
+
+  document.getElementById('sql-sample')?.addEventListener('click', () => {
+    inputEl.value = SAMPLE_SQL;
+    minified = false;
+    render();
+  });
+
+  document.getElementById('sql-clear')?.addEventListener('click', () => {
+    inputEl.value = '';
+    minified = false;
+    render();
+    inputEl.focus();
+  });
+
+  copyBtn.addEventListener('click', async () => {
+    const text = outputEl.value;
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      reportCopy(true);
+    } catch {
+      reportCopy(false);
+    }
+  });
+
+  inputEl.value = SAMPLE_SQL;
+  render();
+</script>

@@ -11,6 +11,9 @@ import { llmTokenCostCalculatorTool } from './llm-token-cost-calculator';
 import { diffCheckerTool } from './diff-checker';
 import { colorContrastCheckerTool } from './color-contrast-checker';
 import { markdownPreviewTool } from './markdown-preview';
+import { yamlJsonConverterTool } from './yaml-json-converter';
+import { urlParserEditorTool } from './url-parser-editor';
+import { sqlFormatterTool } from './sql-formatter';
 
 export type { ToolDefinition, ToolCategory, ExecutionMode } from './types';
 
@@ -27,6 +30,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   diffCheckerTool,
   colorContrastCheckerTool,
   markdownPreviewTool,
+  yamlJsonConverterTool,
+  urlParserEditorTool,
+  sqlFormatterTool,
 ];
 
 export const TOOL_CATEGORIES: ToolCategory[] = [
@@ -52,4 +58,7 @@ export const TOOL_NAV_LABELS: Record<string, string> = {
   'diff-checker': 'Diff',
   'color-contrast-checker': 'Contrast',
   'markdown-preview': 'Markdown',
+  'yaml-json-converter': 'YAML / JSON',
+  'url-parser-editor': 'URL Editor',
+  'sql-formatter': 'SQL',
 };

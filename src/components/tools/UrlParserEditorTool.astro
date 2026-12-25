@@ -1,0 +1,397 @@
+<div id="url-editor-tool" class="space-y-5">
+  <div class="space-y-1.5">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <label for="ue-raw-url" class="block text-xs font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#CBD5E1]">
+        Full URL
+      </label>
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button type="button" id="ue-sample-api" class="btn-secondary py-1">API Sample</button>
+        <button type="button" id="ue-sample-utm" class="btn-secondary py-1">UTM Sample</button>
+        <button type="button" id="ue-clear" class="btn-ghost">Clear</button>
+      </div>
+    </div>
+    <textarea
+      id="ue-raw-url"
+      rows="2"
+      spellcheck="false"
+      aria-invalid="false"
+      placeholder="https://example.com/path?foo=bar#section"
+      class="tool-textarea"
+    ></textarea>
+    <div id="ue-error" role="alert" class="hidden rounded-md border border-red-200 bg-red-50 px-3 py-2 font-mono text-xs text-[#B91C1C] dark:border-red-500/40 dark:bg-red-950/40 dark:text-red-300"></div>
+  </div>
+
+  <div id="ue-warnings" class="hidden space-y-1 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-[#92400E] dark:border-amber-500/40 dark:bg-amber-950/35 dark:text-amber-200"></div>
+
+  <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="space-y-1">
+      <label for="ue-protocol" class="block text-[11px] font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#CBD5E1]">Protocol</label>
+      <input id="ue-protocol" type="text" spellcheck="false" class="w-full rounded-md border border-[#E2E8F0] bg-white px-2.5 py-1.5 font-mono text-xs text-[#0F172A] dark:border-[#2E3A47] dark:bg-[#0F1419] dark:text-[#F8FAFC]" />
+    </div>
+    <div class="space-y-1 sm:col-span-2">
+      <label for="ue-hostname" class="block text-[11px] font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#CBD5E1]">Hostname</label>
+      <input id="ue-hostname" type="text" spellcheck="false" class="w-full rounded-md border border-[#E2E8F0] bg-white px-2.5 py-1.5 font-mono text-xs text-[#0F172A] dark:border-[#2E3A47] dark:bg-[#0F1419] dark:text-[#F8FAFC]" />
+    </div>
+    <div class="space-y-1">
+      <label for="ue-port" class="block text-[11px] font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#CBD5E1]">Port</label>
+      <input id="ue-port" type="text" inputmode="numeric" placeholder="default" class="w-full rounded-md border border-[#E2E8F0] bg-white px-2.5 py-1.5 font-mono text-xs text-[#0F172A] dark:border-[#2E3A47] dark:bg-[#0F1419] dark:text-[#F8FAFC]" />
+    </div>
+    <div class="space-y-1 sm:col-span-2">
+      <label for="ue-pathname" class="block text-[11px] font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#CBD5E1]">Path</label>
+      <input id="ue-pathname" type="text" spellcheck="false" class="w-full rounded-md border border-[#E2E8F0] bg-white px-2.5 py-1.5 font-mono text-xs text-[#0F172A] dark:border-[#2E3A47] dark:bg-[#0F1419] dark:text-[#F8FAFC]" />
+    </div>
+    <div class="space-y-1">
+      <label for="ue-hash" class="block text-[11px] font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#CBD5E1]">Hash / Fragment</label>
+      <input id="ue-hash" type="text" spellcheck="false" placeholder="#section" class="w-full rounded-md border border-[#E2E8F0] bg-white px-2.5 py-1.5 font-mono text-xs text-[#0F172A] dark:border-[#2E3A47] dark:bg-[#0F1419] dark:text-[#F8FAFC]" />
+    </div>
+    <div class="space-y-1">
+      <label for="ue-encode-mode" class="block text-[11px] font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#CBD5E1]">Space Encoding</label>
+      <select id="ue-encode-mode" class="w-full rounded-md border border-[#E2E8F0] bg-white px-2.5 py-1.5 font-mono text-xs text-[#0F172A] dark:border-[#2E3A47] dark:bg-[#0F1419] dark:text-[#F8FAFC]">
+        <option value="standard" selected>URLSearchParams (+)</option>
+        <option value="rfc3986">RFC 3986 (%20)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="space-y-2">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h3 id="ue-params-heading" class="text-xs font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#CBD5E1]">
+        Query Parameters
+      </h3>
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button type="button" id="ue-add-param" class="btn-secondary py-1">Add Parameter</button>
+        <button type="button" id="ue-sort-params" class="btn-ghost">Sort A-Z</button>
+        <button type="button" id="ue-strip-tracking" class="btn-ghost">Strip Tracking</button>
+      </div>
+    </div>
+
+    <div tabindex="0" role="region" aria-labelledby="ue-params-heading" class="overflow-x-auto rounded-md border border-[#E2E8F0] bg-white dark:border-[#2E3A47] dark:bg-[#0F1419]">
+      <table class="w-full min-w-[520px] border-collapse text-left text-xs">
+        <thead class="border-b border-[#E2E8F0] bg-[#F8FAFC] font-mono text-[11px] uppercase tracking-[0.05em] text-[#475569] dark:border-[#2E3A47] dark:bg-[#161D24] dark:text-[#CBD5E1]">
+          <tr>
+            <th scope="col" class="w-2/5 px-3 py-2 font-semibold">Key</th>
+            <th scope="col" class="w-2/5 px-3 py-2 font-semibold">Value (decoded)</th>
+            <th scope="col" class="px-3 py-2 text-right font-semibold">Action</th>
+          </tr>
+        </thead>
+        <tbody id="ue-params-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="space-y-1.5 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] p-3 dark:border-[#2E3A47] dark:bg-[#0F1419]">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <span class="text-xs font-semibold uppercase tracking-[0.06em] text-[#475569] dark:text-[#CBD5E1]">Rebuilt URL</span>
+      <span class="inline-flex items-center gap-2">
+        <span id="ue-copy-status" role="status" class="font-mono text-xs text-teal-700 opacity-0 transition-opacity dark:text-teal-400"></span>
+        <button type="button" id="ue-copy" class="btn-primary py-1">Copy URL</button>
+      </span>
+    </div>
+    <output id="ue-output" class="block break-all font-mono text-xs text-[#0F172A] dark:text-[#F8FAFC]"></output>
+    <div id="ue-meta" class="font-mono text-[11px] text-[#475569] dark:text-[#CBD5E1]"></div>
+  </div>
+</div>
+
+<script>
+  import {
+    buildUrlFromState,
+    createParamId,
+    parseEditableUrl,
+    sortQueryParams,
+    stripTrackingParams,
+    type QueryEncodeMode,
+    type UrlQueryParam,
+  } from '../../utils/url-editor';
+
+  const rawUrlEl = document.getElementById('ue-raw-url') as HTMLTextAreaElement;
+  const errorEl = document.getElementById('ue-error') as HTMLElement;
+  const warningsEl = document.getElementById('ue-warnings') as HTMLElement;
+  const protocolEl = document.getElementById('ue-protocol') as HTMLInputElement;
+  const hostnameEl = document.getElementById('ue-hostname') as HTMLInputElement;
+  const portEl = document.getElementById('ue-port') as HTMLInputElement;
+  const pathnameEl = document.getElementById('ue-pathname') as HTMLInputElement;
+  const hashEl = document.getElementById('ue-hash') as HTMLInputElement;
+  const encodeModeEl = document.getElementById('ue-encode-mode') as HTMLSelectElement;
+  const paramsBody = document.getElementById('ue-params-body') as HTMLTableSectionElement;
+  const outputEl = document.getElementById('ue-output') as HTMLOutputElement;
+  const metaEl = document.getElementById('ue-meta') as HTMLElement;
+  const copyBtn = document.getElementById('ue-copy') as HTMLButtonElement;
+  const copyStatus = document.getElementById('ue-copy-status') as HTMLElement;
+
+  const SAMPLE_API =
+    'https://api.example.com:8443/v2/orders?status=open&tag=priority&tag=eu&q=blue%20widgets&limit=25#results';
+  const SAMPLE_UTM =
+    'https://benchrix.com/tools/json-formatter?utm_source=newsletter&utm_medium=email&utm_campaign=launch&ref=docs&tab=diff#compare';
+
+  let params: UrlQueryParam[] = [];
+  let username = '';
+  let password = '';
+  let copyTimer: number | undefined;
+  let lastCopyMessage = '';
+
+  function showError(msg: string | null) {
+    if (!msg) {
+      errorEl.textContent = '';
+      errorEl.classList.add('hidden');
+      rawUrlEl.setAttribute('aria-invalid', 'false');
+      rawUrlEl.removeAttribute('aria-describedby');
+      return;
+    }
+    errorEl.textContent = msg;
+    errorEl.classList.remove('hidden');
+    rawUrlEl.setAttribute('aria-invalid', 'true');
+    rawUrlEl.setAttribute('aria-describedby', 'ue-error');
+  }
+
+  function renderWarnings(warnings: string[]) {
+    warningsEl.textContent = '';
+    if (warnings.length === 0) {
+      warningsEl.classList.add('hidden');
+      return;
+    }
+    warningsEl.classList.remove('hidden');
+    for (const w of warnings) {
+      const p = document.createElement('p');
+      p.textContent = w;
+      warningsEl.appendChild(p);
+    }
+  }
+
+  function renderParamsTable() {
+    paramsBody.textContent = '';
+    if (params.length === 0) {
+      const row = document.createElement('tr');
+      const cell = document.createElement('td');
+      cell.colSpan = 3;
+      cell.className = 'px-3 py-3 text-center text-[#475569] dark:text-[#CBD5E1]';
+      cell.textContent = 'No query parameters. Click "Add Parameter" to append one.';
+      row.appendChild(cell);
+      paramsBody.appendChild(row);
+      return;
+    }
+
+    params.forEach((param, idx) => {
+      const row = document.createElement('tr');
+      row.className = 'border-t border-[#E2E8F0] dark:border-[#2E3A47]';
+
+      const keyCell = document.createElement('td');
+      keyCell.className = 'px-3 py-1.5';
+      const keyInput = document.createElement('input');
+      keyInput.type = 'text';
+      keyInput.value = param.key;
+      keyInput.placeholder = 'key';
+      keyInput.setAttribute('aria-label', `Query parameter ${idx + 1} key`);
+      keyInput.className =
+        'w-full rounded border border-[#E2E8F0] bg-white px-2 py-1 font-mono text-xs text-[#0F172A] dark:border-[#2E3A47] dark:bg-[#161D24] dark:text-[#F8FAFC]';
+      keyInput.addEventListener('input', () => {
+        param.key = keyInput.value;
+        rebuildFromParts();
+      });
+      keyCell.appendChild(keyInput);
+
+      const valCell = document.createElement('td');
+      valCell.className = 'px-3 py-1.5';
+      const valInput = document.createElement('input');
+      valInput.type = 'text';
+      valInput.value = param.value;
+      valInput.placeholder = 'value';
+      valInput.setAttribute('aria-label', `Query parameter ${idx + 1} value`);
+      valInput.className =
+        'w-full rounded border border-[#E2E8F0] bg-white px-2 py-1 font-mono text-xs text-[#0F172A] dark:border-[#2E3A47] dark:bg-[#161D24] dark:text-[#F8FAFC]';
+      valInput.addEventListener('input', () => {
+        param.value = valInput.value;
+        rebuildFromParts();
+      });
+      valCell.appendChild(valInput);
+
+      const actionCell = document.createElement('td');
+      actionCell.className = 'px-3 py-1.5 text-right whitespace-nowrap';
+      const rmBtn = document.createElement('button');
+      rmBtn.type = 'button';
+      rmBtn.textContent = 'Remove';
+      rmBtn.setAttribute('aria-label', `Remove parameter ${param.key || idx + 1}`);
+      rmBtn.className = 'btn-ghost px-2 py-1 text-xs text-[#B91C1C] hover:text-red-700 dark:text-red-300';
+      rmBtn.addEventListener('click', () => {
+        params = params.filter((p) => p.id !== param.id);
+        renderParamsTable();
+        rebuildFromParts();
+      });
+      actionCell.appendChild(rmBtn);
+
+      row.append(keyCell, valCell, actionCell);
+      paramsBody.appendChild(row);
+    });
+  }
+
+  function rebuildFromParts() {
+    const built = buildUrlFromState({
+      protocol: protocolEl.value,
+      username,
+      password,
+      hostname: hostnameEl.value,
+      port: portEl.value,
+      pathname: pathnameEl.value,
+      hash: hashEl.value,
+      params,
+      encodeMode: encodeModeEl.value as QueryEncodeMode,
+    });
+
+    if (!built.valid) {
+      outputEl.textContent = '';
+      metaEl.textContent = '';
+      renderWarnings([]);
+      showError(built.error ?? 'Unable to rebuild URL.');
+      return;
+    }
+
+    showError(null);
+    rawUrlEl.value = built.href;
+    outputEl.textContent = built.href;
+    metaEl.textContent = `${built.origin} · ${params.length} param${params.length === 1 ? '' : 's'} · ${built.href.length} chars`;
+    renderWarnings(built.warnings);
+  }
+
+  function loadRawUrl(raw: string) {
+    const parsed = parseEditableUrl(raw);
+    if (!parsed.valid) {
+      outputEl.textContent = '';
+      metaEl.textContent = '';
+      renderWarnings([]);
+      showError(parsed.error ?? 'Invalid URL.');
+      return;
+    }
+
+    showError(null);
+    username = parsed.username;
+    password = parsed.password;
+    protocolEl.value = parsed.protocol;
+    hostnameEl.value = parsed.hostname;
+    portEl.value = parsed.port;
+    pathnameEl.value = parsed.pathname;
+    hashEl.value = parsed.hash;
+    params = parsed.params;
+
+    renderParamsTable();
+    rebuildFromParts();
+  }
+
+  function reportCopy(ok: boolean) {
+    window.clearTimeout(copyTimer);
+    let msg = ok ? 'Copied' : 'Copy failed';
+    if (msg === lastCopyMessage) msg += '\u00A0';
+    lastCopyMessage = msg;
+    copyStatus.textContent = '';
+    copyStatus.classList.remove('opacity-0');
+    requestAnimationFrame(() => {
+      copyStatus.textContent = msg;
+    });
+    copyTimer = window.setTimeout(() => {
+      copyStatus.classList.add('opacity-0');
+      copyStatus.textContent = '';
+    }, 1800);
+  }
+
+  rawUrlEl.addEventListener('input', () => {
+    const val = rawUrlEl.value;
+    if (!val.trim()) {
+      params = [];
+      username = '';
+      password = '';
+      protocolEl.value = 'https:';
+      hostnameEl.value = '';
+      portEl.value = '';
+      pathnameEl.value = '/';
+      hashEl.value = '';
+      outputEl.textContent = '';
+      metaEl.textContent = '';
+      renderWarnings([]);
+      renderParamsTable();
+      showError(null);
+      return;
+    }
+    const parsed = parseEditableUrl(val);
+    if (!parsed.valid) {
+      showError(parsed.error ?? 'Invalid URL.');
+      return;
+    }
+    username = parsed.username;
+    password = parsed.password;
+    protocolEl.value = parsed.protocol;
+    hostnameEl.value = parsed.hostname;
+    portEl.value = parsed.port;
+    pathnameEl.value = parsed.pathname;
+    hashEl.value = parsed.hash;
+    params = parsed.params;
+    renderParamsTable();
+    showError(null);
+    outputEl.textContent = parsed.href;
+    metaEl.textContent = `${parsed.origin} · ${params.length} param${params.length === 1 ? '' : 's'} · ${parsed.href.length} chars`;
+    renderWarnings(parsed.warnings);
+  });
+
+  [protocolEl, hostnameEl, portEl, pathnameEl, hashEl, encodeModeEl].forEach((el) => {
+    el.addEventListener('input', rebuildFromParts);
+    el.addEventListener('change', rebuildFromParts);
+  });
+
+  document.getElementById('ue-add-param')?.addEventListener('click', () => {
+    params.push({ id: createParamId(), key: '', value: '' });
+    renderParamsTable();
+    const lastKey = paramsBody.querySelector('tr:last-child input') as HTMLInputElement | null;
+    lastKey?.focus();
+  });
+
+  document.getElementById('ue-sort-params')?.addEventListener('click', () => {
+    params = sortQueryParams(params);
+    renderParamsTable();
+    rebuildFromParts();
+  });
+
+  document.getElementById('ue-strip-tracking')?.addEventListener('click', () => {
+    params = stripTrackingParams(params);
+    renderParamsTable();
+    rebuildFromParts();
+  });
+
+  document.getElementById('ue-sample-api')?.addEventListener('click', () => {
+    rawUrlEl.value = SAMPLE_API;
+    loadRawUrl(SAMPLE_API);
+  });
+
+  document.getElementById('ue-sample-utm')?.addEventListener('click', () => {
+    rawUrlEl.value = SAMPLE_UTM;
+    loadRawUrl(SAMPLE_UTM);
+  });
+
+  document.getElementById('ue-clear')?.addEventListener('click', () => {
+    rawUrlEl.value = '';
+    params = [];
+    username = '';
+    password = '';
+    protocolEl.value = 'https:';
+    hostnameEl.value = '';
+    portEl.value = '';
+    pathnameEl.value = '/';
+    hashEl.value = '';
+    outputEl.textContent = '';
+    metaEl.textContent = '';
+    renderWarnings([]);
+    renderParamsTable();
+    showError(null);
+    rawUrlEl.focus();
+  });
+
+  copyBtn.addEventListener('click', async () => {
+    const text = outputEl.textContent ?? '';
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      reportCopy(true);
+    } catch {
+      reportCopy(false);
+    }
+  });
+
+  rawUrlEl.value = SAMPLE_API;
+  loadRawUrl(SAMPLE_API);
+</script>

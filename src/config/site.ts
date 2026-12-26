@@ -2,6 +2,7 @@ export interface AuthorProfile {
   name: string;
   role: string;
   bio: string;
+  linkedinUrl?: string;
 }
 
 export interface SiteConfig {
@@ -43,6 +44,7 @@ export const siteConfig: SiteConfig = {
     name: 'Manish Sharma',
     role: 'Creator & Maintainer',
     bio: 'Independent developer building fast, practical browser tools without ads clutter or sign-ups.',
+    linkedinUrl: 'https://www.linkedin.com/in/manish-sharma-78484981/',
   },
   lastReviewed: '2026-12-13',
 };

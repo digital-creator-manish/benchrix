@@ -28,7 +28,7 @@
   </div>
 
   <div id="bu-transform-panel" class="space-y-4">
-    <div id="bu-error" class="hidden rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-800 dark:border-rose-900 dark:bg-rose-950/60 dark:text-rose-300" role="alert"></div>
+    <div id="bu-error" class="hidden rounded-md border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-[#B91C1C] dark:border-red-500/40 dark:bg-red-950/40 dark:text-red-300" role="alert"></div>
 
     <div class="grid gap-4 lg:grid-cols-2">
       <div class="space-y-1.5">
@@ -49,9 +49,12 @@
           <label for="bu-output" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-[#CBD5E1]">
             Result
           </label>
-          <button type="button" id="bu-copy" class="btn-ghost py-1 text-xs">Copy</button>
+          <div class="inline-flex items-center gap-2">
+            <span id="bu-copy-status" role="status" class="font-mono text-xs text-teal-700 opacity-0 transition-opacity dark:text-teal-400"></span>
+            <button type="button" id="bu-copy" class="btn-ghost py-1 text-xs">Copy</button>
+          </div>
         </div>
-        <textarea id="bu-output" rows="8" readonly spellcheck="false" placeholder="Output appears here..." class="tool-textarea bg-slate-50 dark:bg-[#0F1419]"></textarea>
+        <textarea id="bu-output" rows="8" readonly spellcheck="false" placeholder="Output appears here..." class="tool-textarea bg-[#F8FAFC] dark:bg-[#0F1419]"></textarea>
       </div>
     </div>
   </div>
@@ -74,6 +77,7 @@
 </div>
 
 <script>
+  import { copyTextWithStatus } from '../../utils/clipboard';
   import { encodeBase64, decodeBase64, encodeUrl, decodeUrl, parseUrlParams } from '../../utils/base64-url';
 
   let mode: 'base64' | 'url' | 'query' = 'base64';
@@ -88,6 +92,7 @@
   const outputEl = document.getElementById('bu-output') as HTMLTextAreaElement;
   const errorEl = document.getElementById('bu-error')!;
   const copyBtn = document.getElementById('bu-copy') as HTMLButtonElement;
+  const copyStatus = document.getElementById('bu-copy-status')!;
   const queryInputEl = document.getElementById('bu-query-input') as HTMLInputElement;
   const queryOutputEl = document.getElementById('bu-query-output')!;
 
@@ -132,7 +137,7 @@
     const parsed = parseUrlParams(queryInputEl.value);
     if (!parsed.valid) {
       const err = document.createElement('div');
-      err.className = 'rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-800 dark:border-rose-900 dark:bg-rose-950/60 dark:text-rose-300';
+      err.className = 'rounded-md border border-red-200 bg-red-50 px-3 py-2 text-xs text-[#B91C1C] dark:border-red-500/40 dark:bg-red-950/40 dark:text-red-300';
       err.textContent = parsed.error ?? 'Invalid URL';
       queryOutputEl.appendChild(err);
       return;
@@ -140,7 +145,7 @@
 
     if (parsed.origin || parsed.pathname || parsed.hash) {
       const meta = document.createElement('div');
-      meta.className = 'flex flex-wrap gap-3 rounded-lg bg-slate-50 px-3 py-2 font-mono text-xs text-slate-700 dark:bg-[#1E2832] dark:text-[#E2E8F0]';
+      meta.className = 'flex flex-wrap gap-3 rounded-lg bg-[#F8FAFC] px-3 py-2 font-mono text-xs text-slate-700 dark:bg-[#1E2832] dark:text-[#E2E8F0]';
       if (parsed.origin) meta.appendChild(Object.assign(document.createElement('span'), { textContent: `origin: ${parsed.origin}` }));
       if (parsed.pathname) meta.appendChild(Object.assign(document.createElement('span'), { textContent: `path: ${parsed.pathname}` }));
       if (parsed.hash) meta.appendChild(Object.assign(document.createElement('span'), { textContent: `hash: ${parsed.hash}` }));
@@ -149,25 +154,25 @@
 
     if (parsed.params.length === 0) {
       const empty = document.createElement('div');
-      empty.className = 'rounded-lg border border-dashed border-slate-300 p-4 text-center text-xs text-slate-500 dark:border-[#3B4A5A]';
+      empty.className = 'rounded-lg border border-dashed border-[#E2E8F0] p-4 text-center text-xs text-slate-500 dark:border-[#3B4A5A]';
       empty.textContent = 'No query parameters found.';
       queryOutputEl.appendChild(empty);
       return;
     }
 
     const wrap = document.createElement('div');
-    wrap.className = 'overflow-hidden rounded-lg border border-slate-200 dark:border-[#2E3A47]';
+    wrap.className = 'overflow-hidden rounded-lg border border-[#E2E8F0] dark:border-[#2E3A47]';
     const table = document.createElement('table');
     table.className = 'w-full text-left text-xs';
     const thead = document.createElement('thead');
-    thead.className = 'bg-slate-50 text-slate-500 dark:bg-[#1E2832] dark:text-[#CBD5E1]';
+    thead.className = 'bg-[#F8FAFC] text-slate-500 dark:bg-[#1E2832] dark:text-[#CBD5E1]';
     thead.innerHTML = '<tr><th class="px-3 py-2 font-semibold">Key</th><th class="px-3 py-2 font-semibold">Decoded Value</th></tr>';
     const tbody = document.createElement('tbody');
-    tbody.className = 'divide-y divide-slate-200 font-mono dark:divide-[#2E3A47]';
+    tbody.className = 'divide-y divide-[#E2E8F0] font-mono dark:divide-[#2E3A47]';
     for (const p of parsed.params) {
       const tr = document.createElement('tr');
       const tdK = document.createElement('td');
-      tdK.className = 'px-3 py-2 font-semibold text-slate-900 dark:text-[#F8FAFC]';
+      tdK.className = 'px-3 py-2 font-semibold text-[#0F172A] dark:text-[#F8FAFC]';
       tdK.textContent = p.key;
       const tdV = document.createElement('td');
       tdV.className = 'break-all px-3 py-2 text-slate-700 dark:text-[#E2E8F0]';
@@ -187,8 +192,8 @@
         const selected = t === tab;
         t.setAttribute('aria-selected', String(selected));
         t.className = selected
-          ? 'bu-tab rounded-md bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 shadow-xs dark:bg-[#0F1419] dark:text-white'
-          : 'bu-tab rounded-md px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 dark:text-[#CBD5E1] dark:hover:text-white';
+          ? 'bu-tab rounded-md bg-white px-3 py-1.5 text-xs font-semibold text-[#0F172A] shadow-xs dark:bg-[#0F1419] dark:text-[#F8FAFC]'
+          : 'bu-tab rounded-md px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-[#0F172A] dark:text-[#CBD5E1] dark:hover:text-[#F8FAFC]';
       });
       b64Opts.classList.toggle('hidden', mode !== 'base64');
       urlOpts.classList.toggle('hidden', mode !== 'url');
@@ -214,14 +219,8 @@
   });
   copyBtn.addEventListener('click', async () => {
     if (!outputEl.value) return;
-    try {
-      await navigator.clipboard.writeText(outputEl.value);
-      const prev = copyBtn.textContent;
-      copyBtn.textContent = 'Copied';
-      setTimeout(() => { copyBtn.textContent = prev; }, 1400);
-    } catch {
-      outputEl.select();
-    }
+    const ok = await copyTextWithStatus(outputEl.value, copyStatus);
+    if (!ok) outputEl.select();
   });
   queryInputEl.addEventListener('input', renderQuery);
 

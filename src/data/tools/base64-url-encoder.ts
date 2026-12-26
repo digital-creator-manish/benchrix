@@ -12,6 +12,8 @@ export const base64UrlEncoderTool: ToolDefinition = {
   tags: ['base64', 'url-encode', 'utf8', 'query-string'],
   lastReviewed: '2026-12-19',
   guideTitle: 'UTF-8 Base64, Base64URL, and Percent-Encoding Reference',
+  guideSeoTitle: 'Base64, Base64URL & URL Encoding Guide',
+  guideDescription: 'Learn how UTF-8 Base64 differs from Base64URL, when to use encodeURIComponent vs encodeURI, and how to avoid double-encoding bugs.',
   guideHtml: `
 <h2>How Base64 Encoding Works Under the Hood</h2>
 <p>Base64 converts arbitrary binary data into a safe subset of 64 printable ASCII characters: uppercase letters (<code>A-Z</code>), lowercase letters (<code>a-z</code>), digits (<code>0-9</code>), plus (<code>+</code>), and slash (<code>/</code>), with <code>=</code> used for trailing padding. It groups input bytes into 24-bit chunks (three bytes) and maps each chunk onto four 6-bit characters. Because every 3 bytes become 4 characters, Base64 increases payload size by roughly 33 percent.</p>

@@ -12,16 +12,16 @@ const { faqs } = Astro.props;
 ---
 
 <section aria-labelledby="faq-heading" class="mt-12">
-  <h2 id="faq-heading" class="text-xl font-bold tracking-tight text-slate-950 dark:text-white">
-    Frequently Asked Technical Questions
+  <h2 id="faq-heading" class="text-xl font-bold tracking-[-0.025em] text-[#0F172A] dark:text-[#F8FAFC]">
+    Frequently Asked Questions
   </h2>
   <div class="mt-4 space-y-3">
     {faqs.map((faq) => (
-      <details class="group rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/60">
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-slate-950 dark:text-white">
+      <details class="surface-card group rounded-lg">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg px-5 py-4 text-sm font-semibold text-[#0F172A] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-700 dark:text-[#F8FAFC] dark:focus-visible:ring-teal-400">
           <span>{faq.question}</span>
           <svg
-            class="h-4 w-4 shrink-0 text-slate-500 transition-transform group-open:rotate-180 dark:text-slate-400"
+            class="h-4 w-4 shrink-0 text-[#475569] transition-transform group-open:rotate-180 dark:text-[#CBD5E1]"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -31,7 +31,7 @@ const { faqs } = Astro.props;
             <path d="M6 9l6 6 6-6" />
           </svg>
         </summary>
-        <div class="border-t border-slate-200 px-5 py-4 text-sm leading-relaxed text-slate-700 dark:border-slate-800 dark:text-slate-300">
+        <div class="border-t border-[#E2E8F0] px-5 py-4 text-sm leading-relaxed text-[#475569] dark:border-[#2E3A47] dark:text-[#CBD5E1]">
           {faq.answer}
         </div>
       </details>

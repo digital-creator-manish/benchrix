@@ -6,11 +6,14 @@ import { COMMON_TIMEZONES } from '../../utils/timestamp';
   <div class="stat-accent flex flex-wrap items-center justify-between gap-3 rounded-md border px-4 py-3">
     <div>
       <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-[#CBD5E1]">Current Unix Time</div>
-      <div id="ts-live-now" class="mt-0.5 font-mono text-xl font-bold text-slate-950 tabular-nums dark:text-white">--</div>
+      <div id="ts-live-now" class="mt-0.5 font-mono text-xl font-bold text-[#0F172A] tabular-nums dark:text-[#F8FAFC]">--</div>
     </div>
-    <div class="flex flex-wrap gap-2">
+    <div class="flex flex-wrap items-center gap-2">
       <button type="button" id="ts-use-now" class="btn-secondary">Use Now</button>
-      <button type="button" id="ts-copy-now" class="btn-ghost">Copy Seconds</button>
+      <span class="inline-flex items-center">
+        <button type="button" id="ts-copy-now" class="btn-ghost">Copy Seconds</button>
+        <span id="ts-copy-now-status" role="status" class="ml-1 font-mono text-xs text-teal-700 opacity-0 transition-opacity dark:text-teal-400"></span>
+      </span>
     </div>
   </div>
 
@@ -40,42 +43,51 @@ import { COMMON_TIMEZONES } from '../../utils/timestamp';
     </div>
   </div>
 
-  <div id="ts-error" class="hidden rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-800 dark:border-rose-900 dark:bg-rose-950/60 dark:text-rose-300" role="alert"></div>
+  <div id="ts-error" class="hidden rounded-md border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-[#B91C1C] dark:border-red-500/40 dark:bg-red-950/40 dark:text-red-300" role="alert"></div>
 
   <div id="ts-results" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-    <div class="rounded-lg border border-slate-200 p-3.5 dark:border-[#2E3A47]">
+    <div class="rounded-lg border border-[#E2E8F0] p-3.5 dark:border-[#2E3A47]">
       <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-[#CBD5E1]">Unix (seconds)</div>
       <div class="mt-1 flex items-center justify-between gap-2">
-        <code id="ts-out-sec" class="font-mono text-sm font-semibold text-slate-950 tabular-nums dark:text-white">--</code>
-        <button type="button" data-copy-target="ts-out-sec" class="btn-ghost px-2 py-0.5 text-[11px]">Copy</button>
+        <code id="ts-out-sec" class="font-mono text-sm font-semibold text-[#0F172A] tabular-nums dark:text-[#F8FAFC]">--</code>
+        <span class="inline-flex items-center gap-1">
+          <span id="ts-sec-status" role="status" class="font-mono text-[11px] text-teal-700 opacity-0 transition-opacity dark:text-teal-400"></span>
+          <button type="button" data-copy-target="ts-out-sec" data-copy-status="ts-sec-status" class="btn-ghost px-2 py-0.5 text-[11px]">Copy</button>
+        </span>
       </div>
     </div>
 
-    <div class="rounded-lg border border-slate-200 p-3.5 dark:border-[#2E3A47]">
+    <div class="rounded-lg border border-[#E2E8F0] p-3.5 dark:border-[#2E3A47]">
       <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-[#CBD5E1]">Unix (milliseconds)</div>
       <div class="mt-1 flex items-center justify-between gap-2">
-        <code id="ts-out-ms" class="font-mono text-sm font-semibold text-slate-950 tabular-nums dark:text-white">--</code>
-        <button type="button" data-copy-target="ts-out-ms" class="btn-ghost px-2 py-0.5 text-[11px]">Copy</button>
+        <code id="ts-out-ms" class="font-mono text-sm font-semibold text-[#0F172A] tabular-nums dark:text-[#F8FAFC]">--</code>
+        <span class="inline-flex items-center gap-1">
+          <span id="ts-ms-status" role="status" class="font-mono text-[11px] text-teal-700 opacity-0 transition-opacity dark:text-teal-400"></span>
+          <button type="button" data-copy-target="ts-out-ms" data-copy-status="ts-ms-status" class="btn-ghost px-2 py-0.5 text-[11px]">Copy</button>
+        </span>
       </div>
     </div>
 
-    <div class="rounded-lg border border-slate-200 p-3.5 dark:border-[#2E3A47]">
+    <div class="rounded-lg border border-[#E2E8F0] p-3.5 dark:border-[#2E3A47]">
       <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-[#CBD5E1]">Relative</div>
       <div id="ts-out-rel" class="mt-1 font-mono text-sm font-semibold text-teal-700 dark:text-teal-400">--</div>
     </div>
 
-    <div class="rounded-lg border border-slate-200 p-3.5 sm:col-span-2 lg:col-span-3 dark:border-[#2E3A47]">
+    <div class="rounded-lg border border-[#E2E8F0] p-3.5 sm:col-span-2 lg:col-span-3 dark:border-[#2E3A47]">
       <div class="grid gap-3 sm:grid-cols-2">
         <div>
           <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-[#CBD5E1]">ISO 8601 (UTC)</div>
           <div class="mt-1 flex items-center justify-between gap-2">
-            <code id="ts-out-iso" class="break-all font-mono text-sm text-slate-900 dark:text-[#F8FAFC]">--</code>
-            <button type="button" data-copy-target="ts-out-iso" class="btn-ghost px-2 py-0.5 text-[11px]">Copy</button>
+            <code id="ts-out-iso" class="break-all font-mono text-sm text-[#0F172A] dark:text-[#F8FAFC]">--</code>
+            <span class="inline-flex shrink-0 items-center gap-1">
+              <span id="ts-iso-status" role="status" class="font-mono text-[11px] text-teal-700 opacity-0 transition-opacity dark:text-teal-400"></span>
+              <button type="button" data-copy-target="ts-out-iso" data-copy-status="ts-iso-status" class="btn-ghost px-2 py-0.5 text-[11px]">Copy</button>
+            </span>
           </div>
         </div>
         <div>
           <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-[#CBD5E1]">Selected Timezone</div>
-          <code id="ts-out-local" class="mt-1 block break-all font-mono text-sm text-slate-900 dark:text-[#F8FAFC]">--</code>
+          <code id="ts-out-local" class="mt-1 block break-all font-mono text-sm text-[#0F172A] dark:text-[#F8FAFC]">--</code>
         </div>
       </div>
     </div>
@@ -83,6 +95,7 @@ import { COMMON_TIMEZONES } from '../../utils/timestamp';
 </div>
 
 <script>
+  import { copyTextWithStatus } from '../../utils/clipboard';
   import { convertTimestampInput } from '../../utils/timestamp';
 
   const liveNowEl = document.getElementById('ts-live-now')!;
@@ -94,6 +107,7 @@ import { COMMON_TIMEZONES } from '../../utils/timestamp';
   const outRel = document.getElementById('ts-out-rel')!;
   const outIso = document.getElementById('ts-out-iso')!;
   const outLocal = document.getElementById('ts-out-local')!;
+  const copyNowStatus = document.getElementById('ts-copy-now-status')!;
 
   // Default timezone to browser timezone if it's in the list
   try {
@@ -136,31 +150,18 @@ import { COMMON_TIMEZONES } from '../../utils/timestamp';
     render();
   });
 
-  document.getElementById('ts-copy-now')?.addEventListener('click', async (e) => {
-    const btn = e.currentTarget as HTMLButtonElement;
-    try {
-      await navigator.clipboard.writeText(String(Math.floor(Date.now() / 1000)));
-      const prev = btn.textContent;
-      btn.textContent = 'Copied';
-      setTimeout(() => { btn.textContent = prev; }, 1200);
-    } catch {
-      // Ignore clipboard failures
-    }
+  document.getElementById('ts-copy-now')?.addEventListener('click', async () => {
+    await copyTextWithStatus(String(Math.floor(Date.now() / 1000)), copyNowStatus);
   });
 
   document.querySelectorAll<HTMLButtonElement>('[data-copy-target]').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const targetId = btn.getAttribute('data-copy-target');
+      const statusId = btn.getAttribute('data-copy-status');
       const el = targetId ? document.getElementById(targetId) : null;
-      if (!el || !el.textContent || el.textContent === '--') return;
-      try {
-        await navigator.clipboard.writeText(el.textContent);
-        const prev = btn.textContent;
-        btn.textContent = 'Copied';
-        setTimeout(() => { btn.textContent = prev; }, 1200);
-      } catch {
-        // Ignore clipboard failures
-      }
+      const statusEl = statusId ? document.getElementById(statusId) : null;
+      if (!el || !statusEl || !el.textContent || el.textContent === '--') return;
+      await copyTextWithStatus(el.textContent, statusEl);
     });
   });
 

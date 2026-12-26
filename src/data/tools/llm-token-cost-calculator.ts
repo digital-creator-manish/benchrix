@@ -7,11 +7,13 @@ export const llmTokenCostCalculatorTool: ToolDefinition = {
   category: 'AI & LLM',
   executionMode: 'Hybrid Edge API',
   tagline: 'Estimate token counts and compare monthly AI API costs across popular models.',
-  description: 'Calculate BPE token counts and compare per-request and 30-day LLM inference costs across GPT-4.1, o3, Claude Sonnet 4, Gemini 2.5, and DeepSeek with cached prompt ratios.',
+  description: 'Estimate BPE token counts and compare per-request and 30-day LLM API costs with prompt caching across major model providers.',
   readingTimeMinutes: 8,
   tags: ['LLM', 'BPE', 'Prompt Caching', 'FinOps', 'Tokenization'],
   lastReviewed: '2026-12-24',
   guideTitle: 'Byte-Pair Encoding Internals, Prompt Caching Economics, and Production Inference Cost Modeling',
+  guideSeoTitle: 'LLM Tokens, Caching & Cost Modeling Guide',
+  guideDescription: 'Model real LLM inference spend with BPE tokenization, prompt caching discounts, multi-turn growth, and output-token multipliers.',
   guideHtml: `
 <h2>How Subword Tokenization (BPE) Works Internally</h2>
 <p>Large language models do not consume raw UTF-8 strings or whitespace-delimited English words. Instead, the tokenizer converts input text into integer token IDs from a fixed vocabulary (for example, 100,277 tokens in <code>cl100k_base</code> or 200,000 tokens in <code>o200k_base</code>) using Byte-Pair Encoding (BPE) or Byte-level BPE. Byte-level BPE begins by encoding the input string as UTF-8 bytes so that every possible Unicode code point can be represented without an out-of-vocabulary fallback token. The algorithm then iteratively merges the most frequently adjacent byte or symbol pairs according to a precomputed merge rank table learned during tokenizer training.</p>

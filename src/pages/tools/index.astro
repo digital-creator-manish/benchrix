@@ -33,6 +33,7 @@ const categoryPillClass: Record<string, string> = {
           <button
             type="button"
             data-cat-filter="all"
+            aria-pressed="true"
             class="cat-btn rounded-md bg-teal-700 px-3 py-1.5 text-xs font-semibold text-white transition-all duration-150 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 dark:bg-teal-400 dark:text-[#0F1419] dark:focus-visible:ring-teal-400"
           >
             All
@@ -41,6 +42,7 @@ const categoryPillClass: Record<string, string> = {
             <button
               type="button"
               data-cat-filter={cat}
+              aria-pressed="false"
               class="cat-btn rounded-md border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-medium text-[#475569] transition-all duration-150 hover:bg-slate-50 hover:text-[#0F172A] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 dark:border-[#2E3A47] dark:bg-[#161D24] dark:text-[#CBD5E1] dark:hover:bg-[#1E2832] dark:hover:text-[#F8FAFC] dark:focus-visible:ring-teal-400"
             >
               {cat}
@@ -119,6 +121,7 @@ const categoryPillClass: Record<string, string> = {
         activeCategory = btn.getAttribute('data-cat-filter') || 'all';
         buttons.forEach(function (b) {
           const selected = b === btn;
+          b.setAttribute('aria-pressed', String(selected));
           b.className = selected
             ? 'cat-btn rounded-md bg-teal-700 px-3 py-1.5 text-xs font-semibold text-white transition-all duration-150 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 dark:bg-teal-400 dark:text-[#0F1419] dark:focus-visible:ring-teal-400'
             : 'cat-btn rounded-md border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-medium text-[#475569] transition-all duration-150 hover:bg-slate-50 hover:text-[#0F172A] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 dark:border-[#2E3A47] dark:bg-[#161D24] dark:text-[#CBD5E1] dark:hover:bg-[#1E2832] dark:hover:text-[#F8FAFC] dark:focus-visible:ring-teal-400';

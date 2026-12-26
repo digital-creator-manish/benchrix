@@ -15,6 +15,7 @@ const initialDecoded = decodeJwt(defaultToken, 1770000000);
     </button>
 
     <div class="flex items-center gap-1.5">
+      <span id="jwt-copy-status" role="status" class="font-mono text-xs text-teal-700 opacity-0 transition-opacity dark:text-teal-400"></span>
       <button type="button" id="jwt-copy-header" class="btn-ghost">
         Copy Header
       </button>
@@ -137,6 +138,7 @@ const initialDecoded = decodeJwt(defaultToken, 1770000000);
 </div>
 
 <script>
+  import { copyTextWithStatus } from '../../utils/clipboard';
   import { bytesToBase64Url, decodeJwt, verifyJwtWithPem } from '../../utils/jwt';
 
   const SAMPLE_HEADER = 'eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImtleS0yMDI2LTEyIn0';
@@ -286,15 +288,11 @@ const initialDecoded = decodeJwt(defaultToken, 1770000000);
     verifyBtn.click();
   });
 
+  const copyStatus = document.getElementById('jwt-copy-status') as HTMLElement;
   const attachCopy = (id: string, getText: () => string) => {
     const btn = document.getElementById(id);
     btn?.addEventListener('click', async () => {
-      await navigator.clipboard.writeText(getText());
-      const orig = btn.textContent;
-      btn.textContent = 'Copied';
-      setTimeout(() => {
-        btn.textContent = orig;
-      }, 1400);
+      await copyTextWithStatus(getText(), copyStatus);
     });
   };
   attachCopy('jwt-copy-header', () => currentHeaderJson);

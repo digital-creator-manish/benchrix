@@ -7,11 +7,13 @@ export const jwtDecoderVerifierTool: ToolDefinition = {
   category: 'Security',
   executionMode: 'Hybrid Edge API',
   tagline: 'Paste a JWT to read its header, claims, expiry time, and check its signature.',
-  description: 'Inspect JSON Web Token headers and claims locally in the browser and verify RS256 and ES256 cryptographic signatures using SPKI PEM keys or public /.well-known/jwks.json endpoints.',
+  description: 'Decode JWT headers and claims locally in your browser and verify RS256 or ES256 signatures with PEM keys or public JWKS endpoints.',
   readingTimeMinutes: 9,
   tags: ['JWT', 'JWS', 'JWKS', 'RS256', 'ES256', 'Web Crypto', 'OAuth2'],
   lastReviewed: '2026-12-13',
   guideTitle: 'JSON Web Signature Internals, Web Crypto Verification, and JWKS Key Rotation Security',
+  guideSeoTitle: 'JWT Signing, Web Crypto & JWKS Guide',
+  guideDescription: 'Understand JWS segments, verify RS256 and ES256 signatures via Web Crypto, and handle JWKS key rotation without algorithm flaws.',
   guideHtml: `
 <h2>Inside JSON Web Token (JWS) Structure and Encoding</h2>
 <p>A signed JSON Web Token (RFC 7519 / RFC 7515 JWS Compact Serialization) consists of three Base64URL-encoded segments separated by ASCII periods: <code>header.payload.signature</code>. Unlike standard Base64, Base64URL replaces <code>+</code> with <code>-</code>, replaces <code>/</code> with <code>_</code>, and omits trailing <code>=</code> padding bytes so tokens remain safe inside HTTP Authorization headers and URL query parameters without percent-encoding.</p>

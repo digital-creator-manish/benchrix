@@ -25,16 +25,22 @@
         Uppercase
       </label>
       <button type="button" id="uh-uuid-gen" class="btn-primary">Generate</button>
-      <button type="button" id="uh-uuid-copy" class="btn-secondary">Copy All</button>
+      <span class="inline-flex items-center">
+        <button type="button" id="uh-uuid-copy" class="btn-secondary">Copy All</button>
+        <span id="uh-uuid-copy-status" role="status" class="ml-2 font-mono text-xs text-teal-700 opacity-0 transition-opacity dark:text-teal-400"></span>
+      </span>
     </div>
-    <textarea id="uh-uuid-out" rows="7" readonly spellcheck="false" class="tool-textarea bg-slate-50 font-mono dark:bg-[#0F1419]"></textarea>
+    <textarea id="uh-uuid-out" rows="7" readonly spellcheck="false" class="tool-textarea bg-[#F8FAFC] font-mono dark:bg-[#0F1419]"></textarea>
   </div>
 
   <!-- Password Panel -->
   <div id="uh-panel-password" class="hidden space-y-4">
-    <div class="flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-[#2E3A47] dark:bg-[#0F1419]">
-      <code id="uh-pw-out" class="flex-1 break-all font-mono text-base font-semibold text-slate-950 dark:text-white">--</code>
-      <button type="button" id="uh-pw-copy" class="btn-secondary">Copy</button>
+    <div class="flex flex-wrap items-center gap-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3 dark:border-[#2E3A47] dark:bg-[#0F1419]">
+      <code id="uh-pw-out" class="flex-1 break-all font-mono text-base font-semibold text-[#0F172A] dark:text-[#F8FAFC]">--</code>
+      <span class="inline-flex items-center">
+        <span id="uh-pw-copy-status" role="status" class="mr-2 font-mono text-xs text-teal-700 opacity-0 transition-opacity dark:text-teal-400"></span>
+        <button type="button" id="uh-pw-copy" class="btn-secondary">Copy</button>
+      </span>
       <button type="button" id="uh-pw-gen" class="btn-primary">Regenerate</button>
     </div>
 
@@ -77,14 +83,18 @@
     <div class="space-y-1.5">
       <div class="flex items-center justify-between">
         <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-[#CBD5E1]">Hex Digest</span>
-        <button type="button" id="uh-hash-copy" class="btn-ghost py-1 text-xs">Copy</button>
+        <span class="inline-flex items-center gap-2">
+          <span id="uh-hash-copy-status" role="status" class="font-mono text-xs text-teal-700 opacity-0 transition-opacity dark:text-teal-400"></span>
+          <button type="button" id="uh-hash-copy" class="btn-ghost py-1 text-xs">Copy</button>
+        </span>
       </div>
-      <div id="uh-hash-out" class="break-all rounded-lg border border-slate-200 bg-slate-50 p-3 font-mono text-xs text-slate-900 dark:border-[#2E3A47] dark:bg-[#0F1419] dark:text-[#F8FAFC]">--</div>
+      <div id="uh-hash-out" class="break-all rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3 font-mono text-xs text-[#0F172A] dark:border-[#2E3A47] dark:bg-[#0F1419] dark:text-[#F8FAFC]">--</div>
     </div>
   </div>
 </div>
 
 <script>
+  import { copyTextWithStatus } from '../../utils/clipboard';
   import { generateUuids, generatePassword, computeHash, computeHmac, type HashAlgorithm } from '../../utils/uuid-hash';
 
   const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-uh-tab]'));
@@ -114,26 +124,21 @@
   const uuidCountEl = document.getElementById('uh-uuid-count') as HTMLInputElement;
   const uuidUpperEl = document.getElementById('uh-uuid-upper') as HTMLInputElement;
   const uuidOutEl = document.getElementById('uh-uuid-out') as HTMLTextAreaElement;
+  const uuidCopyStatus = document.getElementById('uh-uuid-copy-status')!;
   function renderUuids() {
     uuidOutEl.value = generateUuids(Number(uuidCountEl.value) || 1, uuidUpperEl.checked).join('\n');
   }
   document.getElementById('uh-uuid-gen')?.addEventListener('click', renderUuids);
   uuidUpperEl.addEventListener('change', renderUuids);
-  document.getElementById('uh-uuid-copy')?.addEventListener('click', async (e) => {
-    const btn = e.currentTarget as HTMLButtonElement;
+  document.getElementById('uh-uuid-copy')?.addEventListener('click', async () => {
     if (!uuidOutEl.value) return;
-    try {
-      await navigator.clipboard.writeText(uuidOutEl.value);
-      const prev = btn.textContent;
-      btn.textContent = 'Copied';
-      setTimeout(() => { btn.textContent = prev; }, 1200);
-    } catch {
-      uuidOutEl.select();
-    }
+    const ok = await copyTextWithStatus(uuidOutEl.value, uuidCopyStatus);
+    if (!ok) uuidOutEl.select();
   });
 
   // Password
   const pwOutEl = document.getElementById('uh-pw-out')!;
+  const pwCopyStatus = document.getElementById('uh-pw-copy-status')!;
   const pwLenEl = document.getElementById('uh-pw-len') as HTMLInputElement;
   const pwLenValEl = document.getElementById('uh-pw-len-val')!;
   const pwUpperEl = document.getElementById('uh-pw-upper') as HTMLInputElement;
@@ -157,17 +162,9 @@
   }
   document.getElementById('uh-pw-gen')?.addEventListener('click', renderPassword);
   [pwLenEl, pwUpperEl, pwLowerEl, pwNumsEl, pwSymsEl].forEach((el) => el.addEventListener('input', renderPassword));
-  document.getElementById('uh-pw-copy')?.addEventListener('click', async (e) => {
-    const btn = e.currentTarget as HTMLButtonElement;
+  document.getElementById('uh-pw-copy')?.addEventListener('click', async () => {
     if (!pwOutEl.textContent || pwOutEl.textContent === '--') return;
-    try {
-      await navigator.clipboard.writeText(pwOutEl.textContent);
-      const prev = btn.textContent;
-      btn.textContent = 'Copied';
-      setTimeout(() => { btn.textContent = prev; }, 1200);
-    } catch {
-      // Ignore clipboard failures
-    }
+    await copyTextWithStatus(pwOutEl.textContent, pwCopyStatus);
   });
 
   // Hash
@@ -175,6 +172,7 @@
   const hashSecretEl = document.getElementById('uh-hash-secret') as HTMLInputElement;
   const hashInputEl = document.getElementById('uh-hash-input') as HTMLTextAreaElement;
   const hashOutEl = document.getElementById('uh-hash-out')!;
+  const hashCopyStatus = document.getElementById('uh-hash-copy-status')!;
   async function renderHash() {
     const alg = hashAlgEl.value as HashAlgorithm;
     const text = hashInputEl.value;
@@ -186,17 +184,9 @@
     hashOutEl.textContent = secret ? await computeHmac(text, secret, alg) : await computeHash(text, alg);
   }
   [hashAlgEl, hashSecretEl, hashInputEl].forEach((el) => el.addEventListener('input', () => { void renderHash(); }));
-  document.getElementById('uh-hash-copy')?.addEventListener('click', async (e) => {
-    const btn = e.currentTarget as HTMLButtonElement;
+  document.getElementById('uh-hash-copy')?.addEventListener('click', async () => {
     if (!hashOutEl.textContent || hashOutEl.textContent === '--') return;
-    try {
-      await navigator.clipboard.writeText(hashOutEl.textContent);
-      const prev = btn.textContent;
-      btn.textContent = 'Copied';
-      setTimeout(() => { btn.textContent = prev; }, 1200);
-    } catch {
-      // Ignore clipboard failures
-    }
+    await copyTextWithStatus(hashOutEl.textContent, hashCopyStatus);
   });
 
   // Initialize defaults

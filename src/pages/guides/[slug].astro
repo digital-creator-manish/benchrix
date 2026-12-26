@@ -21,7 +21,8 @@ if (!tool) {
 const baseUrl = siteConfig.siteUrl.replace(/\/+$/, '');
 const canonicalUrl = tool ? buildCanonicalUrl(siteConfig.siteUrl, `/guides/${tool.slug}`) : '';
 const ogImageUrl = `${baseUrl}/og-image.png`;
-const guideDescription = tool ? buildGuideMetaDescription(tool) : '';
+const guideDescription = tool ? (tool.guideDescription ?? buildGuideMetaDescription(tool)) : '';
+const guideSeoTitle = tool ? (tool.guideSeoTitle ?? tool.guideTitle) : '';
 
 const articleJsonLd = tool
   ? {
@@ -99,7 +100,7 @@ const breadcrumbJsonLd = tool
 
 {tool ? (
   <BaseLayout
-    title={`${tool.guideTitle} | ${siteConfig.siteName}`}
+    title={`${guideSeoTitle} | ${siteConfig.siteName}`}
     description={guideDescription}
     ogType="article"
     modifiedTime={tool.lastReviewed}

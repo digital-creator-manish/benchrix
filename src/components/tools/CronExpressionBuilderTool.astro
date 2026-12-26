@@ -20,9 +20,12 @@ const initialRuns = initialCron.nextRuns.slice(0, 5);
       </button>
     </div>
 
-    <button type="button" id="cron-copy" class="btn-primary">
-      Copy Expression
-    </button>
+    <span class="inline-flex items-center gap-2">
+      <span id="cron-copy-status" role="status" class="font-mono text-xs text-teal-700 opacity-0 transition-opacity dark:text-teal-400"></span>
+      <button type="button" id="cron-copy" class="btn-primary">
+        Copy Expression
+      </button>
+    </span>
   </div>
 
   <div class="space-y-2">
@@ -93,6 +96,7 @@ const initialRuns = initialCron.nextRuns.slice(0, 5);
 </div>
 
 <script>
+  import { copyTextWithStatus } from '../../utils/clipboard';
   import { evaluateCronExpression, type CronDialect } from '../../utils/cron';
 
   const exprEl = document.getElementById('cron-expr') as HTMLInputElement;
@@ -103,6 +107,7 @@ const initialRuns = initialCron.nextRuns.slice(0, 5);
   const fieldsEl = document.getElementById('cron-fields') as HTMLElement;
   const runsBody = document.getElementById('cron-runs-body') as HTMLElement;
   const copyBtn = document.getElementById('cron-copy') as HTMLButtonElement;
+  const copyStatus = document.getElementById('cron-copy-status') as HTMLElement;
 
   function update() {
     const res = evaluateCronExpression(exprEl.value, dialectEl.value as CronDialect, new Date());
@@ -200,11 +205,6 @@ const initialRuns = initialCron.nextRuns.slice(0, 5);
   });
 
   copyBtn?.addEventListener('click', async () => {
-    await navigator.clipboard.writeText(exprEl.value.trim());
-    const orig = copyBtn.textContent;
-    copyBtn.textContent = 'Copied';
-    setTimeout(() => {
-      copyBtn.textContent = orig;
-    }, 1400);
+    await copyTextWithStatus(exprEl.value.trim(), copyStatus);
   });
 </script>

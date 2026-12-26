@@ -7,11 +7,13 @@ export const cronExpressionBuilderTool: ToolDefinition = {
   category: 'Developer',
   executionMode: 'Browser Local',
   tagline: 'Build and test cron schedules in plain English and preview the next 10 run times.',
-  description: 'Validate 5-field POSIX and 6-field Quartz or AWS EventBridge cron expressions, view field breakdowns in plain English, and compute the next 10 scheduled timestamps.',
+  description: 'Validate 5-field POSIX and 6-field Quartz or EventBridge cron expressions with plain-English breakdowns and the next 10 run timestamps.',
   readingTimeMinutes: 8,
   tags: ['Cron', 'POSIX', 'AWS EventBridge', 'Quartz', 'Scheduling', 'UTC'],
   lastReviewed: '2026-12-13',
   guideTitle: 'POSIX vs. Quartz vs. AWS EventBridge Cron Semantics and Distributed Scheduler Pitfalls',
+  guideSeoTitle: 'POSIX vs Quartz vs EventBridge Cron Guide',
+  guideDescription: 'Compare 5-field POSIX, Quartz, and AWS EventBridge cron syntax, avoid DST scheduling traps, and debug missed or duplicate jobs.',
   guideHtml: `
 <h2>Cron Dialect Divergence: POSIX, Quartz, and AWS EventBridge</h2>
 <p>Although developers often speak of "cron syntax" as a single standard, production infrastructure uses three distinct dialects with incompatible field counts and day-matching semantics. Copying an expression verbatim between Linux <code>crontab</code>, Spring/Quartz, and AWS EventBridge frequently results in silent syntax rejections or jobs executing on unexpected days.</p>

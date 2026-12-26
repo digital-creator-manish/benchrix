@@ -43,7 +43,7 @@ export const siteConfig: SiteConfig = {
   author: {
     name: 'Manish Sharma',
     role: 'Creator & Maintainer',
-    bio: 'Independent developer building fast, practical browser tools without ads clutter or sign-ups.',
+    bio: 'Independent developer building fast, practical browser tools with no sign-ups required.',
     linkedinUrl: 'https://www.linkedin.com/in/manish-sharma-78484981/',
   },
   lastReviewed: '2026-12-13',

@@ -51,6 +51,18 @@ const currentYear = new Date().getUTCFullYear();
           <li><a href="/terms" class="transition-colors hover:text-teal-700 dark:hover:text-teal-400">Terms of Service</a></li>
           <li><a href="/disclaimer" class="transition-colors hover:text-teal-700 dark:hover:text-teal-400">Disclaimer</a></li>
           <li><a href="/sitemap.xml" class="transition-colors hover:text-teal-700 dark:hover:text-teal-400">Sitemap</a></li>
+          {siteConfig.author.linkedinUrl && (
+            <li>
+              <a
+                href={siteConfig.author.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="transition-colors hover:text-teal-700 dark:hover:text-teal-400"
+              >
+                LinkedIn
+              </a>
+            </li>
+          )}
         </ul>
       </div>
     </div>

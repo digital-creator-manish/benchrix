@@ -39,6 +39,12 @@ const articleJsonLd = tool
       author: {
         '@type': 'Person',
         name: siteConfig.author.name,
+        ...(siteConfig.author.linkedinUrl
+          ? {
+              url: siteConfig.author.linkedinUrl,
+              sameAs: [siteConfig.author.linkedinUrl],
+            }
+          : {}),
       },
       publisher: {
         '@type': 'Organization',

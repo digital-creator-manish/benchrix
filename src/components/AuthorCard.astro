@@ -24,6 +24,17 @@ const { lastReviewed = siteConfig.lastReviewed } = Astro.props;
       <p class="mt-2 max-w-prose text-sm leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
         {siteConfig.author.bio}
       </p>
+      {siteConfig.author.linkedinUrl && (
+        <a
+          href={siteConfig.author.linkedinUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold text-teal-700 transition-colors hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 dark:text-teal-400 dark:focus-visible:ring-teal-400"
+        >
+          <span>LinkedIn</span>
+          <span aria-hidden="true">&nearr;</span>
+        </a>
+      )}
     </div>
     <div class="shrink-0 rounded-md border border-[#E2E8F0] bg-white px-3 py-2 font-mono text-xs text-[#475569] dark:border-[#2E3A47] dark:bg-[#0F1419] dark:text-[#CBD5E1]">
       Updated: <time datetime={lastReviewed}>{lastReviewed}</time>

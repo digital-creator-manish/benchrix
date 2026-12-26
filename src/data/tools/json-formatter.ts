@@ -12,6 +12,8 @@ export const jsonFormatterTool: ToolDefinition = {
   tags: ['json', 'formatter', 'validator', 'diff'],
   lastReviewed: '2026-12-19',
   guideTitle: 'JSON Formatting, Validation, and Structural Diffing in Production',
+  guideSeoTitle: 'JSON Validation & Structural Diff Guide',
+  guideDescription: 'Fix common RFC 8259 JSON syntax errors, format payloads cleanly, and run key-order-independent structural diffs in production.',
   guideHtml: `
 <h2>Why JSON Validation Matters Before Parsing</h2>
 <p>JavaScript Object Notation (RFC 8259) is intentionally minimal, which makes it fast to parse and easy to read across languages, yet surprisingly unforgiving when edited by hand. A single trailing comma, unquoted property name, unescaped control character, or stray comment causes <code>JSON.parse()</code> to throw a syntax error at runtime. When payloads arrive inside webhook handlers, configuration files, or database JSONB columns, diagnosing exact failure locations quickly prevents hours of trial-and-error debugging.</p>

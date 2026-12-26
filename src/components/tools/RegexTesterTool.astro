@@ -16,9 +16,12 @@ const initialResult = executeRegexTest(defaultPattern, 'g', defaultText);
       <button type="button" data-rx-preset="semver" class="btn-secondary py-1.5">SemVer</button>
     </div>
 
-    <button type="button" id="rx-copy-pattern" class="btn-primary">
-      Copy Regex
-    </button>
+    <span class="inline-flex items-center gap-2">
+      <span id="rx-copy-status" role="status" class="font-mono text-xs text-teal-700 opacity-0 transition-opacity dark:text-teal-400"></span>
+      <button type="button" id="rx-copy-pattern" class="btn-primary">
+        Copy Regex
+      </button>
+    </span>
   </div>
 
   <div class="grid gap-3 sm:grid-cols-12">
@@ -100,6 +103,7 @@ const initialResult = executeRegexTest(defaultPattern, 'g', defaultText);
 </div>
 
 <script>
+  import { copyTextWithStatus } from '../../utils/clipboard';
   import { executeRegexTest } from '../../utils/regex-analyzer';
 
   const patternEl = document.getElementById('rx-pattern') as HTMLInputElement;
@@ -112,6 +116,7 @@ const initialResult = executeRegexTest(defaultPattern, 'g', defaultText);
   const redosLevel = document.getElementById('rx-redos-level') as HTMLElement;
   const redosDetails = document.getElementById('rx-redos-details') as HTMLElement;
   const copyBtn = document.getElementById('rx-copy-pattern') as HTMLButtonElement;
+  const copyStatus = document.getElementById('rx-copy-status') as HTMLElement;
 
   const PRESETS: Record<string, { pattern: string; flags: string; text: string }> = {
     iso8601: {
@@ -283,11 +288,6 @@ const initialResult = executeRegexTest(defaultPattern, 'g', defaultText);
   });
 
   copyBtn?.addEventListener('click', async () => {
-    await navigator.clipboard.writeText(`/${patternEl.value}/${getFlags()}`);
-    const orig = copyBtn.textContent;
-    copyBtn.textContent = 'Copied';
-    setTimeout(() => {
-      copyBtn.textContent = orig;
-    }, 1400);
+    await copyTextWithStatus(`/${patternEl.value}/${getFlags()}`, copyStatus);
   });
 </script>

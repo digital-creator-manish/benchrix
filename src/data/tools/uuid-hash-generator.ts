@@ -12,6 +12,8 @@ export const uuidHashGeneratorTool: ToolDefinition = {
   tags: ['uuid', 'password', 'sha256', 'hmac'],
   lastReviewed: '2026-12-19',
   guideTitle: 'Secure Random Generation, UUIDs, and Cryptographic Hashing',
+  guideSeoTitle: 'UUIDs, CSPRNG & Hashing Guide',
+  guideDescription: 'Why Math.random() fails for secrets, how Web Crypto powers UUID v4 and unbiased passwords, and when to use SHA-256 or HMAC.',
   guideHtml: `
 <h2>Why Browser Web Crypto Matters</h2>
 <p><code>Math.random()</code> is a fast pseudo-random number generator designed for simulations and animations—not security. Its outputs are predictable once enough internal state is observed, making it completely unsafe for session tokens, API keys, password resets, or cryptographic identifiers. Every generator on this page uses the standardized Web Crypto API (<code>crypto.randomUUID()</code>, <code>crypto.getRandomValues()</code>, and <code>crypto.subtle</code>), backed directly by the operating system's cryptographically secure random number generator (CSPRNG).</p>

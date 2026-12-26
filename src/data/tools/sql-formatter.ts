@@ -7,11 +7,13 @@ export const sqlFormatterTool: ToolDefinition = {
   category: 'Developer',
   executionMode: 'Browser Local',
   tagline: 'Format, indent, and minify PostgreSQL, MySQL, SQLite, and standard SQL queries locally.',
-  description: 'Free browser-based SQL formatter and minifier with dialect-aware tokenization, keyword casing, leading or trailing commas, indent control, CTE and subquery indentation, and comment preservation.',
+  description: 'Format and minify PostgreSQL, MySQL, SQLite, and standard SQL locally with keyword casing, comma style, indent, and comment controls.',
   readingTimeMinutes: 6,
   tags: ['sql', 'postgres', 'mysql', 'database'],
   lastReviewed: '2026-12-25',
   guideTitle: 'Formatting SQL for Readability, Code Reviews, and Safe Debugging',
+  guideSeoTitle: 'SQL Formatting & Review Guide',
+  guideDescription: 'Keep complex SQL readable with dialect-aware lexing, clean CTE indentation, leading vs trailing commas, and safe minification.',
   guideHtml: `
 <h2>Why Clean SQL Formatting Saves Debugging Time</h2>
 <p>ORMs, query loggers, observability dashboards, and terminal copy-pastes frequently dump SQL as a single 900-character line packed with nested joins, CTEs, coalesces, and positional parameters. Spotting a missing join predicate, an accidental cross join, or an unindexed filter inside a single-line query wastes minutes during incidents and hides bugs during code review.</p>

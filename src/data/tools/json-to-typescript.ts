@@ -12,6 +12,8 @@ export const jsonToTypescriptTool: ToolDefinition = {
   tags: ['TypeScript', 'Zod', 'JSON', 'Type Inference', 'Runtime Validation'],
   lastReviewed: '2026-12-13',
   guideTitle: 'Structural Type Inference, Runtime Boundary Validation with Zod, and Heterogeneous JSON Merging',
+  guideSeoTitle: 'JSON to TypeScript & Zod Schema Guide',
+  guideDescription: 'Infer strict TypeScript interfaces and matching Zod schemas from raw API payloads, including optional fields and mixed arrays.',
   guideHtml: `
 <h2>Why Compile-Time TypeScript Types Alone Do Not Protect API Boundaries</h2>
 <p>TypeScript's type system is structurally erased during compilation to JavaScript. When an application calls <code>const payload = (await res.json()) as WebhookEvent</code>, the <code>as</code> assertion executes zero runtime checks. If an upstream webhook vendor renames a field, returns <code>null</code> instead of an empty array, or sends a string where a number was expected, TypeScript passes compilation cleanly and crashes later at runtime with <code>Cannot read properties of undefined</code> deep inside business logic.</p>

@@ -11,7 +11,8 @@ export const prerender = true;
 >
   <div class="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-12">
     <header class="border-b border-[#E2E8F0] pb-6 dark:border-[#2E3A47]">
-      <h1 class="text-3xl font-bold tracking-[-0.03em] text-[#0F172A] dark:text-[#F8FAFC]">
+      <div class="eyebrow">Legal</div>
+      <h1 class="mt-2 text-3xl font-bold tracking-[-0.03em] text-[#0F172A] dark:text-[#F8FAFC]">
         Disclaimer
       </h1>
       <p class="mt-2 font-mono text-xs text-[#475569] dark:text-[#CBD5E1]">
@@ -22,7 +23,7 @@ export const prerender = true;
     <div class="tech-prose mt-6 text-[15px] text-[#0F172A] dark:text-[#F8FAFC]">
       <h2>1. LLM Token &amp; Cost Estimates</h2>
       <p>
-        Token counts in the LLM Token &amp; Cost Calculator are estimates based on character and code structure, not vendor-specific binary tokenizers. Actual billed usage can vary slightly across providers and may include system prompt or reasoning tokens. Pricing changes often, so always double-check your provider's live pricing page before budgeting.
+        Token counts in the LLM Token &amp; Cost Calculator are estimates based on character and code structure, not vendor-specific binary tokenizers. Actual billed usage can vary across providers and may include system prompt or reasoning tokens. Pricing and model lineups change frequently, so always confirm rates on your provider's live pricing page before budgeting.
       </p>
 
       <h2>2. JWT Verification &amp; Regex Checks</h2>
@@ -32,7 +33,7 @@ export const prerender = true;
 
       <h2>3. No Professional Advice</h2>
       <p>
-        The tools and guides on {siteConfig.siteName} are provided as-is for everyday development and learning. They are not legal, compliance, or formal security advice. If you notice an error, let us know at <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>.
+        The tools and guides on {siteConfig.siteName} are provided as-is for everyday development and learning. They are not legal, compliance, or formal security advice. If you spot an error, let me know at <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>.
       </p>
     </div>
   </div>

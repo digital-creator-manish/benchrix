@@ -189,6 +189,15 @@ function isActive(href: string, path: string): boolean {
         menuBtn.setAttribute('aria-expanded', String(!expanded));
         mobileNav.classList.toggle('hidden');
       });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        if (menuBtn.getAttribute('aria-expanded') === 'true') {
+          menuBtn.setAttribute('aria-expanded', 'false');
+          mobileNav.classList.add('hidden');
+          menuBtn.focus();
+        }
+      });
     }
 
     document.addEventListener('keydown', function (e) {

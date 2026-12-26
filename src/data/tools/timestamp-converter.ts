@@ -12,6 +12,8 @@ export const timestampConverterTool: ToolDefinition = {
   tags: ['timestamp', 'unix', 'epoch', 'timezone'],
   lastReviewed: '2026-12-19',
   guideTitle: 'Unix Epoch Time, Milliseconds, and Timezone Pitfalls',
+  guideSeoTitle: 'Unix Timestamps & Timezone Guide',
+  guideDescription: 'Convert Unix seconds vs milliseconds, ISO 8601 strings, and IANA timezones accurately while dodging DST and integer overflow bugs.',
   guideHtml: `
 <h2>What Unix Epoch Time Represents</h2>
 <p>Unix time counts the number of non-leap seconds elapsed since <code>1970-01-01T00:00:00Z</code> (UTC). Because it is a single timezone-free integer, databases, JWT claims (<code>iat</code>, <code>exp</code>, <code>nbf</code>), log aggregators, and distributed caches rely on epoch timestamps to store instants unambiguously without worrying about Daylight Saving Time transitions or locale formatting rules.</p>

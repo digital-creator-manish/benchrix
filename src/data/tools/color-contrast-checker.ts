@@ -12,6 +12,8 @@ export const colorContrastCheckerTool: ToolDefinition = {
   tags: ['color', 'contrast', 'wcag', 'hex'],
   lastReviewed: '2026-12-24',
   guideTitle: 'Color Formats and WCAG 2.1 Contrast Ratios Explained',
+  guideSeoTitle: 'Color Formats & WCAG Contrast Guide',
+  guideDescription: 'Understand HEX, RGB, and HSL conversions, WCAG 2.1 AA/AAA luminance formulas, and practical contrast checks for light and dark UIs.',
   guideHtml: `
 <h2>How WCAG Contrast Ratios Are Calculated</h2>
 <p>The Web Content Accessibility Guidelines (WCAG 2.1) measure text readability using a contrast ratio between the relative luminance of the foreground color (<code>L1</code>, lighter) and background color (<code>L2</code>, darker). The formula is <code>(L1 + 0.05) / (L2 + 0.05)</code>, producing a ratio from <code>1:1</code> (identical colors, unreadable) up to <code>21:1</code> (pure black on pure white).</p>

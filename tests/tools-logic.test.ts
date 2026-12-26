@@ -461,6 +461,20 @@ describe('SEO Helpers (Descriptions, Related Tools, Sitemap lastmod)', () => {
     }
   });
 
+  it('keeps all tool and guide SEO titles <= 60 chars and descriptions <= 160 chars and distinct', () => {
+    for (const tool of ALL_TOOLS) {
+      const toolTitle = `${tool.title} | Benchrix`;
+      const guideTitle = `${tool.guideSeoTitle ?? tool.guideTitle} | Benchrix`;
+      const guideDesc = tool.guideDescription ?? buildGuideMetaDescription(tool);
+
+      expect(toolTitle.length, `${tool.slug} tool <title> (${toolTitle.length}c)`).toBeLessThanOrEqual(60);
+      expect(guideTitle.length, `${tool.slug} guide <title> (${guideTitle.length}c)`).toBeLessThanOrEqual(60);
+      expect(tool.description.length, `${tool.slug} tool description (${tool.description.length}c)`).toBeLessThanOrEqual(160);
+      expect(guideDesc.length, `${tool.slug} guide description (${guideDesc.length}c)`).toBeLessThanOrEqual(160);
+      expect(guideDesc, `${tool.slug} guide description duplicates tool description`).not.toBe(tool.description);
+    }
+  });
+
   it('selects related tools excluding the current tool and preferring shared tags/category', () => {
     const yaml = ALL_TOOLS.find((t) => t.slug === 'yaml-json-converter')!;
     const related = getRelatedTools(yaml, ALL_TOOLS, 4);

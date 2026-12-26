@@ -2,7 +2,7 @@ import type { ToolDefinition } from './types';
 
 export const diffCheckerTool: ToolDefinition = {
   slug: 'diff-checker',
-  title: 'Text Diff Checker',
+  title: 'Online Text Diff Checker',
   shortName: 'Diff Checker',
   category: 'Developer',
   executionMode: 'Browser Local',
@@ -12,6 +12,8 @@ export const diffCheckerTool: ToolDefinition = {
   tags: ['diff', 'compare', 'text', 'code'],
   lastReviewed: '2026-12-24',
   guideTitle: 'Line-by-Line Text Diffing: How It Works and Practical Tips',
+  guideSeoTitle: 'How Line-by-Line Text Diffing Works',
+  guideDescription: 'See how LCS line diffing compares configs and code, when to ignore whitespace or case, and when structural JSON diff works better.',
   guideHtml: `
 <h2>What a Line Diff Does</h2>
 <p>A text diff compares an original snippet against a modified version and reports the smallest set of line additions and removals needed to turn the first into the second. Developers rely on diffs every day when reviewing pull requests, comparing environment configs, inspecting SQL migration output, or checking why a staging response changed relative to production.</p>

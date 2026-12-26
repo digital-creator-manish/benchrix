@@ -12,6 +12,8 @@ export const markdownPreviewTool: ToolDefinition = {
   tags: ['markdown', 'preview', 'html', 'readme'],
   lastReviewed: '2026-12-24',
   guideTitle: 'Writing Clean Markdown and Safely Converting It to HTML',
+  guideSeoTitle: 'Clean Markdown & Safe HTML Guide',
+  guideDescription: 'Write readable Markdown, escape untrusted HTML safely, block unsafe URL schemes, and keep rendered previews clean across sites.',
   guideHtml: `
 <h2>Why Markdown Remains the Default for Developer Docs</h2>
 <p>Markdown keeps plain-text documents readable both in raw source files (inside Git diffs, terminal editors, and pull requests) and when rendered as HTML on documentation sites, wikis, and README pages. Unlike binary word processor formats, Markdown stores structure with minimal punctuation: <code>#</code> for headings, <code>-</code> for bullet lists, backticks for code, and brackets for links.</p>

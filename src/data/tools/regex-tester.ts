@@ -2,16 +2,18 @@ import type { ToolDefinition } from './types';
 
 export const regexTesterTool: ToolDefinition = {
   slug: 'regex-tester',
-  title: 'Regex Tester',
+  title: 'Regex Tester & ReDoS Checker',
   shortName: 'Regex Tester',
   category: 'Developer',
   executionMode: 'Browser Local',
   tagline: 'Test regex patterns live, see matches and groups, and catch slow patterns.',
-  description: 'Debug regular expressions in real time with flag controls, capture group tables, UUID/JWT/ISO-8601/IPv4/SemVer presets, and static ReDoS vulnerability detection.',
+  description: 'Test regular expressions live with flags, capture groups, common dev presets, and static catastrophic backtracking (ReDoS) warnings.',
   readingTimeMinutes: 9,
   tags: ['Regex', 'ReDoS', 'Backtracking', 'Security', 'Validation'],
   lastReviewed: '2026-12-13',
   guideTitle: 'NFA Regex Engine Internals, Catastrophic Backtracking (ReDoS), and Safe Pattern Design',
+  guideSeoTitle: 'Regex Backtracking & ReDoS Safety Guide',
+  guideDescription: 'Spot exponential NFA backtracking before it hits production, read nested quantifier risks, and rewrite unsafe regexes safely.',
   guideHtml: `
 <h2>How Backtracking NFA Regex Engines Evaluate Patterns</h2>
 <p>JavaScript's <code>RegExp</code>, Python's <code>re</code>, Java's <code>Pattern</code>, and PCRE implement Nondeterministic Finite Automaton (NFA) engines driven by backtracking. Unlike Thompson NFA or DFA engines (such as Google's <code>RE2</code> and Rust's <code>regex</code> crate), which guarantee linear <code>O(n)</code> matching time in the length of the input string, a backtracking NFA explores one candidate match path at a time and records choice points whenever it encounters quantifiers (<code>*</code>, <code>+</code>, <code>?</code>, <code>{m,n}</code>) or alternations (<code>|</code>).</p>

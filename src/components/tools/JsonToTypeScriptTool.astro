@@ -91,7 +91,10 @@ const initialOutput = convertJsonToTypeScriptAndZod(defaultJson, {
             Zod
           </button>
         </div>
-        <button type="button" id="jts-copy" class="btn-primary py-1.5">Copy</button>
+        <span class="inline-flex items-center gap-2">
+          <span id="jts-copy-status" role="status" class="font-mono text-xs text-teal-700 opacity-0 transition-opacity dark:text-teal-400"></span>
+          <button type="button" id="jts-copy" class="btn-primary py-1.5">Copy</button>
+        </span>
       </div>
       <pre id="jts-ts-out" class="flex-1 overflow-auto rounded-md border border-[#2E3A47] bg-[#0F1419] p-3 font-mono text-xs leading-relaxed text-[#F8FAFC]">{initialOutput.typescript}</pre>
       <pre id="jts-zod-out" class="hidden flex-1 overflow-auto rounded-md border border-[#2E3A47] bg-[#0F1419] p-3 font-mono text-xs leading-relaxed text-[#F8FAFC]">{initialOutput.zodSchema}</pre>
@@ -100,6 +103,7 @@ const initialOutput = convertJsonToTypeScriptAndZod(defaultJson, {
 </div>
 
 <script>
+  import { copyTextWithStatus } from '../../utils/clipboard';
   import { convertJsonToTypeScriptAndZod } from '../../utils/json-to-ts';
 
   let activeTab: 'ts' | 'zod' = 'ts';
@@ -112,6 +116,7 @@ const initialOutput = convertJsonToTypeScriptAndZod(defaultJson, {
   const zodOutEl = document.getElementById('jts-zod-out') as HTMLElement;
   const errorEl = document.getElementById('jts-error') as HTMLElement;
   const copyBtn = document.getElementById('jts-copy') as HTMLButtonElement;
+  const copyStatus = document.getElementById('jts-copy-status') as HTMLElement;
   const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-jts-tab]'));
 
   const PRESETS: Record<string, { root: string; data: unknown }> = {
@@ -207,11 +212,6 @@ const initialOutput = convertJsonToTypeScriptAndZod(defaultJson, {
 
   copyBtn?.addEventListener('click', async () => {
     const text = (activeTab === 'ts' ? tsOutEl.textContent : zodOutEl.textContent) ?? '';
-    await navigator.clipboard.writeText(text);
-    const orig = copyBtn.textContent;
-    copyBtn.textContent = 'Copied';
-    setTimeout(() => {
-      copyBtn.textContent = orig;
-    }, 1400);
+    await copyTextWithStatus(text, copyStatus);
   });
 </script>

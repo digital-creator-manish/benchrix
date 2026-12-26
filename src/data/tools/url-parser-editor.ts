@@ -7,11 +7,13 @@ export const urlParserEditorTool: ToolDefinition = {
   category: 'Developer',
   executionMode: 'Browser Local',
   tagline: 'Inspect, edit, sort, and clean URL components and query parameters with live encoding preview.',
-  description: 'Free browser-based URL parser and interactive query parameter editor with duplicate key support, RFC 3986 vs URLSearchParams space encoding, tracking-parameter cleanup, and safety warnings.',
+  description: 'Parse and edit URLs in your browser with duplicate query key support, RFC 3986 vs + space encoding, tracking cleanup, and safety hints.',
   readingTimeMinutes: 5,
   tags: ['url', 'query', 'http', 'utm'],
   lastReviewed: '2026-12-25',
   guideTitle: 'Anatomy of a URL: Parsing, Encoding, Duplicate Keys, and Query Hygiene',
+  guideSeoTitle: 'URL Parsing, Encoding & Query Guide',
+  guideDescription: 'Inspect WHATWG URL parts, preserve duplicate query keys, choose between + and %20 encoding, and spot risky or bloated links.',
   guideHtml: `
 <h2>What a URL Parser and Query Editor Helps You Do</h2>
 <p>Debugging long API requests, OAuth redirect URLs, signed download links, or marketing URLs packed with tracking parameters is error-prone when done manually inside a single-line address bar. Missing an ampersand, double-encoding a percent sign, or accidentally dropping a duplicate query key can break pagination, signature verification, or redirect allowlists.</p>

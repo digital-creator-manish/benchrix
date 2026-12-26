@@ -3,7 +3,10 @@
     <div id="md-stats" class="font-mono text-xs text-[#475569] dark:text-[#CBD5E1]">0 words · 0 chars · 1 min read</div>
     <div class="flex flex-wrap items-center gap-1.5">
       <button type="button" id="md-sample" class="btn-secondary py-1.5">Sample</button>
-      <button type="button" id="md-copy-html" class="btn-primary py-1.5">Copy HTML</button>
+      <span class="inline-flex items-center">
+        <button type="button" id="md-copy-html" class="btn-primary py-1.5">Copy HTML</button>
+        <span id="md-copy-status" role="status" class="ml-2 font-mono text-xs text-teal-700 opacity-0 transition-opacity dark:text-teal-400"></span>
+      </span>
       <button type="button" id="md-clear" class="btn-ghost">Clear</button>
     </div>
   </div>
@@ -29,12 +32,14 @@
 </div>
 
 <script>
+  import { copyTextWithStatus } from '../../utils/clipboard';
   import { getMarkdownStats, renderMarkdown } from '../../utils/markdown';
 
   const inputEl = document.getElementById('md-input') as HTMLTextAreaElement;
   const previewEl = document.getElementById('md-preview') as HTMLElement;
   const statsEl = document.getElementById('md-stats') as HTMLElement;
   const copyBtn = document.getElementById('md-copy-html') as HTMLButtonElement;
+  const copyStatus = document.getElementById('md-copy-status') as HTMLElement;
 
   const SAMPLE_MD = `# Release Notes
 
@@ -74,12 +79,7 @@ See [Benchrix](https://benchrix.com) for more tools.`;
   });
   copyBtn.addEventListener('click', async () => {
     if (!currentHtml) return;
-    await navigator.clipboard.writeText(currentHtml);
-    const orig = copyBtn.textContent;
-    copyBtn.textContent = 'Copied';
-    setTimeout(() => {
-      copyBtn.textContent = orig;
-    }, 1400);
+    await copyTextWithStatus(currentHtml, copyStatus);
   });
 
   inputEl.value = SAMPLE_MD;

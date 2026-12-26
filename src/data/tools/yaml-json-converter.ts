@@ -7,11 +7,13 @@ export const yamlJsonConverterTool: ToolDefinition = {
   category: 'Developer',
   executionMode: 'Browser Local',
   tagline: 'Convert YAML to JSON and JSON to YAML instantly in your browser with key sorting and validation.',
-  description: 'Free browser-based YAML to JSON and JSON to YAML converter supporting block scalars, nested mappings, sequences, flow collections, duplicate-key detection, and key sorting.',
+  description: 'Convert YAML to JSON and JSON to YAML locally with block scalars, flow collections, duplicate-key errors, and key sorting.',
   readingTimeMinutes: 6,
   tags: ['yaml', 'json', 'config', 'kubernetes'],
   lastReviewed: '2026-12-25',
   guideTitle: 'YAML vs JSON: Safe Conversion, Subtle Gotchas, and Practical Config Workflows',
+  guideSeoTitle: 'YAML vs JSON Conversion Guide',
+  guideDescription: 'Convert configs cleanly between YAML and JSON while avoiding tab errors, duplicate keys, unquoted booleans, and comment loss.',
   guideHtml: `
 <h2>Why Developers Convert Between YAML and JSON Daily</h2>
 <p>Modern infrastructure and application teams live across both formats. Humans usually prefer editing YAML for Kubernetes manifests, GitHub Actions workflows, Docker Compose files, OpenAPI specs, and CI pipelines because it allows comments, avoids trailing-comma errors, and keeps deeply nested configuration readable. Machines, APIs, schema validators, and programmatic scripts overwhelmingly prefer JSON because its grammar is unambiguous, parsing is built into every runtime, and serialization behavior is consistent across languages.</p>

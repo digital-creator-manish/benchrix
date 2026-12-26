@@ -1,45 +1,54 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AuthorCard from '../components/AuthorCard.astro';
+import { ALL_TOOLS } from '../data/tools';
 import { siteConfig } from '../config/site';
 
 export const prerender = true;
+
+const localTools = ALL_TOOLS.filter((tool) => tool.executionMode === 'Browser Local');
+const hybridTools = ALL_TOOLS.filter((tool) => tool.executionMode !== 'Browser Local');
 ---
 
 <BaseLayout
   title={`About ${siteConfig.siteName}`}
-  description={`About ${siteConfig.siteName}: simple, fast, browser-based developer tools built and maintained by ${siteConfig.author.name}.`}
+  description={`About ${siteConfig.siteName}: fast, browser-based developer tools built and maintained by ${siteConfig.author.name}.`}
 >
   <div class="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-12">
-    <h1 class="text-3xl font-bold tracking-[-0.03em] text-[#0F172A] dark:text-[#F8FAFC]">
-      About {siteConfig.siteName}
-    </h1>
-    <p class="mt-3 max-w-prose text-[15px] leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
-      {siteConfig.siteName} is a collection of simple, free tools for everyday coding tasks, built and maintained by {siteConfig.author.name}.
-    </p>
+    <header class="border-b border-[#E2E8F0] pb-6 dark:border-[#2E3A47]">
+      <div class="eyebrow">About</div>
+      <h1 class="mt-2 text-3xl font-bold tracking-[-0.03em] text-[#0F172A] dark:text-[#F8FAFC]">
+        About {siteConfig.siteName}
+      </h1>
+      <p class="mt-3 max-w-prose text-[15px] leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
+        {siteConfig.siteName} is a collection of practical, free tools for everyday coding tasks, built and maintained independently by {siteConfig.author.name}.
+      </p>
+    </header>
 
     <div class="tech-prose mt-8 text-[15px] text-[#0F172A] dark:text-[#F8FAFC]">
-      <h2>Why this site exists</h2>
+      <h2>Why I built this site</h2>
       <p>
-        Most online dev tool sites are buried in pop-ups, slow scripts, and confusing menus just to format a piece of JSON or decode a Base64 string. {siteConfig.siteName} keeps things fast, readable, and easy to use without asking you to create an account.
+        Too many online dev tool sites bury simple tasks under pop-ups, heavy scripts, and confusing layouts just to format JSON or decode a JWT. {siteConfig.siteName} keeps each utility fast, readable, and usable right away with no account required.
       </p>
 
       <h2>How your data is handled</h2>
       <p>
-        Almost every tool runs completely inside your browser using standard Web APIs:
+        Every tool runs in your browser using standard Web APIs, with optional stateless edge checks only where a browser cannot fetch directly:
       </p>
       <ul>
         <li>
-          <strong>Browser-local tools:</strong> JSON Formatter &amp; Diff, Base64 &amp; URL Encoder, Timestamp Converter, UUID / Password / Hash Generator, JSON to TypeScript &amp; Zod, Cron Expression Builder, Regex Tester, LLM Token &amp; Cost Calculator, and local JWT decoding and PEM verification never send your input to a server.
+          <strong>Browser-local tools:</strong> {localTools.map((t) => t.shortName).join(', ')} run completely inside your browser tab and never upload your input.
         </li>
-        <li>
-          <strong>Optional remote verification:</strong> Only if you explicitly enter a public JWKS URL inside the JWT Signature Verification panel does the app make a stateless request via <code>/api/verify-jwks</code>. Nothing is logged or saved to a database.
-        </li>
+        {hybridTools.length > 0 && (
+          <li>
+            <strong>Hybrid edge tools:</strong> {hybridTools.map((t) => t.shortName).join(', ')} run calculations locally and only call stateless endpoints (<code>/api/llm-pricing</code> or <code>/api/verify-jwks</code> when you explicitly supply a public JWKS URL). Nothing is stored in a database.
+          </li>
+        )}
       </ul>
 
       <h2>Feedback</h2>
       <p>
-        Spot a bug or want another tool added? Email <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>.
+        Spot a bug, wrong edge case, or tool idea? Email <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>.
       </p>
     </div>
 

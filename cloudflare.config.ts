@@ -1,8 +1,9 @@
 /**
  * Typed Cloudflare Workers config read by `@cloudflare/vite-plugin` and `cf deploy`.
- * Keeps `workers.dev` and preview URLs disabled across automated Workers Builds,
- * and drops trailing slashes on prerendered static HTML routes so they match
- * `sitemap.xml` and canonical tags with HTTP 200 (no 307 hop).
+ * Keeps production `workers.dev` disabled while enabling PR preview URLs
+ * (which Cloudflare marks with `X-Robots-Tag: noindex`), and drops trailing
+ * slashes on prerendered static HTML routes so they match `sitemap.xml` and
+ * canonical tags with HTTP 200 (no 307 hop).
  */
 export default {
   worker: {
@@ -10,7 +11,7 @@ export default {
     compatibilityDate: '2026-12-08',
     compatibilityFlags: ['global_fetch_strictly_public'],
     workersDev: false,
-    previewUrls: false,
+    previewUrls: true,
     domains: ['benchrix.com', 'www.benchrix.com'],
     assets: {
       htmlHandling: 'drop-trailing-slash',

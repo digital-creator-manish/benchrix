@@ -128,6 +128,14 @@ ORDER BY total_spend_usd DESC;
 <h2>Debugging Workflow for Unexpected LLM Spend Spikes</h2>
 <p>When daily inference spend jumps unexpectedly, verify four signals in order: first, check <code>finish_reason</code> distributions for <code>length</code> truncations indicating runaway generation loops; second, inspect <code>cached_tokens / prompt_tokens</code> to confirm a timestamp or randomized nonce did not creep into the system prompt prefix; third, measure tool-call iteration counts in agent loops to identify retry storms; and fourth, compare estimated prompt tokens against provider-reported <code>prompt_tokens</code> to catch oversized RAG chunks or unstripped HTML payloads.</p>
 `,
+  overview:
+    'Budgeting LLM API spend requires comparing input tokens, cached prompt hits, and output tokens across providers whose pricing tiers differ sharply. This calculator estimates approximate BPE token counts directly in your browser and pulls static model rate metadata from /api/llm-pricing so you can compare per-request and 30-day projected costs side by side. Treat counts as planning estimates and confirm final billing rates on each provider pricing page before committing production budgets.',
+  quickSteps: [
+    'Paste a sample prompt or enter expected input, cached, and output token counts per request.',
+    'Set your projected daily or monthly request volume to model 30-day spend at scale.',
+    'Enable prompt caching assumptions to see how repeated system prompts affect total input cost.',
+    'Compare providers side by side in the results table to pick the best cost-to-capability fit.',
+  ],
   faqs: [
     {
       question: 'How accurate is a BPE-calibrated estimator compared with tiktoken or provider tokenizers?',

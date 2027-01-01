@@ -136,6 +136,14 @@ export async function verifyJwtClaimsAndKey(
 <h3>Token Revocation and Short-Lived Access Token Architecture</h3>
 <p>Stateless JWT verification intentionally avoids database lookups on every API request, which means a compromised access token remains cryptographically valid until its <code>exp</code> timestamp expires. Production systems bound this exposure window by keeping access token lifetimes short (5 to 15 minutes) while backing long-lived user sessions with opaque, revocable refresh tokens stored server-side. For immediate emergency revocation (such as password resets, account lockouts, or compromised OAuth clients), APIs can maintain a small, edge-replicated revocation bloom filter or Redis timestamp map keyed by user <code>sub</code> and token <code>iat</code>, rejecting any token issued prior to the user's latest security revocation epoch.</p>
 `,
+  overview:
+    'Inspect JWT headers and payload claims locally in your browser without exposing access tokens or ID tokens to third-party servers. When you want to go beyond decoding, paste a public PEM key to verify RS256 or ES256 signatures completely client-side via Web Crypto, or explicitly enter a public JWKS URL to fetch keys through our stateless edge endpoint (/api/verify-jwks) with strict SSRF guards. Token payloads are never logged or stored.',
+  quickSteps: [
+    'Paste a JWT compact token (header.payload.signature) to decode its claims and check standard timestamps immediately.',
+    'Review algorithm (alg), issuer (iss), audience (aud), and expiration (exp) fields in the decoded panels.',
+    'Optionally provide a public PEM key for local verification or a public JWKS URL to validate RS256/ES256 signatures.',
+    'Remember to enforce issuer, audience, and allowed-algorithm checks in your backend middleware as well.',
+  ],
   faqs: [
     {
       question: 'Does decoding a JWT in the browser send my token to a server?',

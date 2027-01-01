@@ -126,6 +126,14 @@ export const markdownPreviewTool: ToolDefinition = {
 <p>After verifying the formatting in the live preview pane, click <strong>Copy HTML</strong> to export the clean, escaped markup. Because every heading, list, paragraph, blockquote, and fenced code block uses standard semantic HTML elements without inline CSS, the exported markup drops cleanly into Tailwind Typography (<code>prose</code>), Astro pages, documentation layouts, or custom email templates with predictable styling.</p>
 <p>Keep the original Markdown source in version control alongside your site or repository. Whenever requirements change, edit the Markdown source, re-check the live preview, and regenerate the HTML output rather than hand-editing nested tags directly.</p>
 `,
+  overview:
+    'Draft READMEs, changelogs, pull request descriptions, and technical docs with a side-by-side live Markdown preview, reading time estimate, and safe HTML export. The renderer escapes raw HTML automatically so untrusted snippets cannot inject scripts during preview, and everything processes inside your browser tab without storing drafts anywhere. It is a fast scratchpad when you want clean typography feedback and ready-to-paste HTML output without opening a full IDE.',
+  quickSteps: [
+    'Write or paste Markdown content into the source pane, including headings, lists, tables, links, or fenced code blocks.',
+    'Preview the rendered formatting and check live word count and estimated reading time stats.',
+    'Verify links and code fences appear as expected before publishing to GitHub, docs, or a CMS.',
+    'Switch to the HTML view to copy escaped, clean HTML output when needed.',
+  ],
   faqs: [
     {
       question: 'Does this Markdown previewer send text to a server?',

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
 import AuthorCard from '../../components/AuthorCard.astro';
 import FaqSection from '../../components/FaqSection.astro';
 import { getToolBySlug } from '../../data/tools';
@@ -137,6 +138,8 @@ const breadcrumbJsonLd = tool
       </header>
 
       <article class="tech-prose mt-6 text-[15px] text-[#0F172A] dark:text-[#F8FAFC]" set:html={tool.guideHtml} />
+
+      <AdSlot format="banner" label="Guide advertisement" />
 
       <FaqSection faqs={tool.faqs} />
       <AuthorCard lastReviewed={tool.lastReviewed} />

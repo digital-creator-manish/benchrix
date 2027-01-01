@@ -104,6 +104,14 @@ console.log(url.toString());</code></pre>
 <h2>Quick Reference: Reserved URI Characters</h2>
 <p>Under RFC 3986, reserved characters carry structural roles in URLs: <code>: / ? # [ ] @ ! $ &amp; ' ( ) * + , ; =</code>. Unreserved characters (letters, digits, hyphen <code>-</code>, period <code>.</code>, underscore <code>_</code>, and tilde <code>~</code>) never require percent-encoding. Consistent encoding across clients, API gateways, and reverse proxies keeps cache keys normalized, avoids duplicate SEO URLs, and ensures signature verification checks compute identical canonical strings across every language runtime.</p>
 `,
+  overview:
+    'This encoder and decoder handles UTF-8 text safely for standard Base64, URL-safe Base64URL, percent-encoding, and query parameter inspection. Built-in JavaScript helpers like btoa and atob throw errors on multi-byte characters such as accented letters or CJK scripts, so this tool converts input through UTF-8 byte arrays first. Everything executes inside your browser tab using standard Web APIs with zero network uploads, making it safe for debugging auth headers, callback URLs, webhook payloads, and encoded query strings during development.',
+  quickSteps: [
+    'Paste plain text, a Base64/Base64URL token segment, or a percent-encoded URL into the input box.',
+    'Choose whether to encode or decode using standard Base64, URL-safe Base64URL, or URL component encoding.',
+    'Review the live output and decoded query parameters to catch double-encoding or missing padding issues.',
+    'Copy the formatted result directly into your terminal, API client, or test fixture.',
+  ],
   faqs: [
     {
       question: 'Why does btoa() fail on some characters in JavaScript?',

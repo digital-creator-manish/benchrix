@@ -40,6 +40,13 @@ describe('Canonical URL Hygiene & AdSense Env Normalization', () => {
       'https://benchrix.com/tools/regex-tester',
     );
     expect(buildCanonicalUrl('https://benchrix.com', '/about///')).toBe('https://benchrix.com/about');
+    expect(buildCanonicalUrl('https://benchrix.com', '/about.html')).toBe('https://benchrix.com/about');
+    expect(buildCanonicalUrl('https://benchrix.com', '/privacy-policy.html/')).toBe(
+      'https://benchrix.com/privacy-policy',
+    );
+    expect(buildCanonicalUrl('https://benchrix.com', '/guides.html?ref=nav#top')).toBe('https://benchrix.com/guides');
+    expect(buildCanonicalUrl('https://benchrix.com', '/index.html')).toBe('https://benchrix.com/');
+    expect(buildCanonicalUrl('https://benchrix.com', '/guides/index.html')).toBe('https://benchrix.com/guides');
   });
 
   it('normalizes AdSense publisher IDs from env for both script tags and ads.txt', () => {

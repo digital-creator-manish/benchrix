@@ -118,6 +118,14 @@ export async function signWebhook(payload: string, secret: string): Promise&lt;s
 <h2>Offline Verification Without Installing CLI Tools</h2>
 <p>Normally engineers drop into a terminal to run <code>uuidgen</code>, <code>openssl rand</code>, or <code>shasum -a 256</code>. Having all three generators combined inside one lightweight, zero-upload browser page saves context switching while preserving identical cryptographic strength through the browser Web Crypto engine. Every calculation happens deterministically on your CPU, making it fast enough to generate batches of up to 100 UUIDs or recompute HMAC digests instantaneously as you type.</p>
 `,
+  overview:
+    'Generate cryptographically random UUID v4 identifiers, unbiased passwords, SHA-256 or SHA-512 message digests, and HMAC signatures using the browser Web Crypto API rather than Math.random. Because every operation uses crypto.getRandomValues or crypto.subtle strictly inside your tab, generated secrets, API keys, and plaintext inputs are never transmitted over the network. Use it whenever you need quick test identifiers, checksum comparisons, or webhook HMAC verification values.',
+  quickSteps: [
+    'Select the mode you need: UUID v4 batch generation, random password creation, SHA hashing, or HMAC signing.',
+    'Adjust output options such as count, password length, character sets, or digest algorithm.',
+    'For hashes and HMACs, paste your input payload (and secret key for HMAC) to compute hex or Base64 output.',
+    'Copy the generated identifier, secret, or digest straight into your environment file or verification script.',
+  ],
   faqs: [
     {
       question: 'Are generated UUIDs and passwords truly random?',

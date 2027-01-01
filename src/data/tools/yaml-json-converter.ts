@@ -126,6 +126,14 @@ function setSafeProp(obj: Record&lt;string, unknown&gt;, key: string, value: unk
   <li>Double-check multiline scripts using <code>|</code> versus <code>|-</code> to ensure trailing newlines behave the way your runtime expects.</li>
 </ul>
 `,
+  overview:
+    'Move cleanly between YAML manifests and structured JSON when working on Kubernetes resources, GitHub Actions workflows, Docker Compose files, and OpenAPI specifications. The client-side parser supports block scalars, flow collections, optional key sorting, and explicit duplicate-key error reporting so subtle indentation or shadowed-key bugs surface before you commit. All conversions execute inside your browser tab without sending configuration files to a remote backend.',
+  quickSteps: [
+    'Choose the conversion direction (YAML to JSON or JSON to YAML) and paste your configuration snippet.',
+    'Configure formatting preferences such as indentation width or alphabetical key sorting.',
+    'Watch for duplicate-key or syntax errors reported immediately when parsing malformed YAML.',
+    'Copy the converted JSON or YAML output into your schema validator, CLI command, or repository.',
+  ],
   faqs: [
     {
       question: 'Does this YAML to JSON converter send my config files to a server?',

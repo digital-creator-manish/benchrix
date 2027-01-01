@@ -108,6 +108,14 @@ export const diffCheckerTool: ToolDefinition = {
   <li>Format single-line JSON or minified JavaScript before comparing so each key or statement sits on its own line.</li>
 </ul>
 `,
+  overview:
+    'Compare two snippets of code, configuration files, logs, or prose side by side using a longest common subsequence (LCS) line diff algorithm directly in your browser. Optional whitespace- and case-insensitive modes make it easy to separate real logic or data changes from reformatting noise. Since comparison happens entirely in client memory with no server uploads, you can safely paste internal configs, SQL migrations, environment templates, or release notes for a quick visual check.',
+  quickSteps: [
+    'Paste the original baseline text on the left and the modified version on the right.',
+    'Toggle ignore whitespace or ignore case options if formatting noise hides meaningful edits.',
+    'Scan highlighted additions, removals, and unchanged context lines in the generated diff.',
+    'Adjust either input anytime to re-compare immediately without losing your place.',
+  ],
   faqs: [
     {
       question: 'Does this diff checker upload my text anywhere?',

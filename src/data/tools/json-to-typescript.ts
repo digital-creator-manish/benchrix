@@ -121,6 +121,14 @@ export async function parseWebhookSafely(request: Request): Promise&lt;AuditWebh
 <p>Always compile generated models with <code>"strict": true</code> and <code>"noUncheckedIndexedAccess": true</code> in <code>tsconfig.json</code>. Enabling <code>noUncheckedIndexedAccess</code> forces array indexing (<code>items[0]</code>) and dynamic record lookups (<code>map[key]</code>) to evaluate to <code>T | undefined</code>, catching missing bounds checks before production traffic exposes empty arrays.</p>
 <p>Similarly, when ingesting external JSON whose property names use <code>snake_case</code> (such as Python FastAPI or PostgreSQL row exports) into a <code>camelCase</code> TypeScript domain layer, avoid manual property copying at every call site. Either validate raw snake_case fields in an ingress schema and transform them via Zod's <code>.transform()</code> into canonical camelCase domain models at the edge boundary, or preserve the wire naming convention consistently across API client interfaces so schema diffs remain immediately traceable against backend OpenAPI definitions.</p>
 `,
+  overview:
+    'Turn sample API responses or webhook payloads into strict TypeScript interfaces, type aliases, and matching Zod runtime validation schemas in seconds. Static TypeScript types vanish at compile time, so pairing generated types with Zod schemas helps guard application boundaries against unexpected nulls, missing keys, or changed field types in production JSON. All inference happens locally inside your browser tab with no external API calls or schema uploads.',
+  quickSteps: [
+    'Paste a representative JSON object or array payload into the input editor.',
+    'Set a root type name and select whether to generate TypeScript interfaces, type aliases, or Zod schemas.',
+    'Review inferred optional properties, nested objects, and array union types for accuracy against your API contract.',
+    'Copy the generated TypeScript and Zod output into your module and tighten domain-specific constraints.',
+  ],
   faqs: [
     {
       question: 'When should I choose TypeScript interface over type?',

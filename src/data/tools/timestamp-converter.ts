@@ -111,6 +111,14 @@ const formatted = new Intl.DateTimeFormat('en-US', {
 <h2>Quick Conversion Checklist for Incident Response</h2>
 <p>During an outage, engineers often pull timestamps from several systems simultaneously: Kubernetes events in ISO UTC, browser console errors in local time, Stripe webhooks in Unix seconds, and application metrics in milliseconds or nanoseconds. Paste any of those values directly into the input field above to align every system onto a single shared timeline. Having seconds, milliseconds, ISO 8601 UTC, relative age, and your selected IANA timezone displayed side by side removes mental arithmetic when writing post-incident timelines and root-cause summaries.</p>
 `,
+  overview:
+    'Convert between Unix epoch seconds, milliseconds, ISO 8601 strings, relative durations, and major IANA timezones in one fast browser workspace. Logs, JWT claims (iat, nbf, exp), database rows, and browser APIs often mix second- and millisecond-precision timestamps, which can silently produce dates in 1970 or far in the future. Instant local conversion removes the guesswork during incident response, debugging cron jobs, and inspecting API expiration headers.',
+  quickSteps: [
+    'Paste a Unix timestamp (seconds or milliseconds) or an ISO 8601 date string into the converter input.',
+    'Check the detected precision unit and review the normalized UTC output right away.',
+    'Compare equivalent local wall-clock times across major IANA timezones and relative offsets.',
+    'Copy the epoch integer or ISO 8601 timestamp into your query, log filter, or config file.',
+  ],
   faqs: [
     {
       question: 'Does this converter accept both seconds and milliseconds?',

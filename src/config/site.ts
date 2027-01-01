@@ -46,5 +46,5 @@ export const siteConfig: SiteConfig = {
     bio: 'Independent developer building fast, practical browser tools with no sign-ups required.',
     linkedinUrl: 'https://www.linkedin.com/in/manish-sharma-78484981/',
   },
-  lastReviewed: '2026-12-13',
+  lastReviewed: '2027-01-01',
 };

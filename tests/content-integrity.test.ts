@@ -45,6 +45,10 @@ describe('E-E-A-T Content & Runtime Portability Guarantees', () => {
       expect(emojiPattern.test(tool.title), `Emoji found in ${tool.slug} title`).toBe(false);
       expect(emojiPattern.test(tool.guideHtml), `Emoji found in ${tool.slug} guide`).toBe(false);
       expect(emojiPattern.test(faqText), `Emoji found in ${tool.slug} FAQs`).toBe(false);
+      expect(countWords(tool.overview), `${tool.slug} overview should be substantive`).toBeGreaterThanOrEqual(45);
+      expect(tool.quickSteps.length, `${tool.slug} must have at least 3 quickSteps`).toBeGreaterThanOrEqual(3);
+      expect(emojiPattern.test(tool.overview), `Emoji found in ${tool.slug} overview`).toBe(false);
+      expect(emojiPattern.test(tool.quickSteps.join(' ')), `Emoji found in ${tool.slug} quickSteps`).toBe(false);
     }
   });
 

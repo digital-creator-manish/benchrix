@@ -122,6 +122,14 @@ export async function runIdempotentCronJob(
 <h3>Cloudflare Workers &amp; Serverless Edge Cron Triggers</h3>
 <p>Serverless runtimes such as Cloudflare Workers and AWS EventBridge Rules invoke scheduled handlers over ephemeral HTTP/event invocations with strict wall-clock execution ceilings. Rather than running a 20-minute batch loop directly inside a cron trigger, keep the cron handler lightweight: enqueue discrete work items into a durable queue or partition table, emit structured telemetry for the tick timestamp, and let consumer workers process items concurrently with automatic dead-letter retries.</p>
 `,
+  overview:
+    'Small syntax differences between 5-field POSIX crontabs, 6-field Quartz schedules, and AWS EventBridge rules often cause silent missed jobs or unexpected bursts in production. This builder validates cron expressions locally in your browser, translates each field into plain English, and previews the next 10 upcoming execution timestamps so you can catch off-by-one schedules before deploying. Use it for Kubernetes CronJobs, GitHub Actions workflows, CI pipelines, and cloud schedulers without guessing day-of-week numbering.',
+  quickSteps: [
+    'Select the target dialect (POSIX 5-field or Quartz/EventBridge 6-field) matching your scheduler.',
+    'Type a cron expression or start from a common preset schedule to populate each field.',
+    'Verify the plain-English summary to confirm minute, hour, day-of-month, month, and day-of-week behavior.',
+    'Inspect the next 10 calculated run timestamps before copying the expression into your config file.',
+  ],
   faqs: [
     {
       question: 'Why does POSIX cron fire on extra days when both day-of-month and day-of-week are set?',

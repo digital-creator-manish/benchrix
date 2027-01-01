@@ -1,6 +1,5 @@
 ---
 import BaseLayout from './BaseLayout.astro';
-import AdSlot from '../components/AdSlot.astro';
 import { ALL_TOOLS } from '../data/tools';
 import type { ToolDefinition } from '../data/tools/types';
 import { siteConfig } from '../config/site';
@@ -99,6 +98,40 @@ const breadcrumbJsonLd = {
       <slot />
     </section>
 
+    <section aria-labelledby="tool-overview-heading" class="surface-card mt-8 rounded-lg p-5 sm:p-6">
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <h2 id="tool-overview-heading" class="text-base font-semibold tracking-[-0.02em] text-[#0F172A] dark:text-[#F8FAFC]">
+          About {tool.shortName}
+        </h2>
+        <span class="font-mono text-[11px] text-[#475569] dark:text-[#CBD5E1]">
+          {tool.executionMode}
+        </span>
+      </div>
+      <p class="mt-2.5 text-sm leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
+        {tool.overview}
+      </p>
+      {tool.quickSteps.length > 0 && (
+        <div class="mt-4 border-t border-[#E2E8F0] pt-4 dark:border-[#2E3A47]">
+          <h3 class="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#0F172A] dark:text-[#F8FAFC]">
+            Quick steps
+          </h3>
+          <ol class="mt-2 list-decimal space-y-1.5 pl-5 text-sm leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
+            {tool.quickSteps.map((step) => (
+              <li>{step}</li>
+            ))}
+          </ol>
+        </div>
+      )}
+      <div class="mt-4 border-t border-[#E2E8F0] pt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-[#475569] dark:border-[#2E3A47] dark:text-[#CBD5E1]">
+        <span>
+          Need edge cases, examples, and comparisons?
+        </span>
+        <a href={`/guides/${tool.slug}`} class="font-semibold text-teal-700 hover:underline dark:text-teal-400">
+          Read the {tool.readingTimeMinutes}-min guide &rarr;
+        </a>
+      </div>
+    </section>
+
     {relatedTools.length > 0 && (
       <section aria-labelledby="related-tools-heading" class="mt-10">
         <div class="mb-3 flex items-center justify-between gap-2">
@@ -131,9 +164,5 @@ const breadcrumbJsonLd = {
         </div>
       </section>
     )}
-
-    <div class="mt-10">
-      <AdSlot format="banner" label="Tool page advertisement" />
-    </div>
   </div>
 </BaseLayout>

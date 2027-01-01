@@ -121,6 +121,14 @@ for (const [key, value] of url.searchParams.entries()) {
   <li>Remember that anything after <code>#</code> never reaches your backend server unless client-side JavaScript reads <code>window.location.hash</code>.</li>
 </ul>
 `,
+  overview:
+    'Break long API requests, OAuth redirect callbacks, signed download URLs, and campaign links into editable scheme, host, path, query parameter, and fragment parts. Unlike naive string splitters, this parser preserves duplicate query keys, supports choosing between RFC 3986 percent-encoding and plus-sign spaces, strips common tracking parameters in one click, and flags potentially risky URL patterns. Everything stays in your browser tab so signed tokens and internal hostnames never leave your device.',
+  quickSteps: [
+    'Paste any full URL into the input field to parse its origin, path, hash, and query parameters into structured rows.',
+    'Add, edit, reorder, duplicate, or remove query parameters without risking broken ampersands or encoding.',
+    'Toggle space encoding mode (RFC 3986 %20 vs +) or click the cleanup action to strip tracking parameters.',
+    'Copy the rebuilt canonical URL directly into your browser, redirect config, or curl command.',
+  ],
   faqs: [
     {
       question: 'Does this URL parser preserve duplicate query parameters?',

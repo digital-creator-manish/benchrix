@@ -119,6 +119,14 @@ export function parseKeyValueLine(line: string): { key: string; value: string } 
 <h3>Pre-Compiling Patterns vs. Hot-Loop Re-Instantiation</h3>
 <p>Constructing <code>new RegExp(pattern, flags)</code> inside high-frequency request handlers or per-row stream transforms forces the JavaScript engine to re-parse and compile the NFA bytecode repeatedly on every iteration. Hoist static regular expressions to module scope so V8 or JavaScriptCore compiles the automaton once at startup. When patterns must be built dynamically from runtime configuration strings, validate them through a static ReDoS check, escape special metacharacters in literal substrings, and store compiled instances in a bounded LRU map rather than recompiling per request.</p>
 `,
+  overview:
+    'Experiment with regular expressions against real test strings while inspecting live match ranges, capture groups, and regex flags directly in the browser. Beyond matching, a static analyzer scans patterns for nested quantifiers and overlapping alternations that commonly trigger catastrophic backtracking (ReDoS) in NFA engines like JavaScript RegExp. Testing locally keeps log excerpts, validation inputs, and proprietary pattern rules off external servers.',
+  quickSteps: [
+    'Enter your regular expression pattern (or load a common preset) and toggle flags such as global, case-insensitive, or multiline.',
+    'Paste one or more sample lines into the test input box to highlight every match immediately.',
+    'Inspect captured group indexes and values below the editor to confirm extraction logic.',
+    'Review any ReDoS backtracking warnings before shipping user-facing validation regexes to production.',
+  ],
   faqs: [
     {
       question: 'Why does a ReDoS regex only hang on invalid inputs instead of valid matches?',

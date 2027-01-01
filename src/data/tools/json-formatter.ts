@@ -115,6 +115,14 @@ export function stableStringify(value: unknown, space = 2): string {
 <p>When reviewing structural diff output, each changed entry reports a dotted path for object keys and bracket notation for array indices. For example, <code>limits.timeoutMs</code> identifies the <code>timeoutMs</code> field nested inside the <code>limits</code> object, while <code>features[2]</code> identifies the third item in the <code>features</code> array. If you add or remove an element near the beginning of a long array, every subsequent index shifts and may appear as changed, so keep arrays semantically ordered when comparing snapshots.</p>
 <p>For automated contract checks inside continuous integration, you can pair JSON formatting with exit-code validation in shell scripts or Node.js. Rejecting malformed JSON early before deployment avoids breaking client applications, static site builds, and configuration loaders that assume valid UTF-8 RFC 8259 input. Checking keys, maximum nesting depth, and serialized byte size also surfaces accidental payload bloat caused by deeply nested ORM serializations or unpaginated list endpoints.</p>
 `,
+  overview:
+    'Clean up minified API responses, pinpoint syntax errors, sort object keys for stable snapshots, or compare two JSON documents structurally independent of key ordering. All parsing, formatting, and diffing run exclusively inside your browser tab using standard JavaScript APIs, so sensitive payloads, test fixtures, and webhook bodies never leave your machine. That makes it fast for everyday backend debugging, contract checks, and stripping whitespace before embedding JSON inside config files.',
+  quickSteps: [
+    'Paste raw or minified JSON into the editor to validate syntax and highlight parse errors immediately.',
+    'Choose your indentation width, toggle alphabetical key sorting, or switch to minify for compact output.',
+    'Open the structural diff view when comparing two API payloads whose key order differs.',
+    'Copy the validated output straight into your code, curl request, or snapshot test.',
+  ],
   faqs: [
     {
       question: 'Does this JSON formatter send my data to a server?',

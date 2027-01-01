@@ -116,6 +116,14 @@ function applyKeywordCase(token: SqlToken, keywordCase: 'upper' | 'lower' | 'pre
   <li>Run <strong>EXPLAIN ANALYZE</strong> on a staging database with representative data volume before shipping complex query changes.</li>
 </ul>
 `,
+  overview:
+    'Turn single-line ORM logs, observability traces, and tangled CTEs into readable, consistently indented SQL for PostgreSQL, MySQL, SQLite, and standard SQL dialects. Customize keyword casing, indentation width, comma placement, and comment handling, or minify queries down for compact config files and CLI flags. Formatting runs completely client-side inside your browser tab, so table names, schema hints, and sample query predicates stay private on your device.',
+  quickSteps: [
+    'Paste a raw or single-line SQL query into the input editor.',
+    'Pick your preferred indentation, keyword casing, comma style, and comment preservation options.',
+    'Format the query for code reviews and debugging, or minify it when embedding SQL in scripts.',
+    'Copy the cleaned output back into your migration, editor, or database client.',
+  ],
   faqs: [
     {
       question: 'Does the SQL formatter change text inside string literals or comments?',

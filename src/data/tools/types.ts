@@ -18,5 +18,7 @@ export interface ToolDefinition {
   guideSeoTitle?: string;
   guideDescription?: string;
   guideHtml: string;
+  overview: string;
+  quickSteps: string[];
   faqs: FaqItem[];
 }

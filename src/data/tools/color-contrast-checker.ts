@@ -114,6 +114,14 @@ export function contrastRatio(l1: number, l2: number): number {
 <h2>Testing Both Light and Dark Themes</h2>
 <p>A palette that looks crisp in light mode frequently loses clarity when inverted into dark mode. Save your primary canvas, surface, border, body ink, and muted ink tokens and run each pair through this checker whenever introducing a new theme or updating accent shades. Checking both themes side by side catches weak contrast early before users report eye strain or unreadable controls.</p>
 `,
+  overview:
+    'Verify foreground and background readability against WCAG 2.1 AA and AAA thresholds while converting between HEX, RGB, and HSL color notations in one workspace. The calculator computes exact relative luminance ratios for both normal body text and large display text or UI components, helping designers and frontend engineers catch low-contrast pairings before shipping CSS. Because color math runs strictly inside your browser, previews update immediately as you tweak lightness, saturation, or hex codes.',
+  quickSteps: [
+    'Enter foreground and background colors in HEX, RGB, or HSL format or adjust them with the color controls.',
+    'Check the calculated WCAG 2.1 contrast ratio against AA and AAA pass badges for normal and large text.',
+    'Inspect the live sample preview to verify legibility across body copy and heading sizes.',
+    'Copy the converted HEX, RGB, or HSL values directly into your stylesheet or design tokens.',
+  ],
   faqs: [
     {
       question: 'Which color formats can I paste into this tool?',
